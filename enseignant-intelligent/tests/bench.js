@@ -2,7 +2,7 @@
 // Usage : ANTHROPIC_API_KEY=... node bench.js [index]
 const {chromium}=require('playwright');const fs=require('fs');
 const X=JSON.parse(fs.readFileSync(__dirname+'/bench.json','utf8'));
-const KEY=process.env.ANTHROPIC_API_KEY;if(!KEY){console.log('ANTHROPIC_API_KEY absente : rien n’est envoyé.');process.exit(1)}
+const KEY=process.env.EI_CLAUDE_KEY||process.env.ANTHROPIC_API_KEY;if(!KEY){console.log('Clé absente (EI_CLAUDE_KEY) : rien n’est envoyé.');process.exit(1)}
 async function ask(prompt){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},
  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,messages:[{role:'user',content:prompt+'\n\nRéponds uniquement avec l’objet JSON.'}]})});const j=await r.json();if(!r.ok)throw new Error(JSON.stringify(j).slice(0,300));
  const t=j.content.map(c=>c.text||'').join('');return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
