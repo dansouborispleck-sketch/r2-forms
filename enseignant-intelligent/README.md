@@ -13,6 +13,7 @@ node tests/t7.js                  # 600 opérations posées au hasard
 node tests/t14.js                 # réponses de Claude simulées (bonne, fausse puis corrigée, refus, erreur)
 node tests/t15.js                 # vignettes simulées : affichage au fil du récit, bande d'images, nettoyage
 node tests/t16.js                 # groupement joué comme un enfant (erreurs comprises) et calcul de confirmation
+node tests/t17.js                 # voix par personnage, lecture à chaque étape, reprise au premier toucher ; effet manga
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
 ```

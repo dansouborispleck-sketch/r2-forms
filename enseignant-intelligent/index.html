@@ -46,6 +46,21 @@ h3{font:800 21px/1.2 'Baloo 2',sans-serif;margin:0 0 8px}
 .chr{cursor:pointer}
 .chr .halo,.chr .tag{opacity:0;transition:opacity .2s}
 .chr.on .halo,.chr.on .tag{opacity:1}
+.burst line{stroke:#1b1d3a;stroke-linecap:round}
+.burst{animation:bp 1.1s ease-in-out infinite}
+@keyframes bp{50%{opacity:.45}}
+.mbub .dt{animation:none}
+.saying .mbub .dt{animation:dt .9s ease-in-out infinite}.saying .mbub .dt:nth-child(3){animation-delay:.15s}.saying .mbub .dt:nth-child(4){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-3px)}}
+.mouth{opacity:0;transform-box:fill-box;transform-origin:center}
+.saying .talk .mouth{opacity:1;animation:mo .22s ease-in-out infinite alternate}
+@keyframes mo{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+.saying .talk .bd,.saying .talkv{animation:tb .34s ease-in-out infinite alternate}
+@keyframes tb{to{transform:translateY(-4px)}}
+.spk.need{animation:need 1s ease-in-out infinite;box-shadow:0 0 0 0 #ffc21a}
+@keyframes need{50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(255,194,26,.35)}}
+.needtip{margin:6px 0 0;font:800 15px Nunito,sans-serif;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.burst,.saying .mbub .dt,.saying .talk .mouth,.saying .talk .bd,.saying .talkv,.spk.need{animation:none}.saying .talk .mouth{transform:scaleY(.8)}}
 .tag text{font:800 18px Nunito,sans-serif;fill:#1b1d3a}
 .chalk{font:800 26px 'Baloo 2',sans-serif;fill:#eef0e4}
 .bob{animation:bob 3.2s ease-in-out infinite}
@@ -314,8 +329,20 @@ const $=s=>document.querySelector(s);
 let S,sample=null,tts=null,canImg=false,ctl=null;
 /* ---------- speech ---------- */
 const clean=t=>t.replace(/\bM\. /g,'Monsieur ').replace(/F CFA|\bF\b/g,'francs').replace(/÷/g,' divisé par ').replace(/×/g,' fois ').replace(/ − /g,' moins ').replace(/\b([A-ZÀ-ÝÏ]{3,})\b/g,w=>w[0]+w.slice(1).toLowerCase());
-const webSay=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
-const say=t=>{const s=clean(t);if(tts){tts.speak(s,{language:'fr'}).catch(e=>{if(e&&(e.code==='not_granted'||e.code==='unavailable')){tts=null;webSay(s)}});return}webSay(s)};
+/* one voice per character: timbre and pace from age and gender, a variant when two are alike */
+const VOX0={voice:'buttery',rate:1,pitch:1.2};
+function voxOf(sp){if(!sp||sp==='lumi'||!S||!S.ex)return VOX0;const C=castOf(S.ex),i=C.findIndex(c=>c.id===sp);if(i<0)return VOX0;const c=C[i],same=C.slice(0,i).filter(x=>!!x.adult===!!c.adult&&x.g===c.g).length;
+const b=c.adult?(c.g==='f'?{voice:'glassy',rate:.95,pitch:1.1}:{voice:'rounded',rate:.9,pitch:.75}):(c.g==='f'?{voice:'airy',rate:1.08,pitch:1.45}:{voice:'airy',rate:1.03,pitch:1.3});
+const alt=['glassy','rounded','airy'];return same?{voice:alt[(alt.indexOf(b.voice)+same)%3],rate:Math.round((b.rate+(same%2?.08:-.05))*100)/100,pitch:b.pitch+.15*same}:b}
+let pend=null,ttsOff=false;
+const talking=on=>document.documentElement.classList.toggle('saying',!!on);
+const setNeed=on=>{document.querySelectorAll('.spk').forEach(x=>x.classList.toggle('need',on));const n=$('#needtip');if(n)n.hidden=!on};
+const webSay=(t,v)=>{try{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.95*(v?v.rate:1);u.pitch=v?v.pitch:1;u.onstart=()=>talking(true);u.onend=u.onerror=()=>talking(false);speechSynthesis.speak(u);return true}catch(e){return true}};
+const say=(t,sp)=>{if(!t||ttsOff)return;const s=clean(t),v=voxOf(sp);pend=null;setNeed(false);
+ if(tts){tts.speak(s,{language:'fr',voice:v.voice,rate:v.rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){tts=null;ttsOff=true;setNeed(false)}else if(c==='unavailable'){tts=null;webSay(s,v)}else if(c==='no_gesture'){pend=[t,sp];setNeed(true)}});return}
+ if(!webSay(s,v)){pend=[t,sp];setNeed(true)}};
+/* each step reads its first words as soon as it opens */
+function sayStep(i){if(i===1){const l=storyOf(S.ex)[S.line];if(l)say(l[2],l[0])}else if(i===2)say(S.qmsg);else if(i===3&&S.m&&S.m[0])say(S.m[0].msg);else if(i===4&&S.ex.mode!=='general')say(S.bmsg);else if(i===5&&S.tr)say(S.tr.text)}
 /* ---------- quantities ---------- */
 const q=(E,n)=>E.money?fmt(n)+'\u00a0F':fmt(n)+'\u00a0'+(n>1?E.item.plur:E.item.sing);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
@@ -1039,17 +1066,19 @@ oeuf:`<ellipse rx="7" ry="9" fill="#f6ead2" stroke="#c9ad7c"/>`,
 sac:`<path d="M-8-4h16l2 14h-20z" fill="${c}"/><path d="M-4-4q4-8 8 0" stroke="#5b3b1c" stroke-width="2" fill="none"/>`,
 argent:`<circle r="9" fill="#d9a72b"/><circle r="6" fill="none" stroke="#a77a12" stroke-width="1.5"/>`,mesure:`<rect x="-11" y="-4" width="22" height="8" rx="1" fill="#f2c230"/><path d="M-7-4v4M-3-4v3M1-4v4M5-4v3" stroke="#5b3b1c"/>`,temps:`<circle r="9" fill="#fff" stroke="#22307a" stroke-width="2"/><path d="M0 0V-6M0 0h4" stroke="#22307a" stroke-width="2"/>`,autre:`<rect x="-8" y="-8" width="16" height="16" rx="4" fill="${c}"/>`}[kind]||''}
 const tag=(n,y)=>{const w=n.length*11+28;return `<g class="tag"><rect x="${-w/2}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" stroke="#ffc21a" stroke-width="3"/><text x="0" y="${y+21}" text-anchor="middle">${esc(n)}</text></g>`};
-function person(c,x,s,on,ty){const f=c.g==='f',skin=c.adult?'#6a3f24':'#7a4a2c',sh=c.shirt;let body;
+const burst=(cx,cy,r,k)=>`<g class="burst" aria-hidden="true" stroke-width="${Math.max(1.2,3*k).toFixed(1)}">${Array.from({length:14},(_,i)=>{const d=i*360/14-90,a=d*Math.PI/180;if(d>40&&d<140)return'';const r1=r+(i%2?5:2)*k,r2=r+(i%2?14:22)*k;return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}"/>`}).join('')}</g>`;
+const mbub=(x,y)=>`<g class="mbub" transform="translate(${x} ${y})" aria-hidden="true"><path d="M8 0h36a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H18l-12 10 3-10H8a9 9 0 0 1-9-9V9a9 9 0 0 1 9-9z" fill="#fff" stroke="#1b1d3a" stroke-width="2.5"/><circle class="dt" cx="14" cy="15" r="3.4" fill="#1b1d3a"/><circle class="dt" cx="26" cy="15" r="3.4" fill="#1b1d3a"/><circle class="dt" cx="38" cy="15" r="3.4" fill="#1b1d3a"/></g>`;
+function person(c,x,s,on,ty,talk){const f=c.g==='f',skin=c.adult?'#6a3f24':'#7a4a2c',sh=c.shirt;let body;
 const wr=c.wrap||'#e0a42a';if(c.adult&&f)body=`<path d="M-24-62L-28 0H28L24-62Z" fill="${wr}"/><path d="M-26-40H26M-27-20H27" stroke="#b5452a" stroke-width="5"/>`;
 else if(c.adult)body=`<rect x="-16" y="-62" width="13" height="62" rx="5" fill="#3a2a1f"/><rect x="3" y="-62" width="13" height="62" rx="5" fill="#3a2a1f"/>`;
 else body=`<rect x="-16" y="-62" width="13" height="62" rx="5" fill="${skin}"/><rect x="3" y="-62" width="13" height="62" rx="5" fill="${skin}"/>`+(f?'':`<rect x="-19" y="-66" width="38" height="28" rx="6" fill="#b8a06a"/>`);
 const torso=f&&!c.adult?`<path d="M-24-118Q0-124 24-118L32-40H-32Z" fill="${sh}"/>`:`<path d="M-26-58Q-29-118 0-122Q29-118 26-58Z" fill="${sh}"/>`;
 const hair=f?(c.adult?`<path d="M-24-160Q-26-196 0-200Q26-196 24-160Q12-172 0-171Q-12-172-24-160Z" fill="${wr}"/><path d="M8-196q16-10 18 6q-10-2-18-6z" fill="#b5452a"/>`:`<circle cx="-15" cy="-172" r="9" fill="#1b1410"/><circle cx="15" cy="-172" r="9" fill="#1b1410"/><path d="M-22-156Q-21-177 0-176Q21-177 22-156Q12-167 0-166Q-12-167-22-156Z" fill="#1b1410"/>`):`<path d="M-22-156Q-21-178 0-177Q21-178 22-156Q12-168 0-167Q-12-168-22-156Z" fill="#1b1410"/>`;
-return `<g class="chr${on?' on':''}" data-c="${c.id}" transform="translate(${x} 268) scale(${s})"><ellipse class="halo" rx="48" ry="10" fill="#ffc21a"/><ellipse rx="34" ry="6" fill="#000" opacity=".18"/>${body}
+return `<g class="chr${on?' on':''}${talk?' talk':''}" data-c="${c.id}" transform="translate(${x} 268) scale(${s})"><ellipse class="halo" rx="48" ry="10" fill="#ffc21a"/><ellipse rx="34" ry="6" fill="#000" opacity=".18"/><g class="bd">${talk?burst(0,-152,24,1):''}${body}
 <rect x="-35" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(10 -30 -114)"/><rect x="24" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(-10 30 -114)"/>${torso}<path d="M6-121Q26-116 26-58L12-58Z" fill="#000" opacity=".12"/>
 <rect x="-6" y="-134" width="12" height="14" fill="#5e351c"/><circle cy="-152" r="22" fill="${skin}"/><path d="M8-172A22 22 0 0 1 22-150L14-150Z" fill="#000" opacity=".1"/>${hair}
 <circle cx="-7" cy="-152" r="2.4" fill="#1b1410"/><circle cx="7" cy="-152" r="2.4" fill="#1b1410"/><path d="M-7-142Q0-${c.adult?138:134} 7-142" stroke="#1b1410" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-${c.adult&&!f?'<circle cx="-7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/><circle cx="7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/>':''}${tag(c.name,ty)}</g>`}
+${c.adult&&!f?'<circle cx="-7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/><circle cx="7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/>':''}<ellipse class="mouth" cx="0" cy="-141" rx="4.5" ry="3.5" fill="#6b1f14"/>${talk?mbub(30,-192):''}</g>${tag(c.name,ty)}</g>`}
 const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const SUNS='<rect width="800" height="300" fill="url(#sky)"/><circle cx="720" cy="46" r="24" fill="#fff3c4"/>';
 const BG={
@@ -1069,10 +1098,10 @@ const castOf=E=>E.mode==='general'?castG(E):cast(E);
 function scene(E,sp,tap){const on=[].concat(sp,tap),C=castOf(E),G=C[0]&&C[0].adult?C[0]:null,kids=G?C.slice(1):C,n=kids.length;
 const tx=G?290:220,x0=G?385:320,span=640-x0,gap=n>1?Math.min(105,span/(n-1)):0,start=x0+(span-gap*(n-1))/2,s=n>3?.72:.8;
 return `<div class="scene"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(PLACES[E.place])} avec ${esc(list(C.map(c=>c.name)))}">${BG[E.place]()}${E.mode==='general'&&!E.props?'':props(E,tx)}
-${G?person(G,195,1,on.includes('giver'),-214):''}${kids.map((c,i)=>person(c,start+i*gap,c.adult?.95:s,on.includes(c.id),i%2&&n>2?-252:-214)).join('')}
-<g class="chr${on.includes('lumi')?' on':''}" data-c="lumi" transform="translate(${G?150:140} 64)"><g class="bob">${fly()}</g>${tag('LUMI',-66)}</g></svg></div>`}
+${G?person(G,195,1,on.includes('giver'),-214,sp==='giver'):''}${kids.map((c,i)=>person(c,start+i*gap,c.adult?.95:s,on.includes(c.id),i%2&&n>2?-252:-214,typeof sp==='string'&&sp===c.id)).join('')}
+<g class="chr${on.includes('lumi')?' on':''}${sp==='lumi'?' talk':''}" data-c="lumi" transform="translate(${G?150:140} 64)">${sp==='lumi'?burst(0,0,30,.9):''}<g class="bob">${fly()}</g>${tag('LUMI',-66)}</g></svg></div>`}
 const nb=t=>t.replace(/(\d) (\d{3})/g,'$1\u00a0$2').replace(/(\d) (F|fois)\b/g,'$1\u00a0$2');
-const lumi=(who,t)=>`<div class="lumi"><svg class="ly" viewBox="-34 -34 68 68" aria-hidden="true">${fly()}</svg><p class="bub" id="bub" aria-live="polite"><b>${esc(who)}</b><span class="t">${esc(nb(t))}</span></p><button class="spk" data-say aria-label="Écouter">${SPK}</button></div>`;
+const lumi=(who,t,sp)=>`<div class="lumi"><svg class="ly" viewBox="-34 -34 68 68" aria-hidden="true">${fly()}</svg><p class="bub" id="bub" data-sp="${esc(sp||'lumi')}" aria-live="polite"><b>${esc(who)}</b><span class="t">${esc(nb(t))}</span><span class="needtip" id="needtip"${pend?'':' hidden'}>Touche l’écran pour entendre.</span></p><button class="spk${pend?' need':''}" data-say aria-label="Écouter">${SPK}</button></div>`;
 function piece(E,p,sel){const a=`data-id="${p.id}" aria-pressed="${sel}"`,cl=sel?' sel':'';
 if(E.money)return p.v>=500?`<button class="pc bill${cl}" ${a} style="background:${BILLC[p.v]||'#c0611f'}" aria-label="Billet de ${p.v} francs">${fmt(p.v)}</button>`:`<button class="pc coin${p.v<=50?' ag':''}${cl}" ${a} aria-label="Pièce de ${p.v} francs">${p.v}</button>`;
 const ic=`<svg viewBox="-12 -12 24 24" aria-hidden="true">${icon(E.item.kind,E.item.color)}</svg>`;
@@ -1128,13 +1157,18 @@ try{for(;;){if(S.ex!==E||sig.aborted)break;const todo=I.filter(i=>!S.vig[i]&&!S.
   svg=cleanSvg(r&&r.text,i)}
  if(S.ex!==E)break;if(svg){S.vig[i]=svg;S.vigNew=i}else S.vigBad[i]=1;if(S.step===1)render()}}
 catch(e){}finally{if(vFor===E){vrun=false;if(S.step===1)render()}}}
+function vigTalk(svg,E,i){const sp=storyOf(E)[i][0],k=castOf(E).findIndex(c=>c.id===sp);if(k<0)return svg;
+try{const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),u=[...doc.querySelectorAll('use')].find(x=>x.getAttribute('href')==='#vp'+k);if(!u)return svg;
+const n=a=>parseFloat(u.getAttribute(a))||0,x=n('x'),y=n('y'),w=n('width'),h=n('height');if(!(w>0&&h>0))return svg;
+u.setAttribute('class','talkv');const g=doc.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=burst(x+w/2,y+h*.2465,w*.24,w/100)+mbub(x+w*.68,y-h*.06).replace('translate(','translate(').replace(/transform="translate\(([\d.-]+) ([\d.-]+)\)"/,(m,a,b)=>`transform="translate(${a} ${b}) scale(${(w/100).toFixed(3)})"`);
+u.parentNode.insertBefore(g,u.nextSibling);return new XMLSerializer().serializeToString(doc.documentElement)}catch(e){return svg}}
 function vigView(E){if(!sample&&!(S.vig&&Object.keys(S.vig).length))return'';const I=vigIdx(E),V=vFor===E?S.vig||{}:{};if(!I.length)return'';
 const cur=I.includes(S.line)?S.line:[...I].reverse().find(i=>i<S.line);if(cur==null)return'';
 const shown=V[cur]?cur:[...I].reverse().find(i=>i<cur&&V[i]),svg=shown!=null?V[shown]:'',fresh=svg&&S.vigNew===shown;if(fresh)S.vigNew=null;
 const wait=!V[cur]&&!S.vigBad?.[cur]&&vrun;
 S.lmax=Math.max(S.lmax||0,S.line);const past=I.filter(i=>i<=S.lmax&&V[i]);
 const note=wait?'Claude dessine cette scène…':S.vigMsg;
-return `<div class="vig">${vigSyms(E)}${svg?`<div class="vf${fresh?' in':''}" role="img" aria-label="Image de la réplique">${svg}</div>`:''}${note?`<p class="vm">${wait?'<i></i>':''}${esc(note)}</p>`:''}
+return `<div class="vig">${vigSyms(E)}${svg?`<div class="vf${fresh?' in':''}" role="img" aria-label="Image de la réplique">${shown===cur?vigTalk(svg,E,cur):svg}</div>`:''}${note?`<p class="vm">${wait?'<i></i>':''}${esc(note)}</p>`:''}
 ${past.length>1?`<div class="strip" aria-label="Les images déjà racontées">${past.map(i=>`<button data-vl="${i}"${i===shown?' aria-current="true"':''} aria-label="Revoir la réplique ${i+1}">${V[i]}</button>`).join('')}</div>`:''}
 </div>`}
 /* ---------- state ---------- */
@@ -1243,7 +1277,7 @@ return[['Exercice',S.title],['Compréhension de l’histoire',S.q>=S.Q.length?`T
 ['Schéma et calcul écrit',S.bar>=B.steps.length?`Réussi, ${pl(S.barErr,'erreur')} reprise${S.barErr>1?'s':''}`:'Non terminé'],
 ['Nouveau défi',m1.done?`Réussi en ${pl(m1.checks,'vérification')}, ${pl(m1.hints,'indice')}`:'Non terminé'],['Erreurs au nouveau défi',errs(m1)],['Lecture',read]]}
 const V=[v0,
-()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
+()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t,sp)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
 ()=>{const Q=S.Q,end=S.q>=Q.length,qq=Q[S.q];const GM=S.ex.mode==='general';return scene(S.ex,end?(GM?[]:S.ex.kids.map((_,i)=>'kid'+i)):qq.hl,S.tap)+lumi('LUMI',S.qmsg)+(S.q?`<ul class="done-q">${Q.slice(0,S.q).map(x=>`<li>${esc(x.done)}</li>`).join('')}</ul>`:'')+
 (end?`<div class="row"><button class="btn go" data-go="3">${GM?'Passer à la recherche':S.ex.fam==='groupe'?'Passer au rangement':'Passer au partage'}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
 ()=>S.ex.mode==='general'?`<h2>Chercher</h2>`+solveV(0):`<h2>${S.ex.fam==='groupe'?'Ranger par paquets':'Partage'}</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
@@ -1252,7 +1286,7 @@ const V=[v0,
 ()=>`<h2>Bilan pour l’adulte</h2><p class="meta">Ce que la séance a permis d’observer.</p><dl class="rep">${(S.ex.mode==='general'?reportG():report()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="row"><button class="btn go" data-act="copy">Copier le bilan</button><button class="btn" data-act="again">Refaire cet exercice</button><button class="btn" data-go="0">Autre exercice</button></div>`];
 function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex.mode==='general'&&i===3?'Chercher':S.ex.fam==='groupe'&&i===3?'Ranger':S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
 $('#stage').innerHTML=V[S.step]();const c=$('#steps [aria-current]');if(c){const n=c.parentNode;n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.clientWidth/2}}
-function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});if(i===1)vigStart()}
+function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});sayStep(i);if(i===1)vigStart()}
 /* ---------- sharing logic ---------- */
 const snap=m=>{m.hist.push(m.pieces.map(p=>p.z));if(m.hist.length>60)m.hist.shift()};
 function move(pi,z){const E=exOf(pi),m=S.m[pi];if(E.fam==='groupe'&&z[0]==='b'){const have=m.pieces.filter(p=>p.z===z).length;if(have+m.sel.length>E.k){const w=W(E);m.msg=have>=E.k?`${w.Ce} est ${w.cpl(1)}. Ajoute ${w.autre}.`:have?`Il faut ${E.k} ${E.item.plur} dans ${w.un}. Il y en a déjà ${have} : choisis-en au plus ${E.k-have}.`:`Il faut ${E.k} ${E.item.plur} dans ${w.un}, pas plus. Tu en as choisi ${m.sel.length} : il faut en enlever ${m.sel.length-E.k} de ta sélection.`;return}}snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
@@ -1321,8 +1355,8 @@ kidrm:b=>{S.draft.kids.splice(+b.dataset.i,1);render()},
 fix:()=>{if(!S.lastDraft)return;S.draft=JSON.parse(JSON.stringify(S.lastDraft));S.status='Correction par l’adulte : modifie ce qui ne va pas, puis crée l’histoire.';S.warn=[];go(0);setTimeout(()=>{const v=$('#val');if(v)v.scrollIntoView({block:'start'})},30)},
 create:()=>{const r=buildEx(S.draft);if(r.errs){refreshForm();$('#errs').scrollIntoView({block:'center'});return}
 const title=r.ex.mode==='general'?gTitle(r.ex):`${list(nm(r.ex))} : ${q(r.ex,r.ex.total)}`;saveRecent(title,S.draft);S.recent=loadRecent();S.lastDraft=JSON.parse(JSON.stringify(S.draft));startEx(r.ex,S.draft.text,title);S.draft=null;S.status='';S.text='';go(1)},
-next:()=>{S.line++;render();say(storyOf(S.ex)[S.line][2])},
-back:()=>{S.line=0;render();say(storyOf(S.ex)[0][2])},
+next:()=>{S.line++;render();const l=storyOf(S.ex)[S.line];say(l[2],l[0])},
+back:()=>{S.line=0;render();const l=storyOf(S.ex)[0];say(l[2],l[0])},
 ready:()=>go(2),
 valid:()=>judge(S.pick),
 cchk:()=>{const pi=pid();calcCheck(pi);render();say(S.m[pi].msg);const f=document.querySelector('.cb.bad')||[...document.querySelectorAll('.cb')].find(x=>!x.value&&!x.disabled);if(f)f.focus()},
@@ -1337,9 +1371,9 @@ again:()=>{startEx(S.ex,S.text0,S.title);go(1)}};
 document.addEventListener('click',e=>{const t=e.target;
 const g=t.closest('[data-go]');if(g){if(!g.disabled)go(+g.dataset.go);return}
 const ex=t.closest('[data-ex],[data-rec]');if(ex){const src=ex.dataset.ex!=null?EXAMPLES[+ex.dataset.ex]:S.recent[+ex.dataset.rec];if(!src)return;const dd=normDraft(src.d,src.d.text||src.text),r=buildEx(dd);if(r.ex){startEx(r.ex,src.text||src.d.text,src.title);S.byClaude=!!ex.dataset.rec;S.draft=null;render()}return}
-const c=t.closest('.chr');if(c){S.tap=c.dataset.c;render();const C=castOf(S.ex).find(x=>x.id===S.tap);say(S.tap==='lumi'?'Lumi, la luciole. Elle éclaire ce qu’il faut regarder.':C?C.name:'');return}
-const vl=t.closest('[data-vl]');if(vl){S.line=+vl.dataset.vl;render();say(storyOf(S.ex)[S.line][2]);return}
-if(t.closest('[data-say]')){const b=$('#bub .t');if(b)say(b.textContent);return}
+const c=t.closest('.chr');if(c){S.tap=c.dataset.c;render();const C=castOf(S.ex).find(x=>x.id===S.tap);say(S.tap==='lumi'?'Lumi, la luciole. Elle éclaire ce qu’il faut regarder.':C?C.name:'',S.tap);return}
+const vl=t.closest('[data-vl]');if(vl){S.line=+vl.dataset.vl;render();const l=storyOf(S.ex)[S.line];say(l[2],l[0]);return}
+if(t.closest('[data-say]')){const b=$('#bub .t');if(b)say(b.textContent,$('#bub').dataset.sp);return}
 if(t.closest('[data-read]')){say(S.tr.text);return}
 const o=t.closest('[data-opt]');if(o){answer(o.dataset.opt);return}
 const pk=t.closest('[data-pick]');if(pk){const pi=pid();pickG(pi,pk.dataset.pick);render();say(S.m[pi].msg);return}
@@ -1349,6 +1383,8 @@ const pi=pid();if(pi<0||S.ex.mode==='general')return;const m=S.m[pi];if(!m||m.do
 const pc=t.closest('[data-id]');if(pc){const id=+pc.dataset.id;m.sel=m.sel.includes(id)?m.sel.filter(x=>x!==id):[...m.sel,id];render();return}
 const al=t.closest('[data-all]');if(al){const ids=m.pieces.filter(p=>p.z===al.dataset.all).map(p=>p.id),all=ids.every(i=>m.sel.includes(i));m.sel=all?m.sel.filter(i=>!ids.includes(i)):[...new Set([...m.sel,...ids])];render();return}
 const z=t.closest('[data-z]');if(z&&m.sel.length){move(pi,z.dataset.z);render()}});
+document.addEventListener('click',()=>{if(pend){const[t,sp]=pend;say(t,sp)}});
+document.addEventListener('keydown',e=>{if(pend&&(e.key==='Enter'||e.key===' ')){const[t,sp]=pend;say(t,sp)}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cb!=null){const pi=pid();if(pi>=0&&S.m[pi])S.m[pi].cv[t.dataset.cb]=t.value;return}if(t.dataset&&t.dataset.pc){poseIn(t,false);return}if(t.id==='extext'){S.text=t.value;return}if(t.dataset.f&&t.tagName==='INPUT'){setF(t.dataset.f,t.value);refreshForm()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='photo'&&t.files&&t.files[0]){read(t.files[0]);return}if(t.dataset.tg!=null){const tk=S.draft.g.tasks[+t.dataset.tg],P=+t.value;tk.to=t.checked?[...new Set([...(tk.to||[]),P])].sort((a,b)=>a-b):(tk.to||[]).filter(x=>x!==P);refreshForm();return}if(t.dataset.f&&t.tagName==='SELECT'){setF(t.dataset.f,t.value);render();const n=document.getElementById(t.id);if(n)n.focus()}});
 document.addEventListener('focusin',e=>{const z=e.target.dataset&&e.target.dataset.zl;document.querySelectorAll('.zone.lit').forEach(x=>x.classList.remove('lit'));if(z){const el=document.querySelector(`.zone[data-z="${z}"]`);if(el)el.classList.add('lit')}});
@@ -1359,7 +1395,7 @@ const start=d=>{if(d&&d.ex&&d.m&&d.Q){S=d;S.busy=false}else fresh();S.recent=loa
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 (async()=>{try{sample=await window.claude?.use?.('sample');if(sample){const l=await sample.limits().catch(()=>null);canImg=!!(l&&l.images)}if(S.step===0&&!S.busy)render()}catch(e){}})();
-(async()=>{try{tts=await window.claude?.use?.('tts')}catch(e){tts=null}})();
+(async()=>{try{tts=await window.claude?.use?.('tts');if(tts&&tts.onState)tts.onState(({state})=>talking(state==='speaking'))}catch(e){tts=null}})();
 }
 </script>
 </body>
