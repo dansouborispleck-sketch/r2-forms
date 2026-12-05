@@ -29,6 +29,25 @@ await p.click('[data-act=check]');console.log('fini :',await p.evaluate(()=>T.S.
 const e2=await p.$$('[data-cb]');console.log('cases :',e2.length,await p.$$eval('.cl',a=>a.map(x=>x.textContent.trim())));
 const v2=[30,30,30,30,30,5];for(let i=0;i<v2.length;i++)await e2[i].fill(String(v2[i]));await p.click('[data-act=cchk]');console.log('calcul :',await p.evaluate(()=>[T.S.m[0].cdone,T.S.m[0].msg]));
 console.log('cases posées :',await pose(p,0),await p.evaluate(()=>T.S.m[0].msg));await p.screenshot({path:__dirname+'/vig/t18-oeufs.png',fullPage:true});await p.close();
+
+// 4. cas élargis : argent avec reste, 120 œufs par boîtes de 12, 25 paquets
+const cases=[{kind:'partage',supported:true,fam:'egal',statement:'Grand-père partage 1 000 F entre ses 3 petits-enfants. Combien chacun reçoit-il ? Combien reste-t-il ?',giver:{name:'GRAND-PÈRE',g:'m'},kids:[{name:'KOFI',g:'m'},{name:'AMA',g:'f'},{name:'YAO',g:'m'}],total:1000,diff:null,k:null,money:true,item:null,place:'maison',lines:[]},
+ {kind:'partage',supported:true,fam:'groupe',statement:'Une vendeuse range 120 œufs dans des boîtes de 12. Combien de boîtes remplit-elle ?',giver:{name:'LA VENDEUSE',g:'f'},kids:[],total:120,k:12,box:{sing:'boîte',plur:'boîtes',g:'f'},diff:null,money:false,item:{sing:'œuf',plur:'œufs',kind:'objet',color:'blanc'},place:'marche',lines:[]},
+ {kind:'partage',supported:true,fam:'groupe',statement:'On met 203 bonbons dans des sachets de 8. Combien de sachets peut-on remplir ? Combien de bonbons reste-t-il ?',giver:{name:'',g:'m'},kids:[],total:203,k:8,box:{sing:'sachet',plur:'sachets',g:'m'},diff:null,money:false,item:{sing:'bonbon',plur:'bonbons',kind:'sucrerie',color:'rouge'},place:'maison',lines:[]}];
+for(const [ci,c] of cases.entries()){p=await open(c);const o=await p.evaluate(()=>[T.S.step,T.S.ex&&T.S.ex.fam,T.S.ex&&(T.S.ex.rest??T.S.ex.u),T.S.status]);console.log('\n'+c.statement,'→',JSON.stringify(o));if(o[0]!==1){await p.close();continue}
+ await p.evaluate(()=>{T.S.max=3;T.render()});await p.click('[data-go="3"]');
+ if(c.fam==='groupe'){await p.click('[data-act=takek]');console.log(' prendre :',await p.evaluate(()=>[T.S.m[0].sel.length,T.S.m[0].msg]));await p.click('[data-z="b0"] .zh b');console.log(' boîte 1 :',await p.evaluate(()=>document.querySelector('[data-z="b0"] .zt').textContent))}
+ for(let h=0;h<4;h++)await p.click('[data-act=hint]');await p.click('[data-act=check]');console.log(' fini :',await p.evaluate(()=>T.S.m[0].msg));
+ const lines=await p.$$eval('.cl',a=>a.map(x=>x.textContent.trim()+' ['+x.querySelectorAll('input').length+']'));console.log(' lignes :',lines);
+ const want=await p.evaluate(()=>{const E=T.S.ex;const Q=Math.floor(E.total/(E.k||E.kids.length)),r=E.total%(E.k||E.kids.length);return{Q,r}});
+ // remplit chaque case avec la bonne valeur, lue dans la page
+ const vals=await p.evaluate(()=>[...document.querySelectorAll('[data-cb]')].map(el=>el.dataset.cb));
+ const exp=await p.evaluate(()=>{const E=T.S.ex,m=T.S.m[0];return null});
+ await p.evaluate(()=>{const E=T.S.ex;const L=window.__lines;});
+ for(const id of vals){const v=await p.evaluate(id=>{const [l,i]=id.split('-').map(Number);return T.calcLines(T.S.ex,T.S.m[0])[l].toks[i].e},id);await p.fill(`[data-cb="${id}"]`,String(v))}
+ await p.click('[data-act=cchk]');console.log(' calcul :',await p.evaluate(()=>T.S.m[0].cdone));
+ console.log(' posé :',await pose(p,0),await p.evaluate(()=>T.S.m[0].msg));await p.screenshot({path:__dirname+'/vig/t18-cas'+ci+'.png',fullPage:true});
+ await p.click('.calcp [data-go="4"]');console.log(' schéma ok, défi :',await p.evaluate(()=>T.S.tr&&T.S.tr.text));await p.close()}
 // 3. calculs simples : toujours posés
 p=await b.newPage({viewport:{width:420,height:900}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/test.html');
 console.log('\nposé 3+4 :',await p.evaluate(()=>{const P=T.buildPose('+',[3,4]);return[P.seq.length,P.intro,P.seq[0].ask]}));

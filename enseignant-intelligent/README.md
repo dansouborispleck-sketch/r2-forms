@@ -14,7 +14,7 @@ node tests/t14.js                 # réponses de Claude simulées (bonne, fausse
 node tests/t15.js                 # vignettes simulées : affichage au fil du récit, bande d'images, nettoyage
 node tests/t16.js                 # groupement joué comme un enfant (erreurs comprises) et calcul de confirmation
 node tests/t17.js                 # voix par personnage, lecture à chaque étape, reprise au premier toucher ; effet manga
-node tests/t18.js                 # partage égal avec reste, 150 œufs par plateaux de 30 (paquets de 10), opération posée après le calcul
+node tests/t18.js                 # partages avec reste (objets et argent), grands rangements (paquets de 10, jusqu’à 300 objets un par un, 25 paquets), opération posée
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
 ```
