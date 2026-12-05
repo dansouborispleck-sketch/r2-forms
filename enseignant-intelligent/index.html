@@ -283,47 +283,7 @@ const ITEMC={orange:'#f28c28',rouge:'#d93b3b',jaune:'#f2c230',vert:'#4caf50',ble
 const COL=['#e03131','#1c7ed6','#8f3fd6','#e64980','#2f9e44'];
 const NAMES=[['AÏCHA','f'],['KOSSI','m'],['AFI','f'],['KOMLAN','m'],['ESSI','f'],['YAO','m'],['AMA','f'],['KODJO','m'],['SÉNA','f'],['EDEM','m'],['ABLA','f'],['KOFFI','m'],['MAWUSI','f'],['DODZI','m']];
 const BILLC={10000:'#6a4c93',5000:'#2a7f62',2000:'#1f6fb2',1000:'#c0611f',500:'#3d78c2'};
-const EXAMPLES=[
-{title:'La récompense de M. KUNA',text:'Pour récompenser ses élèves MAWULE et TEDO après un bon travail, M. KUNA leur offre une somme de 27 000 FCFA. MAWULE doit prendre 3 000 FCFA de plus que TEDO. Combien chacun doit-il prendre ?',
-d:{fam:'diff',giver:{name:'M. KUNA',g:'m'},kids:[{name:'MAWULE',g:'m'},{name:'TEDO',g:'m'}],total:27000,diff:3000,money:true,place:'ecole',lines:[{who:'giver',text:'MAWULE, TEDO, vous avez bien travaillé tous les deux.'}]}},
-{title:'Les mangues de Maman AFI',text:'Maman AFI rapporte 60 mangues du marché. Elle les partage également entre ses 4 enfants : ESSI, KOMLAN, AMA et YAO. Combien de mangues chaque enfant reçoit-il ?',
-d:{fam:'egal',giver:{name:'MAMAN AFI',g:'f'},kids:[{name:'ESSI',g:'f'},{name:'KOMLAN',g:'m'},{name:'AMA',g:'f'},{name:'YAO',g:'m'}],total:60,money:false,item:{sing:'mangue',plur:'mangues',kind:'fruit',color:'orange'},place:'marche',lines:[{who:'giver',text:'Les enfants, regardez ce beau panier de mangues !'},{who:'kid3',text:'Oh, elles sentent bon !'}]}},
-{title:'Les sachets de mangues',text:'AFI a 23 mangues. Elle les range dans des sachets de 5 mangues. Combien de sachets peut-elle remplir ? Combien de mangues reste-t-il ?',
-d:{fam:'groupe',giver:{name:'AFI',g:'f'},kids:[],total:23,k:5,box:{sing:'sachet',plur:'sachets'},money:false,item:{sing:'mangue',plur:'mangues',kind:'fruit',color:'orange'},place:'marche',lines:[{who:'giver',text:'Regarde toutes ces mangues !'}]}},
-{title:'Le gain des cahiers',text:'En vendant des cahiers, KODJO et SÉNA ont gagné 12 000 F. KODJO doit recevoir 2 fois plus que SÉNA, car il a travaillé plus longtemps. Combien chacun reçoit-il ?',
-d:{fam:'ratio',giver:null,kids:[{name:'KODJO',g:'m'},{name:'SÉNA',g:'f'}],total:12000,k:2,money:true,place:'boutique',lines:[{who:'kid1',text:'Nous avons vendu tous les cahiers de la boutique !'},{who:'kid0',text:'J’ai travaillé plus longtemps que toi, tu te souviens ?'}]}},
-{title:'Les achats de Noël',text:'Pour la fête de Noël, maman va au marché avec une somme de 200 000F. Elle achète dans une boutique des habits à 36 500F, des chaussures à 12 465F, des jouets à 16 650F et des condiments pour 11 000F. Au retour, elle te demande de l’aider à faire le point de ses achats. a) Décompose les nombres 21 900 et 16 650. b) Arrondis le prix des chaussures à la dizaine près, puis à la centaine près. c) Calcule la dépense totale effectuée par maman. d) Calcule la somme ramenée à la maison. Maman a quitté la maison à 9 h 20 min et y est retournée à 17 h 45 min. e) Calcule la durée de ses courses. f) Transforme l’heure de départ de maman en minutes.',
-d:{kind:'general',place:'marche',cast:[{name:'MAMAN',role:'la maman',adult:true,g:'f'},{name:'KOSSI',role:'l’enfant',adult:false,g:'m'}],
-givens:[{id:'n1',value:200000,unit:'F',label:'la somme emportée par maman',owner:0,item:{kind:'argent'}},{id:'n2',value:36500,unit:'F',label:'le prix des habits',owner:0,item:{kind:'habit',color:'bleu'}},{id:'n3',value:12465,unit:'F',label:'le prix des chaussures',owner:0,item:{kind:'chaussure',color:'brun'}},{id:'n4',value:16650,unit:'F',label:'le prix des jouets',owner:0,item:{kind:'jouet',color:'rouge'}},{id:'n5',value:11000,unit:'F',label:'le prix des condiments',owner:0,item:{kind:'condiment',color:'rouge'}}],
-times:[{id:'h1',label:'l’heure de départ de maman',h:9,m:20},{id:'h2',label:'l’heure du retour de maman',h:17,m:45}],
-tasks:[{type:'decomp',title:'Décompose le nombre 21 900.',value:21900},{type:'decomp',title:'Décompose le nombre 16 650.',ref:'n4'},
-{type:'round',title:'Arrondis le prix des chaussures à la dizaine près, puis à la centaine près.',ref:'n3',to:[10,100]},
-{type:'calc',title:'Calcule la dépense totale effectuée par maman.',steps:[{a:'n2',op:'+',b:'n3',label:'le prix des habits et des chaussures',unit:'F',hint:'Pour trouver la dépense totale, maman réunit le prix de tous ses achats. Commence par les deux premiers.'},{a:'s1',op:'+',b:'n4',label:'le prix avec les jouets',unit:'F',hint:'On ajoute encore un achat : les jouets.'},{a:'s2',op:'+',b:'n5',label:'la dépense totale',unit:'F',hint:'Il reste un dernier achat à ajouter : les condiments.'}],answer:'Maman a dépensé {r} en tout.'},
-{type:'calc',title:'Calcule la somme ramenée à la maison par maman.',steps:[{a:'n1',op:'-',b:'t4',label:'la somme ramenée à la maison',unit:'F',hint:'Maman avait une somme au départ et en a dépensé une partie. Que lui reste-t-il ?'}],answer:'Maman ramène {r} à la maison.'},
-{type:'duration',title:'Calcule la durée des courses de maman.',from:'h1',to:'h2'},{type:'convert',title:'Transforme l’heure de départ de maman en minutes.',time:'h1'}],
-ask:'Aide-moi à faire le point de mes achats !',asker:0,
-lines:[{who:'lumi',text:'C’est bientôt Noël ! MAMAN part au marché avec {n1}.'},{who:0,text:'Dans la boutique, j’ai acheté des habits à {n2} et des chaussures à {n3}.'},{who:0,text:'Pour les jouets, j’ai payé {n4}, et pour les condiments, {n5}.'},{who:0,text:'Je suis partie de la maison à {h1} et je suis rentrée à {h2}.'},{who:1,text:'Bonne fête, maman ! Tu as fait beaucoup d’achats.'}]}},
-{title:'Le jardin de PAPA KOMLAN',text:'PAPA KOMLAN achète 4 m de grillage pour 6 000 F. Son jardin est un rectangle de 12 m de long et 8 m de large. a) Calcule le périmètre du jardin. b) Combien paiera-t-il pour clôturer tout le tour du jardin ? c) Calcule l’aire du jardin. d) Il plante un piquet tous les 2 m autour du jardin : combien de piquets lui faut-il ?',
-d:{kind:'general',place:'champ',cast:[{name:'PAPA KOMLAN',role:'le papa',adult:true,g:'m'},{name:'ESSI',role:'sa fille',adult:false,g:'f'}],
-givens:[{id:'n1',value:4,unit:'m',label:'la longueur de grillage achetée',owner:0,item:{kind:'mesure'}},{id:'n2',value:6000,unit:'F',label:'le prix de ce grillage',owner:0,item:{kind:'argent'}},{id:'n3',value:12,unit:'m',label:'la longueur du jardin',owner:0,item:{kind:'mesure'}},{id:'n4',value:8,unit:'m',label:'la largeur du jardin',owner:0,item:{kind:'mesure'}},{id:'n5',value:2,unit:'m',label:'l’écart entre deux piquets',owner:0,item:{kind:'mesure'}}],
-tasks:[{type:'formula',f:'perim_rect',args:{L:'n3',l:'n4'},title:'Calcule le périmètre du jardin.',answer:'Le tour du jardin mesure {r}.'},
-{type:'prop',q1:'n1',v1:'n2',q2:'t1',label:'le prix du grillage pour tout le tour',title:'Combien paiera-t-il pour clôturer tout le tour du jardin ?',answer:'PAPA KOMLAN paiera {r}.'},
-{type:'formula',f:'aire_rect',args:{L:'n3',l:'n4'},title:'Calcule l’aire du jardin.',answer:'L’aire du jardin est de {r}.'},
-{type:'formula',f:'plant_fermee',unit:'piquet',args:{P:'t1',e:'n5'},title:'Combien de piquets lui faut-il ?',answer:'Il lui faut {r}.'}],
-ask:'ESSI, aide-moi à préparer la clôture !',asker:0,
-lines:[{who:'lumi',text:'PAPA KOMLAN veut protéger son jardin des chèvres.'},{who:0,text:'Mon jardin est un rectangle de {n3} de long et {n4} de large.'},{who:0,text:'Au marché, {n1} de grillage coûtent {n2}.'},{who:1,text:'Et tu planteras un piquet tous les {n5} ?'}]}},
-{title:'La monnaie au marché',text:'AFI achète 6 mangues à 250 F l’une chez MAMAN ADJO. Elle paie avec un billet de 2 000 F. Combien MAMAN ADJO doit-elle lui rendre ?',
-d:{kind:'general',place:'marche',cast:[{name:'MAMAN ADJO',role:'la vendeuse',adult:true,g:'f'},{name:'AFI',adult:false,g:'f'}],
-givens:[{id:'n1',value:6,unit:'mangue',unit_plural:'mangues',label:'le nombre de mangues achetées',owner:1,item:{kind:'fruit',color:'orange'}},{id:'n2',value:250,unit:'F',label:'le prix d’une mangue',owner:0,item:{kind:'argent'}},{id:'n3',value:2000,unit:'F',label:'le billet donné par AFI',owner:1,item:{kind:'argent'}}],
-steps:[{a:'n1',op:'*',b:'n2',label:'le prix des mangues',unit:'F',hint:'AFI achète plusieurs mangues qui ont toutes le même prix. Quelle opération permet de répéter ce prix ?'},{a:'n3',op:'-',b:'s1',label:'la monnaie à rendre',unit:'F',hint:'MAMAN ADJO garde le prix des mangues et rend le reste du billet. Quelle opération ?'}],
-question:'Combien MAMAN ADJO doit-elle me rendre ?',answer:'MAMAN ADJO doit rendre {r} à AFI.',asker:1,
-lines:[{who:'lumi',text:'Au marché, AFI s’arrête devant l’étal de MAMAN ADJO.'},{who:1,text:'Bonjour ! Je voudrais {n1}, s’il vous plaît.'},{who:0,text:'Avec plaisir ! Une mangue coûte {n2}.'},{who:1,text:'Voici un billet de {n3}.'}]}},
-{title:'La clôture du champ',text:'Le champ de PAPA KOMLAN est un rectangle de 45 m de long et 30 m de large. Il veut l’entourer d’une clôture. Quelle longueur de clôture doit-il acheter ?',
-d:{kind:'general',place:'champ',cast:[{name:'PAPA KOMLAN',role:'le papa',adult:true,g:'m'},{name:'ESSI',role:'sa fille',adult:false,g:'f'}],
-givens:[{id:'n1',value:45,unit:'m',label:'la longueur du champ',owner:0,item:{kind:'mesure'}},{id:'n2',value:30,unit:'m',label:'la largeur du champ',owner:0,item:{kind:'mesure'}},{id:'n3',value:2,unit:'',label:'le nombre de fois qu’on fait longueur et largeur pour le tour',known:true,item:{kind:'mesure'}}],
-steps:[{a:'n1',op:'+',b:'n2',label:'une longueur et une largeur mises bout à bout',unit:'m',hint:'Pour faire le tour, on met bout à bout une longueur et une largeur. Quelle opération ?'},{a:'s1',op:'*',b:'n3',label:'le tour du champ',unit:'m',hint:'Un rectangle a deux longueurs et deux largeurs : on refait ce chemin deux fois. Quelle opération ?'}],
-question:'Papa, quelle longueur de clôture faut-il acheter ?',answer:'Il faut acheter {r} de clôture.',asker:1,
-lines:[{who:'lumi',text:'PAPA KOMLAN montre son champ à sa fille ESSI.'},{who:0,text:'Mon champ est un rectangle : il mesure {n1} de long et {n2} de large.'},{who:0,text:'Je veux l’entourer d’une clôture pour protéger les jeunes plants.'},{who:'lumi',text:'Un rectangle a deux longueurs et deux largeurs.'}]}}];
+const EXAMPLES=[];
 const ERR={nonplein:'paquet pas rempli jusqu’au bout',encore:'paquets encore possibles',trop:'paquet trop rempli',calc:'calcul qui ne correspond pas au plateau',table:'oublis sur la table',side:'parts laissées de côté',inverse:'parts inversées',equal:'parts égales au lieu de différentes',double:'écart doublé (toute la différence transférée)',ecart:'écart incorrect',ratio:'rapport « fois plus » incorrect',inegal:'parts inégales',vide:'une personne oubliée'};
 const $=s=>document.querySelector(s);
 let S,sample=null,tts=null,canImg=false,ctl=null;
@@ -1181,9 +1141,9 @@ const gTitle=E=>E.tasks.length>1?`${PLACES[E.place]} : ${E.tasks.length} tâches
 function startEx(ex,text,title){if(ex.mode==='general'){S.ex=ex;S.text0=text||'';S.title=title||gTitle(ex);S.tr=transferG(ex,text);S.m=[mkG(ex,0),S.tr?mkG(S.tr.ex,1):null];S.line=0;S.q=0;S.pick=[];S.qwrong=0;S.Q=questionsG(ex);S.qmsg=S.Q[0].q;S.tap=null;S.max=1;return}
 S.ex=ex;S.text0=text||summary(ex);S.title=title||`${list(nm(ex))} : ${q(ex,ex.total)}`;S.tr=transfer(ex);S.m=[mk(ex,0),mk(S.tr.ex,1)];
 S.line=0;S.q=0;S.pick=[];S.qwrong=0;S.Q=questions(ex);S.qmsg=S.Q[0].q;S.bar=0;S.barErr=0;S.bmsg=barIntro(ex);S.tap=null;S.max=1}
-function fresh(){const s={step:0,max:1,text:'',status:'',busy:false,draft:null,warn:[],recent:[]};S=s;const e=EXAMPLES[0];startEx(buildEx(normDraft(e.d,e.text)).ex,e.text,e.title);S.max=1;return S}
-function loadRecent(){try{const r=JSON.parse(localStorage.getItem('ei-recent')||'[]');return Array.isArray(r)?r.slice(0,4):[]}catch(e){return[]}}
-function saveRecent(title,d){try{const r=loadRecent().filter(x=>x.title!==title);r.unshift({title,d});localStorage.setItem('ei-recent',JSON.stringify(r.slice(0,4)))}catch(e){}}
+function fresh(){const s={step:0,max:0,text:'',status:'',busy:false,draft:null,warn:[],recent:[],ex:null,title:''};S=s;if(!EXAMPLES.length)return S;const e=EXAMPLES[0];startEx(buildEx(normDraft(e.d,e.text)).ex,e.text,e.title);S.max=1;return S}
+function loadRecent(){try{localStorage.removeItem('ei-recent')}catch(e){}return[]}
+function saveRecent(){}
 const sums=m=>{const u={t:0,s:0};m.pieces.forEach(p=>u[p.z]=(u[p.z]||0)+p.v);return u};
 const pid=()=>S.step===5?1:S.step===3?0:-1;
 /* ---------- views ---------- */
@@ -1204,11 +1164,10 @@ ${d.money?'':`<label>Objet (un)<input id="f-sing" data-f="item.sing" value="${es
 <p class="sum" id="sum">${r.ex?esc(sumLine(r.ex)):''}</p><ul class="errs" id="errs">${(r.errs||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
 <div class="row"><button class="btn go" data-act="create">Créer l’histoire</button><button class="btn" data-act="cancel">Annuler</button></div></section>`}
 const sumLine=E=>{const tg=targets(E),K=nm(E);if(E.fam==='groupe')return 'LUMI a compris : '+summary(E)+` Solution calculée : ${W(E).nb(gQ(E))} ${W(E).cpl(gQ(E))}, reste ${gR(E)}.`;return 'LUMI a compris : '+summary(E)+' Solution calculée : '+K.map((k,i)=>`${k} ${q(E,tg[i])}`).join(', ')+'.'};
-function v0(){const rec=S.recent;
-return `<h2>Choisis un exercice</h2><p class="meta">Les exemples sont prêts. Pour un nouvel exercice, colle ou photographie l’énoncé : Claude trouve lui-même les personnages et les tâches, sans rien demander à personne, puis l’histoire, les questions, les objets, les indices et le schéma se créent tout seuls.</p>
-<div class="exs">${EXAMPLES.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-ex="${i}"><b>${esc(e.title)}</b><span>${esc(e.text)}</span>${S.title===e.title?'<i>En cours</i>':''}</button>`).join('')}
-${rec.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-rec="${i}"><b>${esc(e.title)}</b><span>${esc(e.d.text||'Exercice créé récemment')}</span><i>${S.title===e.title?'En cours':'Créé récemment'}</i></button>`).join('')}</div>
-<div class="row"><button class="btn go" data-go="1">Commencer : ${esc(S.title)}</button></div>${rulesV()}
+function v0(){
+return `<h2>Nouvel exercice</h2><p class="meta">Colle ou photographie l’énoncé : Claude trouve lui-même les personnages et les tâches, puis l’histoire, les questions, les objets, les indices et le schéma se créent tout seuls.</p>
+${EXAMPLES.length?`<div class="exs">${EXAMPLES.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-ex="${i}"><b>${esc(e.title)}</b><span>${esc(e.text)}</span>${S.title===e.title?'<i>En cours</i>':''}</button>`).join('')}</div>`:''}
+${S.ex?`<div class="row"><button class="btn go" data-go="1">Reprendre : ${esc(S.title)}</button></div>`:''}${rulesV()}
 <section class="panel"><h3>Nouvel exercice</h3><label for="extext" class="meta">L’énoncé, tel qu’il est écrit dans le cahier ou le manuel</label>
 <textarea id="extext" placeholder="Exemple : ABLA et YAO se partagent 900 F. ABLA doit recevoir 300 F de plus que YAO. Combien chacun reçoit-il ?">${esc(S.text)}</textarea>
 <div class="row"><button class="btn go" data-act="read"${S.busy?' disabled':''}>Créer l’histoire</button>${canImg?`<label class="btn file">Photo de l’énoncé<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"${S.busy?' disabled':''}></label>`:''}${S.busy?'<button class="btn" data-act="stop">Arrêter</button>':''}</div>
@@ -1284,7 +1243,7 @@ const V=[v0,
 ()=>S.ex.mode==='general'?schemaG():bars(),
 ()=>!S.tr?`<h2>Nouveau défi</h2><p>Je n’ai pas pu fabriquer automatiquement une variante juste de cet énoncé. Propose à l’enfant un problème proche, puis reviens au bilan.</p><div class="row"><button class="btn go" data-go="6">Voir le bilan</button></div>`:`<h2>Nouveau défi</h2><div class="card"><p>${esc(S.tr.text)}</p><button class="spk" data-read aria-label="Écouter l’énoncé">${SPK}</button></div>`+(S.ex.mode==='general'?solveV(1):lumi('LUMI',S.m[1].msg)+manip(1)),
 ()=>`<h2>Bilan pour l’adulte</h2><p class="meta">Ce que la séance a permis d’observer.</p><dl class="rep">${(S.ex.mode==='general'?reportG():report()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="row"><button class="btn go" data-act="copy">Copier le bilan</button><button class="btn" data-act="again">Refaire cet exercice</button><button class="btn" data-go="0">Autre exercice</button></div>`];
-function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex.mode==='general'&&i===3?'Chercher':S.ex.fam==='groupe'&&i===3?'Ranger':S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
+function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex&&S.ex.mode==='general'&&i===3?'Chercher':S.ex&&S.ex.fam==='groupe'&&i===3?'Ranger':S.ex&&S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
 $('#stage').innerHTML=V[S.step]();const c=$('#steps [aria-current]');if(c){const n=c.parentNode;n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.clientWidth/2}}
 function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});sayStep(i);if(i===1)vigStart()}
 /* ---------- sharing logic ---------- */
