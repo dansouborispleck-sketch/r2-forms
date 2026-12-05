@@ -7,7 +7,7 @@ const BAD={...GOOD,tasks:[{type:'calc',title:'x',steps:[{a:'n3',op:'-',b:'n9'}]}
 async function run(seq,label,noClaude){const p=await b.newPage({viewport:{width:420,height:900}});p.on('pageerror',e=>errs.push(e.message));
  if(!noClaude)await p.addInitScript(seq=>{let i=0;window.__calls=[];window.claude={use:async n=>n==='sample'?{json:async(pr)=>{window.__calls.push(pr.length);const m=seq[Math.min(i++,seq.length-1)];if(m==='throw'){const e=new Error('x');e.code='rate_limited';throw e}return m},limits:async()=>({images:true})}:null}},seq);
  await p.goto('file://'+__dirname+'/test.html');await p.fill('#extext','AFI achète 6 mangues à 250 F l’une chez MAMAN ADJO. Elle paie avec un billet de 2 000 F. Combien doit-on lui rendre ?');await p.click('[data-act=read]');await p.waitForTimeout(400);
- const o=await p.evaluate(()=>({step:T.S.step,max:T.S.max,title:T.S.title,byClaude:T.S.byClaude,status:T.S.status,calls:window.__calls&&window.__calls.length,form:!!document.querySelector('#val')}));
+ const o=await p.evaluate(()=>({step:T.S.step,max:T.S.max,title:T.S.title,byAuto:T.S.byAuto,status:T.S.status,calls:window.__calls&&window.__calls.length,form:!!document.querySelector('#val')}));
  if(o.step===1&&label==='good')await p.screenshot({path:'claude-story.png',fullPage:true});
  console.log(label.padEnd(10),JSON.stringify(o));await p.close()}
 await run([GOOD],'good');await run([BAD,GOOD],'bad→good');await run([BAD,BAD,BAD],'bad×3');await run([{kind:'general',supported:false,reason:'C’est un exercice de tracé.'}],'unsup');await run(['throw'],'error');await run([],'no claude',true);

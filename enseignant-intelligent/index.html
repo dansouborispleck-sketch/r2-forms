@@ -270,7 +270,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <nav class="steps" id="steps" aria-label="Étapes de la séance"></nav>
 </div></header>
 <main id="stage"><p>Chargement…</p></main>
-<footer>Maquette de démonstration : personnages et billets stylisés. Les problèmes de partage ont des objets à manipuler ; les autres problèmes se résolvent étape par étape. Les nombres, les vérifications et les indices sont calculés par la page, jamais inventés par l’IA. Le bilan est indicatif, ce n’est pas une évaluation.</footer>
+<footer>Maquette de démonstration : personnages et billets stylisés. Les problèmes de partage ont des objets à manipuler ; les autres problèmes se résolvent étape par étape. Les nombres, les vérifications et les indices sont calculés par la page, jamais inventés. Le bilan est indicatif, ce n’est pas une évaluation.</footer>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -381,7 +381,7 @@ Règles de la forme 2 :
 - lines : 2 à 6 courtes répliques qui racontent l'histoire et donnent les données et les heures. Pour dire une donnée ou une heure, écris son id entre accolades ({n1}, {h1}), jamais le nombre lui-même. who : index du personnage, ou "lumi" pour la narratrice. Ne donne jamais une réponse. L'histoire suit fidèlement l'énoncé : chaque personnage ne dit que ce que l'énoncé lui attribue ou ce qu'il sait dans son rôle (la vendeuse annonce sa remise ; la cliente parle de ce qu'elle veut acheter), sans contresens sur qui fait quoi (qui achète, qui vend, qui reçoit). N'ajoute aucun fait absent de l'énoncé (lien de parenté, propriété, raison, événement), et ne remplace pas un lieu ou un objet de l'énoncé par un autre.
 
 Si ce n'est pas un problème de mathématiques que l'on peut raconter (par exemple un exercice de géométrie à tracer, un tableau ou un graphique à lire), réponds {"kind":"general","supported":false,"reason":"une phrase simple qui explique pourquoi"}.`;
-function errMsg(e){const c=e&&e.code;return c==='rate_limited'?'Trop de demandes pour le moment : réessaie dans un instant.':c==='refused'?'Claude n’a pas pu lire cet énoncé.':['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)?'Claude n’est pas disponible ici.':c==='image_rejected'?'Cette image ne peut pas être lue : essaie une autre photo.':'La lecture a échoué.'}
+function errMsg(e){const c=e&&e.code;return c==='rate_limited'?'Trop de demandes pour le moment : réessaie dans un instant.':c==='refused'?'Je n’ai pas pu lire cet énoncé.':['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)?'La création d’histoires n’est pas disponible ici.':c==='image_rejected'?'Cette image ne peut pas être lue : essaie une autre photo.':'La lecture a échoué.'}
 
 /* repair: drop what cannot be computed, so the story always starts */
 function repair(d){if(!d||d.kind!=='general')return d;const g=d.g;
@@ -395,13 +395,13 @@ for(let n=0;n<25;n++){const r=buildG(g);if(r.ex||!r.errs)break;const e=r.errs[0]
  else break}
 return d}
 function autoCreate(fix){const d=S.draft;if(!d||!d.supported)return false;if(fix)repair(d);const r=buildEx(d);if(!r.ex)return false;
-const title=r.ex.mode==='general'?gTitle(r.ex):`${list(nm(r.ex))} : ${q(r.ex,r.ex.total)}`;saveRecent(title,d);S.recent=loadRecent();startEx(r.ex,d.text||S.text,title);S.byClaude=true;S.draft=null;S.status='';S.text='';S.warn=[];go(1);return true}
-const failMsg='Claude n’a pas trouvé de problème de calcul à raconter dans ce texte. Vérifie que l’énoncé est complet, avec ses nombres et sa question, ou essaie une photo plus nette.';
+const title=r.ex.mode==='general'?gTitle(r.ex):`${list(nm(r.ex))} : ${q(r.ex,r.ex.total)}`;saveRecent(title,d);S.recent=loadRecent();startEx(r.ex,d.text||S.text,title);S.byAuto=true;S.draft=null;S.status='';S.text='';S.warn=[];go(1);return true}
+const failMsg='Je n’ai pas trouvé de problème de calcul à raconter dans ce texte. Vérifie que l’énoncé est complet, avec ses nombres et sa question, ou essaie une photo plus nette.';
 function giveUp(msg){S.draft=null;S.warn=[];S.max=0;S.step=0;S.status=msg;S.busy=false;render()}
 async function read(file){
 const text=S.text.trim();if(!file&&!text){S.status='Écris d’abord un énoncé, ou importe une photo.';render();return}
-if(!sample)return giveUp('Pour créer l’histoire, LUMI a besoin de Claude : ouvre cette page dans Claude et autorise-la à utiliser Claude.');
-ctl=new AbortController();S.busy=true;S.status=file?'Claude regarde la photo…':'Claude lit l’énoncé…';render();
+if(!sample)return giveUp('La création d’histoires n’est pas disponible ici.');
+ctl=new AbortController();S.busy=true;S.status=file?'Je regarde la photo…':'Je lis l’énoncé…';render();
 const base=PROMPT+formList()+(file?'\n\nL’énoncé est sur la photo jointe.':'\n\nÉnoncé :\n"""'+text.slice(0,2000)+'"""');let r=null,errs=null;
 for(let k=0;k<3;k++){const opts={signal:ctl.signal};if(file)opts.images=[file];
  const prompt=k===0?base:base+'\n\nTa réponse précédente :\n'+JSON.stringify(r).slice(0,6000)+'\n\nL’application n’a pas pu l’utiliser, pour ces raisons :\n- '+errs.join('\n- ')+'\nRelis l’énoncé et renvoie l’objet JSON complet, corrigé.';
@@ -409,8 +409,8 @@ for(let k=0;k<3;k++){const opts={signal:ctl.signal};if(file)opts.images=[file];
  const src=file?String(r&&r.statement||''):text;setDraft(normDraft(r,src),src);
  if(!S.draft.supported)return giveUp((S.draft.reason?S.draft.reason+' ':'')+failMsg);
  const b=buildEx(S.draft);if(b.ex){S.busy=false;autoCreate(false);return}
- errs=b.errs||['réponse incomplète'];if(k<2){S.status='Claude vérifie sa lecture…';render()}}
-S.busy=false;if(autoCreate(true))return;giveUp('Claude a lu l’énoncé trois fois sans réussir à en faire une histoire juste. Réessaie, ou vérifie que l’énoncé est complet.')}
+ errs=b.errs||['réponse incomplète'];if(k<2){S.status='Je vérifie ma lecture…';render()}}
+S.busy=false;if(autoCreate(true))return;giveUp('J’ai lu l’énoncé trois fois sans réussir à en faire une histoire juste. Réessaie, ou vérifie que l’énoncé est complet.')}
 function setDraft(d,src){S.draft=d;const ns=src?[...src.matchAll(/\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+/g)].map(m=>+m[0].replace(/\D/g,'')):[];
 S.warn=[];if(src){if(d.total&&!ns.includes(+d.total))S.warn.push(`le total ${fmt(d.total)} n’apparaît pas dans l’énoncé`);if(d.fam==='diff'&&d.diff&&!ns.includes(+d.diff))S.warn.push(`la différence ${fmt(d.diff)} n’apparaît pas dans l’énoncé`)}
 if(d.kind==='general'){S.warn=[];if(src)d.g.givens.filter(g=>!g.known&&g.value>0&&!ns.some(v=>Math.abs(v-g.value)<1e-9)&&![...src.matchAll(NUMRE)].some(m=>Math.abs(pNum(m[0])-g.value)<1e-9)).forEach(g=>S.warn.push(`la donnée « ${g.label} » (${fN(g.value)}) n’apparaît pas en chiffres dans l’énoncé`));if(!d.g.tasks.length)S.warn.push('aucune tâche : ajoute-les ci-dessous')}
@@ -509,7 +509,7 @@ const un=s=>String(s??'').replace(/[^A-Za-zÀ-ÿœ²³°%'\/ -]/g,'').trim().sli
 const OBJ=['habit','chaussure','jouet','condiment','riz','pain','poisson','savon','boisson','stylo','fruit','livre','bille','bonbon','oeuf','sac'];
 const GKINDS=[...OBJ,'argent','mesure','temps','autre'];
 const isObj=k=>OBJ.includes(k);
-/* --- computing every task: the page, never the AI, makes the numbers --- */
+/* --- computing every task: the page makes the numbers --- */
 function computeAll(E){const V={};E.givens.forEach(g=>V[g.id]=g.value);const T={};E.times.forEach(t=>T[t.id]=t);const R=[];let err='';
 const num=(t,i)=>{const v=t.ref?V[t.ref]:t.value;if(!(v>0))err=err||`Tâche ${i+1} : le nombre à utiliser est absent.`;return v};
 E.tasks.forEach((t,i)=>{let r={};const E1=`Tâche ${i+1}`;
@@ -1066,7 +1066,7 @@ function piece(E,p,sel){const a=`data-id="${p.id}" aria-pressed="${sel}"`,cl=sel
 if(E.money)return p.v>=500?`<button class="pc bill${cl}" ${a} style="background:${BILLC[p.v]||'#c0611f'}" aria-label="Billet de ${p.v} francs">${fmt(p.v)}</button>`:`<button class="pc coin${p.v<=50?' ag':''}${cl}" ${a} aria-label="Pièce de ${p.v} francs">${p.v}</button>`;
 const ic=`<svg viewBox="-12 -12 24 24" aria-hidden="true">${icon(E.item.kind,E.item.color)}</svg>`;
 return p.v===1?`<button class="pc unit${cl}" ${a} aria-label="Une ${esc(E.item.sing)}">${ic}</button>`:`<button class="pc pack${cl}" ${a} aria-label="Paquet de ${p.v} ${esc(E.item.plur)}">${ic}<span>${p.v}</span></button>`}
-/* ---------- vignettes: Claude draws each line of the story; the page cleans every drawing ---------- */
+/* ---------- vignettes: each line of the story gets a drawing; the page cleans every drawing ---------- */
 const VT=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','defs','linearGradient','radialGradient','stop','use']);
 const VA=new Set(['d','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','fx','fy','width','height','points','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','opacity','fill-opacity','stroke-opacity','fill-rule','transform','viewBox','id','offset','stop-color','stop-opacity','gradientUnits','gradientTransform','href']);
 const VVAL=/^[#\w\s.,%()\-+]*$/;
@@ -1113,7 +1113,7 @@ async function vigStart(){if(!sample||vrun||S.step!==1)return;if(!S.vig||vFor!==
 const E=S.ex,I=vigIdx(E);vrun=true;vctl=new AbortController();const sig=vctl.signal;
 try{for(;;){if(S.ex!==E||sig.aborted)break;const todo=I.filter(i=>!S.vig[i]&&!S.vigBad[i]);if(!todo.length)break;
  const i=todo.find(i=>i>=S.line)??todo[0];let svg='';
- for(let k=0;k<2&&!svg;k++){let r;try{r=await sample(vigPrompt(E,S.text0,i),{signal:sig})}catch(e){if(e&&e.code==='rate_limited'){S.vigMsg='Trop de demandes : les images reprendront plus tard.'}else if(!(e&&e.code==='cancelled'))S.vigMsg=e&&e.code==='not_granted'?'Les images ont besoin de Claude.':'';throw e}
+ for(let k=0;k<2&&!svg;k++){let r;try{r=await sample(vigPrompt(E,S.text0,i),{signal:sig})}catch(e){if(e&&e.code==='rate_limited'){S.vigMsg='Trop de demandes : les images reprendront plus tard.'}else if(!(e&&e.code==='cancelled'))S.vigMsg=e&&e.code==='not_granted'?'Les images ne sont pas disponibles ici.':'';throw e}
   svg=cleanSvg(r&&r.text,i)}
  if(S.ex!==E)break;if(svg){S.vig[i]=svg;S.vigNew=i}else S.vigBad[i]=1;if(S.step===1)render()}}
 catch(e){}finally{if(vFor===E){vrun=false;if(S.step===1)render()}}}
@@ -1127,7 +1127,7 @@ const cur=I.includes(S.line)?S.line:[...I].reverse().find(i=>i<S.line);if(cur==n
 const shown=V[cur]?cur:[...I].reverse().find(i=>i<cur&&V[i]),svg=shown!=null?V[shown]:'',fresh=svg&&S.vigNew===shown;if(fresh)S.vigNew=null;
 const wait=!V[cur]&&!S.vigBad?.[cur]&&vrun;
 S.lmax=Math.max(S.lmax||0,S.line);const past=I.filter(i=>i<=S.lmax&&V[i]);
-const note=wait?'Claude dessine cette scène…':S.vigMsg;
+const note=wait?'Je dessine cette scène…':S.vigMsg;
 return `<div class="vig">${vigSyms(E)}${svg?`<div class="vf${fresh?' in':''}" role="img" aria-label="Image de la réplique">${shown===cur?vigTalk(svg,E,cur):svg}</div>`:''}${note?`<p class="vm">${wait?'<i></i>':''}${esc(note)}</p>`:''}
 ${past.length>1?`<div class="strip" aria-label="Les images déjà racontées">${past.map(i=>`<button data-vl="${i}"${i===shown?' aria-current="true"':''} aria-label="Revoir la réplique ${i+1}">${V[i]}</button>`).join('')}</div>`:''}
 </div>`}
@@ -1165,13 +1165,13 @@ ${d.money?'':`<label>Objet (un)<input id="f-sing" data-f="item.sing" value="${es
 <div class="row"><button class="btn go" data-act="create">Créer l’histoire</button><button class="btn" data-act="cancel">Annuler</button></div></section>`}
 const sumLine=E=>{const tg=targets(E),K=nm(E);if(E.fam==='groupe')return 'LUMI a compris : '+summary(E)+` Solution calculée : ${W(E).nb(gQ(E))} ${W(E).cpl(gQ(E))}, reste ${gR(E)}.`;return 'LUMI a compris : '+summary(E)+' Solution calculée : '+K.map((k,i)=>`${k} ${q(E,tg[i])}`).join(', ')+'.'};
 function v0(){
-return `<h2>Nouvel exercice</h2><p class="meta">Colle ou photographie l’énoncé : Claude trouve lui-même les personnages et les tâches, puis l’histoire, les questions, les objets, les indices et le schéma se créent tout seuls.</p>
+return `<h2>Nouvel exercice</h2><p class="meta">Colle ou photographie l’énoncé : KITOKO trouve lui-même les personnages et les tâches, puis l’histoire, les questions, les objets, les indices et le schéma se créent tout seuls.</p>
 ${EXAMPLES.length?`<div class="exs">${EXAMPLES.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-ex="${i}"><b>${esc(e.title)}</b><span>${esc(e.text)}</span>${S.title===e.title?'<i>En cours</i>':''}</button>`).join('')}</div>`:''}
 ${S.ex?`<div class="row"><button class="btn go" data-go="1">Reprendre : ${esc(S.title)}</button></div>`:''}${rulesV()}
 <section class="panel"><h3>Nouvel exercice</h3><label for="extext" class="meta">L’énoncé, tel qu’il est écrit dans le cahier ou le manuel</label>
 <textarea id="extext" placeholder="Exemple : ABLA et YAO se partagent 900 F. ABLA doit recevoir 300 F de plus que YAO. Combien chacun reçoit-il ?">${esc(S.text)}</textarea>
 <div class="row"><button class="btn go" data-act="read"${S.busy?' disabled':''}>Créer l’histoire</button>${canImg?`<label class="btn file">Photo de l’énoncé<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"${S.busy?' disabled':''}></label>`:''}${S.busy?'<button class="btn" data-act="stop">Arrêter</button>':''}</div>
-<p class="meta" id="status" aria-live="polite">${esc(S.status||(sample?'Claude lit l’énoncé et crée l’histoire, ses personnages et ses tâches.':'Pour créer une histoire, cette page doit être ouverte dans Claude.'))}</p></section>
+<p class="meta" id="status" aria-live="polite">${esc(S.status||(sample?'KITOKO lit l’énoncé et crée l’histoire, ses personnages et ses tâches.':'La création d’histoires n’est pas disponible ici.'))}</p></section>
 `}
 /* --- confirming the board with a written calculation, on the same page --- */
 function calcLines(E,m){const K=nm(E),T=E.total,U=E.money?'F':E.item.plur,b=(e,z)=>({e,z}),L=[];
@@ -1236,7 +1236,7 @@ return[['Exercice',S.title],['Compréhension de l’histoire',S.q>=S.Q.length?`T
 ['Schéma et calcul écrit',S.bar>=B.steps.length?`Réussi, ${pl(S.barErr,'erreur')} reprise${S.barErr>1?'s':''}`:'Non terminé'],
 ['Nouveau défi',m1.done?`Réussi en ${pl(m1.checks,'vérification')}, ${pl(m1.hints,'indice')}`:'Non terminé'],['Erreurs au nouveau défi',errs(m1)],['Lecture',read]]}
 const V=[v0,
-()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t,sp)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
+()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t,sp)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byAuto?'<p class="meta">Histoire, personnages et tâches créés à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
 ()=>{const Q=S.Q,end=S.q>=Q.length,qq=Q[S.q];const GM=S.ex.mode==='general';return scene(S.ex,end?(GM?[]:S.ex.kids.map((_,i)=>'kid'+i)):qq.hl,S.tap)+lumi('LUMI',S.qmsg)+(S.q?`<ul class="done-q">${Q.slice(0,S.q).map(x=>`<li>${esc(x.done)}</li>`).join('')}</ul>`:'')+
 (end?`<div class="row"><button class="btn go" data-go="3">${GM?'Passer à la recherche':S.ex.fam==='groupe'?'Passer au rangement':'Passer au partage'}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
 ()=>S.ex.mode==='general'?`<h2>Chercher</h2>`+solveV(0):`<h2>${S.ex.fam==='groupe'?'Ranger par paquets':'Partage'}</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
@@ -1329,7 +1329,7 @@ copy:b=>{const txt='Bilan de séance\n'+(S.ex.mode==='general'?reportG():report(
 again:()=>{startEx(S.ex,S.text0,S.title);go(1)}};
 document.addEventListener('click',e=>{const t=e.target;
 const g=t.closest('[data-go]');if(g){if(!g.disabled)go(+g.dataset.go);return}
-const ex=t.closest('[data-ex],[data-rec]');if(ex){const src=ex.dataset.ex!=null?EXAMPLES[+ex.dataset.ex]:S.recent[+ex.dataset.rec];if(!src)return;const dd=normDraft(src.d,src.d.text||src.text),r=buildEx(dd);if(r.ex){startEx(r.ex,src.text||src.d.text,src.title);S.byClaude=!!ex.dataset.rec;S.draft=null;render()}return}
+const ex=t.closest('[data-ex],[data-rec]');if(ex){const src=ex.dataset.ex!=null?EXAMPLES[+ex.dataset.ex]:S.recent[+ex.dataset.rec];if(!src)return;const dd=normDraft(src.d,src.d.text||src.text),r=buildEx(dd);if(r.ex){startEx(r.ex,src.text||src.d.text,src.title);S.byAuto=!!ex.dataset.rec;S.draft=null;render()}return}
 const c=t.closest('.chr');if(c){S.tap=c.dataset.c;render();const C=castOf(S.ex).find(x=>x.id===S.tap);say(S.tap==='lumi'?'Lumi, la luciole. Elle éclaire ce qu’il faut regarder.':C?C.name:'',S.tap);return}
 const vl=t.closest('[data-vl]');if(vl){S.line=+vl.dataset.vl;render();const l=storyOf(S.ex)[S.line];say(l[2],l[0]);return}
 if(t.closest('[data-say]')){const b=$('#bub .t');if(b)say(b.textContent,$('#bub').dataset.sp);return}
