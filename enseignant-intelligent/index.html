@@ -284,7 +284,7 @@ const COL=['#e03131','#1c7ed6','#8f3fd6','#e64980','#2f9e44'];
 const NAMES=[['AÏCHA','f'],['KOSSI','m'],['AFI','f'],['KOMLAN','m'],['ESSI','f'],['YAO','m'],['AMA','f'],['KODJO','m'],['SÉNA','f'],['EDEM','m'],['ABLA','f'],['KOFFI','m'],['MAWUSI','f'],['DODZI','m']];
 const BILLC={10000:'#6a4c93',5000:'#2a7f62',2000:'#1f6fb2',1000:'#c0611f',500:'#3d78c2'};
 const EXAMPLES=[];
-const ERR={nonplein:'paquet pas rempli jusqu’au bout',encore:'paquets encore possibles',trop:'paquet trop rempli',calc:'calcul qui ne correspond pas au plateau',table:'oublis sur la table',side:'parts laissées de côté',inverse:'parts inversées',equal:'parts égales au lieu de différentes',double:'écart doublé (toute la différence transférée)',ecart:'écart incorrect',ratio:'rapport « fois plus » incorrect',inegal:'parts inégales',vide:'une personne oubliée'};
+const ERR={nonplein:'paquet pas rempli jusqu’au bout',encore:'partage arrêté trop tôt (on pouvait encore donner ou remplir)',trop:'paquet trop rempli',calc:'calcul qui ne correspond pas au plateau',table:'oublis sur la table',side:'parts laissées de côté',inverse:'parts inversées',equal:'parts égales au lieu de différentes',double:'écart doublé (toute la différence transférée)',ecart:'écart incorrect',ratio:'rapport « fois plus » incorrect',inegal:'parts inégales',vide:'une personne oubliée'};
 const $=s=>document.querySelector(s);
 let S,sample=null,tts=null,canImg=false,ctl=null;
 /* ---------- speech ---------- */
@@ -307,15 +307,15 @@ function sayStep(i){if(i===1){const l=storyOf(S.ex)[S.line];if(l)say(l[2],l[0])}
 const q=(E,n)=>E.money?fmt(n)+'\u00a0F':fmt(n)+'\u00a0'+(n>1?E.item.plur:E.item.sing);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
 const nm=E=>E.kids.map(k=>k.name);
-function targets(E){const T=E.total;if(E.fam==='groupe')return[];if(E.fam==='diff'){const b=(T-E.diff)/2;return[b+E.diff,b]}if(E.fam==='ratio'){const b=T/(E.k+1);return[E.k*b,b]}return E.kids.map(()=>T/E.kids.length)}
+function targets(E){const T=E.total;if(E.fam==='groupe')return[];if(E.fam==='diff'){const b=(T-E.diff)/2;return[b+E.diff,b]}if(E.fam==='ratio'){const b=T/(E.k+1);return[E.k*b,b]}return E.kids.map(()=>Math.floor(T/E.kids.length))}
 const gQ=E=>Math.floor(E.total/E.k),gR=E=>E.total%E.k,de=x=>(/^[aeiouyéèêàâîôûœh]/i.test(x)?"d’":"de ")+x;
 const NONC=/^(tas|rangée|rang|groupe|équipe|ligne|file|bouquet|botte|pile|colonne|paquet|lot|tour|part)s?$/;
 function W(E){const B=E.box,s=B.sing,p=B.plur,f=B.g?B.g==='f':/e$/.test(s)&&!/^(groupe|panier|verre|seau|pagne|carton)$/.test(s),v=/^[aeiouéèêàâîôû]/i.test(s),c=!NONC.test(s);
 return{s,p,f,c,un:(f?'une ':'un ')+s,autre:(f?'une autre ':'un autre ')+s,le:(v?'l’':f?'la ':'le ')+s,Le:(v?'L’':f?'La ':'Le ')+s,Ce:(f?'Cette ':v?'Cet ':'Ce ')+s,il:f?'elle':'il',
  cpl:n=>f?(n>1?'complètes':'complète'):(n>1?'complets':'complet'),inf:c?'remplir':'faire',v3:c?'remplit':'fait',put1:c?'Je les range dans des':'Je les mets par',put3:c?'On les range dans des':'On les met par',nb:n=>`${n} ${n>1?p:s}`}}
-function makePieces(E){if(E.fam==='groupe')return Array.from({length:E.total},(_,id)=>({id,v:1,z:'t'}));
+function makePieces(E){if(E.fam==='groupe'){const u=E.u||1;return Array.from({length:E.total/u},(_,id)=>({id,v:u,z:'t'}))}
 const D=E.money?[1,5,10,25,50,100,200,500,1000,2000,5000,10000]:[1,10,100],T=E.total,tg=targets(E);
-const parts=E.fam==='diff'?[tg[1],tg[1],E.diff]:E.fam==='ratio'?Array(E.k+1).fill(tg[1]):tg;
+const parts=E.fam==='diff'?[tg[1],tg[1],E.diff]:E.fam==='ratio'?Array(E.k+1).fill(tg[1]):E.rest?[...tg,E.rest]:tg;
 const m=D.find(x=>T/x<=30)||D[D.length-1];
 const dec=p=>{const o=[];let r=p;for(const x of D.filter(x=>x<=m).reverse())while(r>=x){o.push(x);r-=x}return o};
 const vs=parts.flatMap(dec);
@@ -348,7 +348,7 @@ const PROMPT=`Tu lis un énoncé de problème de mathématiques de l'école prim
 FORME 1, seulement si c'est un partage d'une quantité entre des personnes (avec une différence, « fois plus », ou en parts égales), ou un groupement (on range des objets par paquets, sachets, boîtes… de même taille et on cherche combien on en remplit) :
 {"kind":"partage","supported":true,"fam":"diff","statement":"l'énoncé recopié mot pour mot","giver":{"name":"M. KUNA","g":"m"},"kids":[{"name":"MAWULE","g":"m"},{"name":"TEDO","g":"m"}],"total":27000,"diff":3000,"k":null,"money":true,"item":null,"place":"ecole","lines":[{"who":"giver","text":"Vous avez bien travaillé tous les deux."}]}
 Exemple de groupement : {"kind":"partage","supported":true,"fam":"groupe","statement":"l'énoncé recopié mot pour mot","giver":{"name":"AFI","g":"f"},"kids":[],"total":23,"k":5,"box":{"sing":"sachet","plur":"sachets","g":"m"},"diff":null,"money":false,"item":{"sing":"mangue","plur":"mangues","kind":"fruit","color":"orange"},"place":"marche","lines":[{"who":"giver","text":"Regarde toutes ces mangues !"}]}
-- fam "diff" : l'une reçoit une quantité de plus que l'autre ; "ratio" : l'une reçoit k fois plus (le double : k=2) ; "egal" : parts égales entre 2 à 5 personnes ; "groupe" : on range des objets par paquets de même taille (k = le nombre d'objets dans un paquet, box = le nom du contenant ou du regroupement (sachet, boîte, tas, rangée…) au singulier et au pluriel, avec son genre g ("m" ou "f"), giver = la personne qui range ou un nom vide, kids = []). Le groupement se fait seulement avec des objets (money false), 100 objets au plus. Mets en premier dans kids celle qui reçoit le plus. Si des personnes ne sont pas nommées (« ses 4 enfants »), invente des prénoms courants du Togo ou du Bénin.
+- fam "diff" : l'une reçoit une quantité de plus que l'autre ; "ratio" : l'une reçoit k fois plus (le double : k=2) ; "egal" : parts égales entre 2 à 5 personnes ; "groupe" : on range des objets par paquets de même taille (k = le nombre d'objets dans un paquet, box = le nom du contenant ou du regroupement (sachet, boîte, tas, rangée…) au singulier et au pluriel, avec son genre g ("m" ou "f"), giver = la personne qui range ou un nom vide, kids = []). Le groupement se fait seulement avec des objets (money false), 100 objets au plus (jusqu’à 1000 si le paquet compte 10, 20, 30… objets). Un partage égal d’objets peut laisser un reste (« Combien en reste-t-il ? ») : c’est toujours "egal", avec le total exact de l’énoncé. Mets en premier dans kids celle qui reçoit le plus. Si des personnes ne sont pas nommées (« ses 4 enfants »), invente des prénoms courants du Togo ou du Bénin.
 - money : true si c'est de l'argent, sinon item = {"sing":"mangue","plur":"mangues","kind":"fruit|livre|bille|bonbon|oeuf|sac|autre","color":"orange|rouge|jaune|vert|bleu|violet|brun"}.
 - lines : 1 à 3 répliques de contexte, sans aucun nombre, sans parler du partage. Elles n'ajoutent aucun fait absent de l'énoncé : pas de lien de parenté (« mes enfants »), de métier ou de raison qui n'y figure pas.
 
@@ -424,16 +424,17 @@ if(!(T>0))errs.push('Indique la quantité totale.');
 else if(T>(d.money?10000000:500))errs.push(d.money?'Cette somme est trop grande pour la maquette.':'Plus de 500 objets, c’est trop pour les manipuler.');
 else{if(d.fam==='diff'){const x=+d.diff;if(!(x>0))errs.push('Indique la différence.');else if(x>=T)errs.push('La différence doit être plus petite que le total.');else if((T-x)%2)errs.push(`Le partage ne tombe pas juste : ${fmt(T)} − ${fmt(x)} = ${fmt(T-x)} ne se partage pas en deux.`)}
 if(d.fam==='ratio'){const k=+d.k;if(!(k>=2&&k<=10))errs.push('Le nombre de fois doit être entre 2 et 10.');else if(T%(k+1))errs.push(`Le partage ne tombe pas juste : ${fmt(T)} ne se partage pas en ${k+1} parts égales.`)}
-if(d.fam==='egal'&&n>=2&&T%n)errs.push(`${fmt(T)} ne se partage pas juste entre ${n} personnes.`)}
+if(d.fam==='egal'&&n>=2&&T%n&&d.money)errs.push(`${fmt(T)} ne se partage pas juste entre ${n} personnes.`)}
 if(!d.money&&!d.item.sing)errs.push('Indique le nom de l’objet.');
 if(errs.length)return{errs};
-return{ex:{fam:d.fam,giver:d.giver.name?{...d.giver}:null,kids:K.map(k=>({...k})),total:T,diff:d.fam==='diff'?+d.diff:null,k:d.fam==='ratio'?+d.k:null,money:!!d.money,item:d.money?null:{...d.item},place:d.place,lines:d.lines||[]}}}
+return{ex:{fam:d.fam,giver:d.giver.name?{...d.giver}:null,kids:K.map(k=>({...k})),total:T,diff:d.fam==='diff'?+d.diff:null,k:d.fam==='ratio'?+d.k:null,rest:d.fam==='egal'&&!d.money&&n>=2?T%n:0,money:!!d.money,item:d.money?null:{...d.item},place:d.place,lines:d.lines||[]}}}
 function buildGrp(d){const errs=[],T=+d.total,k=+d.k,actor=d.giver.name?d.giver:(d.kids.find(x=>x.name)||null);
-if(!(T>0))errs.push('Indique la quantité totale.');else if(T>100)errs.push('Plus de 100 objets, c’est trop pour les ranger un par un.');
-if(!(k>=2&&k<=20))errs.push('Indique combien d’objets va dans un paquet (entre 2 et 20).');else if(T>0&&T<k)errs.push('Il y a moins d’objets que dans un seul paquet.');else if(T>0&&T/k>10)errs.push('Plus de 10 paquets, c’est trop pour les manipuler.');
+const u=(T>100||k>20)&&k%10===0&&T%10===0?10:1;
+if(!(T>0))errs.push('Indique la quantité totale.');else if(T>1000||(T>100&&u===1))errs.push('Plus de 100 objets, c’est trop pour les ranger un par un.');
+if(!(k>=2&&(k<=20||(u===10&&k<=100))))errs.push('Indique combien d’objets va dans un paquet (entre 2 et 20, ou 30, 40… jusqu’à 100).');else if(T>0&&T<k)errs.push('Il y a moins d’objets que dans un seul paquet.');else if(T>0&&T/k>10)errs.push('Plus de 10 paquets, c’est trop pour les manipuler.');
 if(d.money)errs.push('Le groupement se fait avec des objets, pas avec de l’argent.');if(!d.item.sing)errs.push('Indique le nom de l’objet.');
 if(errs.length)return{errs};
-return{ex:{fam:'groupe',giver:null,kids:actor?[{name:actor.name,g:actor.g}]:[],total:T,diff:null,k,box:d.box&&d.box.sing?{...d.box}:boxOf(''),money:false,item:{...d.item},place:d.place,lines:(d.lines||[]).map(l=>({...l,who:l.who==='giver'?'kid0':l.who}))}}}
+return{ex:{fam:'groupe',giver:null,kids:actor?[{name:actor.name,g:actor.g}]:[],total:T,diff:null,k,u,box:d.box&&d.box.sing?{...d.box}:boxOf(''),money:false,item:{...d.item},place:d.place,lines:(d.lines||[]).map(l=>({...l,who:l.who==='giver'?'kid0':l.who}))}}}
 /* ---------- texts built from the structure ---------- */
 function summary(E){const K=nm(E),T=E.total;if(E.fam==='groupe')return (w=>`Nous devons ranger ${q(E,T)} ${w.c?'dans des':'par'} ${w.p} de ${E.k}. Combien ${de(w.p)} peut-on ${w.inf}, et combien en reste-t-il ?`)(W(E));return E.fam==='diff'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit être ${q(E,E.diff)} plus grande que celle de ${K[1]}.`:E.fam==='ratio'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit valoir ${E.k} fois celle de ${K[1]}.`:`Nous devons partager ${q(E,T)} entre ${list(K)}, en parts égales.`}
 function story(E){const K=nm(E),G=E.giver,T=E.total,L=[['lumi','LUMI','Salut ! Regarde bien qui parle dans cette histoire. Tu peux toucher les personnages.']];
@@ -444,7 +445,7 @@ const sp=G?['giver',G.name]:['lumi','LUMI'],give=G?(E.money?`Je vous donne ${q(E
 L.push([...sp,give]);
 if(E.fam==='diff')L.push([...sp,`${K[0]} doit recevoir ${q(E,E.diff)} de plus que ${K[1]}.`]);
 if(E.fam==='ratio')L.push([...sp,`${K[0]} doit recevoir ${E.k} fois plus que ${K[1]}.`]);
-if(E.fam==='egal')L.push([...sp,G?'Partagez tout, et que chacun ait la même part !':'Chacun doit avoir la même part.']);
+if(E.fam==='egal')L.push([...sp,E.rest?(G?'Partagez, et que chacun ait la même part ! Ce qui ne peut pas être partagé restera sur la table.':'Chacun doit avoir la même part. Ce qui ne peut pas être partagé restera sur la table.'):G?'Partagez tout, et que chacun ait la même part !':'Chacun doit avoir la même part.']);
 L.push(['kid'+(K.length-1),K[K.length-1],'Merci ! Mais comment allons-nous partager ?']);
 L.push(['lumi','LUMI','Bonne question ! Avant de partager, vérifions que nous avons bien compris l’histoire.']);return L}
 function questions(E){const K=nm(E),G=E.giver,T=E.total,o=(a,right)=>[...new Set(a.filter(x=>x>0))].sort((x,y)=>x-y).map(x=>q(E,x)).concat([]).filter((x,i,arr)=>arr.indexOf(x)===i);
@@ -466,7 +467,7 @@ function hints(E){const K=nm(E),T=E.total,tg=targets(E);
 if(E.fam==='groupe'){const k=E.k,P=E.item.plur,w=W(E),Q=gQ(E),r=gR(E);return[{t:`Prends ${k} ${P} et mets-les dans ${w.le} 1. Quand ${w.il} est ${w.cpl(1)}, ajoute ${w.autre}.`},{t:`Continue tant qu’il reste au moins ${k} ${P} sur la table. S’il en reste moins de ${k}, on ne peut plus ${w.inf} ${w.un} : ce qui reste reste sur la table.`},{t:`Compte de ${k} en ${k} : ${Array.from({length:Q},(_,i)=>(i+1)*k).join(', ')}… Combien de fois as-tu compté ?`},{t:`Voici la correction : ${w.nb(Q)} ${w.cpl(Q)}${r?` et ${q(E,r)} sur la table`:''}. Appuie sur Vérifier.`,act:'solve'}]}
 if(E.fam==='diff'){const d=E.diff,a=tg[0],b=tg[1];return[{t:`Regarde les deux conditions : tout doit être partagé, et ${K[0]} doit avoir ${q(E,d)} de plus que ${K[1]}.`},{t:`Une idée : mets d’abord ${q(E,d)} « de côté ». Ce sera le supplément de ${K[0]}. Ensuite, partage le reste en deux parts égales.`},{t:`Je te montre le début : j’ai mis ${q(E,d)} de côté. Partage ce qui reste sur la table en deux parts égales, puis donne ce qui est de côté à ${K[0]}.`,act:'side'},{t:`Voici la correction : on enlève ${q(E,d)}, il reste ${q(E,T-d)}. ${fmt(T-d)} ÷ 2 = ${fmt(b)} pour chacun. ${K[0]} reçoit ${fmt(b)} + ${fmt(d)} = ${q(E,a)} et ${K[1]} reçoit ${q(E,b)}. Appuie sur Vérifier.`,act:'solve'}]}
 if(E.fam==='ratio'){const k=E.k,a=tg[0],b=tg[1];return[{t:`Deux conditions : tout partager, et la part de ${K[0]} doit valoir ${k} fois celle de ${K[1]}.`},{t:`Une idée : fais des tas égaux. ${K[1]} reçoit 1 tas, ${K[0]} reçoit ${k} tas. Cela fait ${k+1} tas en tout.`},{t:`Chaque tas vaut ${fmt(T)} ÷ ${k+1} = ${q(E,b)}. Donne 1 tas à ${K[1]} et ${k} tas à ${K[0]}.`},{t:`Voici la correction : ${K[1]} reçoit ${q(E,b)} et ${K[0]} reçoit ${k} × ${fmt(b)} = ${q(E,a)}. Appuie sur Vérifier.`,act:'solve'}]}
-const n=K.length,s=T/n;return[{t:'Deux conditions : tout distribuer, et chacun doit avoir autant que les autres.'},{t:'Une idée : donne une part à chacun, chacun son tour, comme quand on distribue des cartes. Puis compare.'},{t:`Il y a ${q(E,T)} pour ${n} personnes. ${fmt(T)} ÷ ${n} = ${fmt(s)} : chacun doit avoir ${q(E,s)}.`},{t:`Voici la correction : chacun reçoit ${q(E,s)}. Appuie sur Vérifier.`,act:'solve'}]}
+const n=K.length,s=tg[0],r=E.rest||0;return[{t:r?`Deux conditions : chacun doit avoir autant que les autres, et on continue tant qu’on peut encore donner 1 ${E.item.sing} à chacun.`:'Deux conditions : tout distribuer, et chacun doit avoir autant que les autres.'},{t:'Une idée : donne une part à chacun, chacun son tour, comme quand on distribue des cartes. Puis compare.'},{t:r?`Il y a ${q(E,T)} pour ${n} personnes. ${n} × ${fmt(s)} = ${fmt(n*s)} : chacun peut avoir ${q(E,s)}, et il en reste ${fmt(r)}.`:`Il y a ${q(E,T)} pour ${n} personnes. ${fmt(T)} ÷ ${n} = ${fmt(s)} : chacun doit avoir ${q(E,s)}.`},{t:`Voici la correction : chacun reçoit ${q(E,s)}${r?` et ${q(E,r)} reste${r>1?'nt':''} sur la table`:''}. Appuie sur Vérifier.`,act:'solve'}]}
 function transferGrp(E){const k=E.k===5?4:E.k>=10?E.k-2:E.k+1,r=gR(E)?Math.max(1,Math.min(k-1,gR(E))):0;let Q=Math.max(2,gQ(E)+(gQ(E)>5?-2:1));Q=Math.max(1,Math.min(Q,9,Math.floor((100-r)/k)));const T=Q*k+r;
 const used=new Set(nm(E)),pool=NAMES.filter(x=>!used.has(x[0])),[name,g]=pool[(E.total*7)%pool.length]||['AFI','f'];
 const X={...E,k,total:T,kids:[{name,g}],lines:[],giver:null},P=E.item.plur,w=W(E),il=g==='f'?'elle':'il';
@@ -478,9 +479,9 @@ const pcs=makePieces(E),freq={};pcs.forEach(p=>freq[p.v]=(freq[p.v]||0)+1);const
 const r=[.6,.75,1.25,1.5][Math.floor(rnd()*4)],tg=targets(E),rd=x=>Math.max(st,Math.round(x*r/st)*st);let X;
 if(E.fam==='diff'){const b=rd(tg[1]),d=E.diff>st?E.diff-st:E.diff+st;X={...E,kids:take(2),total:2*b+d,diff:d}}
 else if(E.fam==='ratio'){const k=E.k===2?3:E.k-1,b=rd(tg[1]);X={...E,kids:take(2),total:(k+1)*b,k}}
-else{const n=E.kids.length===2?3:E.kids.length-1,s=rd(tg[0]);X={...E,kids:take(n),total:n*s}}
+else{const n=E.kids.length===2?3:E.kids.length-1,s=rd(tg[0]),r=E.rest?Math.min(E.rest,n-1):0;X={...E,kids:take(n),total:n*s+r,rest:r}}
 X.giver=null;X.lines=[];X.place=E.place;const K=nm(X);
-const text=X.fam==='diff'?`${K[0]} et ${K[1]} se partagent ${q(X,X.total)}. ${K[0]} doit recevoir ${q(X,X.diff)} de plus que ${K[1]}. Combien chacun doit-il recevoir ?`:X.fam==='ratio'?`${K[0]} et ${K[1]} se partagent ${q(X,X.total)}. ${K[0]} doit recevoir ${X.k} fois plus que ${K[1]}. Combien chacun reçoit-il ?`:`${list(K)} se partagent ${q(X,X.total)} en parts égales. Combien chacun reçoit-il ?`;
+const text=X.fam==='diff'?`${K[0]} et ${K[1]} se partagent ${q(X,X.total)}. ${K[0]} doit recevoir ${q(X,X.diff)} de plus que ${K[1]}. Combien chacun doit-il recevoir ?`:X.fam==='ratio'?`${K[0]} et ${K[1]} se partagent ${q(X,X.total)}. ${K[0]} doit recevoir ${X.k} fois plus que ${K[1]}. Combien chacun reçoit-il ?`:`${list(K)} se partagent ${q(X,X.total)} en parts égales. Combien chacun reçoit-il ?${X.rest?' Combien en reste-t-il ?':''}`;
 return{ex:X,text}}
 /* ---------- general problems: a situation with one or more tasks ---------- */
 const OPF={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b};
@@ -694,11 +695,11 @@ else if(Math.abs(v-X.r)<.005){stepDone(pi);m.msg='Oui ! '+m.msg}
 else{ts.resErr++;const o2=X.g===1&&Object.keys(OPF).find(o=>o!==ts.op&&Math.abs(OPF[o](A,B)-v)<.005);
 m.msg=o2?`Ce nombre est le résultat de ${fN(A)} ${SYM[o2]} ${fN(B)}. Ici, on fait ${OPN[ts.op]}.`:ts.op==='-'?`Pas tout à fait. Vérifie : ton résultat + ${fN(B)} doit redonner ${fN(A)}.`:ts.op==='/'?`Pas tout à fait. Vérifie : ton résultat × ${fN(B)} doit redonner ${fN(A)}.`:ts.op==='*'?`Pas tout à fait. Récite la table de ${fN(Math.min(A,B))}.`:'Pas tout à fait. Compte à partir du plus grand nombre.'}}
 /* one digit typed in the posed operation: checked at once, never filled in by LUMI */
-function poseKey(pi,id,raw,enter){const{m,ts}=cur(pi),ps=ts&&ts.pose;if(!ps)return false;const P=buildPose(ps.op,ps.nums),tg=P.seq[ps.k];if(!tg||tg.id!==id)return false;
+function poseKey(pi,id,raw,enter){const G=S.ex.mode==='general',m=S.m[pi],ts=G?cur(pi).ts:null,ps=G?ts&&ts.pose:!m.pdone&&m.pose;if(!ps)return false;const P=buildPose(ps.op,ps.nums),tg=P.seq[ps.k];if(!tg||tg.id!==id)return false;
 let v=String(raw||'').trim();if(!v)return false;if(!tg.multi)v=v.slice(-1);else if(!enter&&v.length<tg.ans.length)return false;
 const ok=tg.ans===','?/^[,.]$/.test(v):/^\d+$/.test(v)&&Number(v)===Number(tg.ans);
-if(ok){ps.k++;ps.hl=0;ps.bad=null;const nx=P.seq[ps.k];if(!nx){stepDone(pi);m.msg=`Bravo ! ${P.done}. ${m.msg}`}else m.msg=`${tg.after||['Oui !','Bien !','Exact !','C’est ça !'][ps.k%4]} ${nx.ask}`}
-else{ts.resErr++;ps.bad=id;m.msg=(tg.wrong&&tg.wrong(/^\d+$/.test(v)?Number(v):v))||'Ce n’est pas ça. Regarde bien et recommence.'}
+if(ok){ps.k++;ps.hl=0;ps.bad=null;const nx=P.seq[ps.k];if(!nx){if(G){stepDone(pi);m.msg=`Bravo ! ${P.done}. ${m.msg}`}else{m.pdone=true;m.msg=`Bravo ! ${P.done}. Tu as manipulé, écrit le calcul, puis posé l’opération comme en classe.`}}else m.msg=`${tg.after||['Oui !','Bien !','Exact !','C’est ça !'][ps.k%4]} ${nx.ask}`}
+else{if(G)ts.resErr++;else m.perr=(m.perr||0)+1;ps.bad=id;m.msg=(tg.wrong&&tg.wrong(/^\d+$/.test(v)?Number(v):v))||'Ce n’est pas ça. Regarde bien et recommence.'}
 return true}
 function readFields(n){const v={};for(let i=0;i<n;i++){const el=$('#pf'+i);v[i]=el?el.value:''}return v}
 function tableCheck(p,vals){const W=p.fields.length,n=p.n,ds=String(n),L=ds.length,typ=p.fields.map((f,i)=>String(vals[i]??'').trim());
@@ -740,9 +741,9 @@ const PLN=p=>p>=0?PLACE[p]:['dixièmes','centièmes','millièmes'][-p-1]||'déci
 const decs=x=>{const s=String(r2(x));return s.includes('.')?s.split('.')[1].length:0};
 const dg=(x,D,p)=>{const N=Math.round(x*10**D),k=p+D;return k<0?0:Math.floor(N/10**k)%10};
 const ilen=x=>String(Math.floor(Math.abs(x))).length;
-function poseNeeded(op,nums){if(nums.some(v=>!(v>=0)))return false;const ints=nums.every(Number.isInteger);
-if(op==='+')return !(ints&&nums.every(v=>v<10));if(op==='-')return !(ints&&nums[0]<20);if(op==='*')return !(ints&&nums[0]<10&&nums[1]<10);if(op==='/')return !(ints&&nums[0]<=100&&nums[1]<10&&nums[0]%nums[1]===0);return false}
-function buildPose(op,nums){return op==='+'?poseAdd(nums):op==='-'?poseSub(nums[0],nums[1]):op==='*'?poseMul(nums[0],nums[1]):poseDiv(nums[0],nums[1])}
+/* every operation is posed as in class, even the simplest one */
+function poseNeeded(op,nums){if(nums.some(v=>!(v>=0)))return false;if(op==='-')return nums[0]>=nums[1];if(op==='/')return nums[1]>0;return op==='+'||op==='*'}
+function buildPose(op,nums){return op==='+'?poseAdd(nums):op==='-'?poseSub(nums[0],nums[1]):op==='*'?poseMul(nums[0],nums[1]):poseDiv(nums[0],nums[1],op==='/r')}
 /* column addition: shared by the addition and by the sum of the lines of a multiplication */
 function addCols(nums,D,res,car,pre,nm){const seq=[],top=Math.max(...nums.map(ilen))-1;let carry=0;
 for(let p=-D;p<=top;p++){const ds=nums.filter(x=>p<0||p<=ilen(x)-1).map(x=>dg(x,D,p)),s=ds.reduce((a,b)=>a+b,0)+carry,expr=ds.join(' + ')+(carry?` + ${carry}`:''),last=p===top,name=nm(p);
@@ -784,7 +785,7 @@ else{row.cells[q+1]={id:`m${j}_${q+1}`};seq.push({id:`m${j}_${q+1}`,j,ans:String
 let resRow=rows[rows.length-1];if(multi){rows.push({cls:'line'});resRow={cls:'res',cells:res};rows.push(resRow);seq.push(...addCols(parts,0,res,car2,'A',p=>`${PLACE[p]} (addition des lignes)`))}
 let virg=null;if(Da+Db>0){virg={id:'virg',at:Da+Db};seq.push({id:'virg',multi:1,ans:String(Da+Db),loc:'virgm',ask:`Dernière étape : la virgule. ${fN(a)} a ${Da} chiffre${Da>1?'s':''} après la virgule, ${fN(b)} en a ${Db}. Combien de chiffres après la virgule dans le résultat ?`,hints:['Au produit, on met autant de chiffres après la virgule qu’il y en a dans les deux nombres ensemble.'],wrong:()=>'Compte tous les chiffres après la virgule, dans les deux nombres ensemble.'})}
 return{kind:'grid',pmin:0,pmax:Math.max(String(Pr).length,String(A).length,String(B).length)-1,rows,seq,carBy,virg,resRow,intro:`On pose la multiplication : ${fN(a)} en haut, ${fN(b)} en dessous, les chiffres de droite alignés${Da+Db?' (on ne s’occupe pas des virgules pour l’instant)':''}. On multiplie chaque chiffre du haut par ${bd.length>1?'chaque chiffre du bas, en commençant par celui des unités':fN(b)}, de droite à gauche.`,done:`${fN(x)} × ${fN(y)} = ${fN(r2(x*y))}`}}
-function poseDiv(x,y){const Db=decs(y),k=10**Db,a=r2(x*k),b=Math.round(y*k),Da=decs(a),ints=String(Math.floor(a)),decd=Da?String(Math.round(a*10**Da)).slice(-Da).padStart(Da,'0'):'',digs=[...(ints+decd)].map(Number),Q=r2(x/y),seq=[];
+function poseDiv(x,y,io){const Db=decs(y),k=10**Db,a=r2(x*k),b=Math.round(y*k),Da=decs(a),ints=String(Math.floor(a)),decd=Da?String(Math.round(a*10**Da)).slice(-Da).padStart(Da,'0'):'',digs=[...(ints+decd)].map(Number),Q=r2(x/y),seq=[];
 let e,Pv,init=null;
 if(Number(ints)<b){e=ints.length-1;Pv=Number(ints);init={end:e,text:ints}}
 else{let n=1;while(Number(ints.slice(0,n))<b)n++;e=n-1;Pv=Number(ints.slice(0,n));const P0=Pv;
@@ -794,12 +795,12 @@ while(g++<40){const qd=Math.floor(Pv/b),r=Pv-qd*b,P1=Pv,id=String(g);
 seq.push({id:'q'+id,loc:{t:'q'},ans:String(qd),ask:`Dans ${fN(P1)}, combien de fois ${fN(b)} ? Écris ce chiffre au quotient, sous le diviseur.`,hints:[`Cherche dans la table de ${fN(b)} le plus grand résultat qui ne dépasse pas ${fN(P1)}.`,`Essaie un chiffre : multiplie-le par ${fN(b)}, puis compare avec ${fN(P1)}.`,`Le reste devra être plus petit que ${fN(b)}.`],wrong:v=>v*b>P1?`Trop grand : ${v} × ${fN(b)} = ${fN(v*b)}, c’est plus que ${fN(P1)}.`:`Trop petit : ${v} × ${fN(b)} = ${fN(v*b)}. Il reste ${fN(P1-v*b)}, et ${fN(b)} y entre encore.`});
 if(qd>0){seq.push({id:'x'+id,loc:{t:'x',e},multi:1,ans:String(qd*b),ask:`Multiplie : ${qd} × ${fN(b)}. Écris le résultat sous ${fN(P1)}.`,hints:[`${qd} fois ${fN(b)} : récite la table, ou pose la multiplication sur ta feuille.`],wrong:()=>`Ce n’est pas ça. Recalcule ${qd} × ${fN(b)}.`});
 seq.push({id:'r'+id,loc:{t:'r',e},multi:1,ans:String(r),ask:`Soustrais : ${fN(P1)} − ${fN(qd*b)}. Écris le reste.`,hints:['Enlève le nombre du dessous au nombre du dessus.',`Vérifie : ton reste + ${fN(qd*b)} doit redonner ${fN(P1)}.`],wrong:v=>v>=b?`Ton reste est plus grand que ${fN(b)} (ou égal) : vérifie ta soustraction.`:`Vérifie : ton reste + ${fN(qd*b)} doit redonner ${fN(P1)}.`})}
-const ne=e+1;if(!(ne<digs.length||r>0))break;
+const ne=e+1;if(!(ne<digs.length||r>0))break;if(io&&ne>=ints.length)break;
 if(ne>=ints.length&&!comma){seq.push({id:'v',loc:{t:'virg'},ans:',',ask:`Tous les chiffres de la partie entière sont abaissés${r?`, et il reste ${fN(r)}`:''}. Avant de continuer, que dois-tu écrire au quotient ?`,hints:['On écrit une virgule au quotient : ce qu’on va trouver ensuite, ce sont des dixièmes.'],wrong:()=>'On n’écrit pas encore de chiffre : mets d’abord une virgule au quotient (tape « , »).'});comma=true}
 const z=ne>=digs.length,d=z?0:digs[ne];
 seq.push({id:'l'+id,loc:{t:'l',z},ans:String(d),ask:z?'Il n’y a plus de chiffre à abaisser : on abaisse un 0. Écris-le à côté du reste.':`Abaisse le chiffre suivant de ${fN(a)} : écris-le à côté du reste.`,hints:[z?'Après la virgule, on peut toujours ajouter des 0 : 7 = 7,0 = 7,00.':'Le chiffre suivant, c’est celui qui est juste à droite des chiffres déjà utilisés dans le dividende.'],wrong:()=>z?'On abaisse un 0.':'Regarde le dividende : quel est le chiffre suivant, juste à droite ?'});
 Pv=r*10+d;e=ne}
-return{kind:'div',a,b,Da,ints,decd,seq,init,intro:`${Db?`Le diviseur a une virgule : on multiplie les deux nombres par ${k}, et on divise ${fN(a)} par ${fN(b)}. `:''}On pose la division : ${fN(a)} à gauche (le dividende), ${fN(b)} à droite (le diviseur), le quotient se construit en dessous.`,done:`${fN(x)} ÷ ${fN(y)} = ${fN(Q)}`}}
+return{kind:'div',a,b,Da,ints,decd,seq,init,intro:`${Db?`Le diviseur a une virgule : on multiplie les deux nombres par ${k}, et on divise ${fN(a)} par ${fN(b)}. `:''}On pose la division : ${fN(a)} à gauche (le dividende), ${fN(b)} à droite (le diviseur), le quotient se construit en dessous.`,done:io?`${fN(x)} ÷ ${fN(y)} = ${fN(Math.floor(x/y))}${x%y?`, reste ${fN(x%y)}`:''}`:`${fN(x)} ÷ ${fN(y)} = ${fN(Q)}`}}
 function pin(tg,ps,w){return `<input class="pin${w?' wide':''}${ps.bad===tg.id?' bad':''}" data-pc="${tg.id}" inputmode="${tg.ans===','?'decimal':'numeric'}" maxlength="${tg.multi?tg.ans.length+2:1}" autocomplete="off" aria-label="${esc(tg.ask)}"${w?` style="--n:${Math.max(tg.ans.length,1)}"`:''}>${tg.multi?'<button class="pok" data-act="pok">OK</button>':''}`}
 function poseV(ps){const P=buildPose(ps.op,ps.nums);return P.kind==='div'?divV(P,ps):gridV(P,ps)}
 function gridV(P,ps){const ix={};P.seq.forEach((t,i)=>ix[t.id]=i);const ct=P.seq[ps.k],cj=ct?ct.j:undefined,cols=[];for(let p=P.pmax;p>=P.pmin;p--)cols.push(p);
@@ -1133,7 +1134,7 @@ ${past.length>1?`<div class="strip" aria-label="Les images déjà racontées">${
 </div>`}
 /* ---------- state ---------- */
 const exOf=pi=>pi?S.tr.ex:S.ex;
-const mk=(E,tr)=>({pieces:makePieces(E),sel:[],nb:1,cv:{},cdone:false,cerr:0,cbad:[],hist:[],hints:0,checks:0,errors:[],usedSide:false,equalSeen:false,done:false,
+const mk=(E,tr)=>({pieces:makePieces(E),sel:[],nb:1,cv:{},cdone:false,cerr:0,cbad:[],pose:null,pdone:false,perr:0,phints:0,hist:[],hints:0,checks:0,errors:[],usedSide:false,equalSeen:false,done:false,
 msg:tr?'Nouveau défi ! Cette fois, j’interviens moins. Partage, puis vérifie.':`À toi d’essayer. Tu peux commencer par l’idée qui te semble la plus naturelle. Touche ${E.money?'des billets':'des '+E.item.plur}, puis touche l’endroit où les poser.`});
 const storyOf=E=>E.mode==='general'?storyG(E):story(E);
 const summaryOf=E=>E.mode==='general'?(E.tasks.length>1?`Tu as bien compris l’histoire. Il y a ${E.tasks.length} tâches : on va les réaliser une par une. Allons-y !`:`Tu as bien compris l’histoire. ${E.tasks[0].title} Allons-y !`):summary(E);
@@ -1179,22 +1180,25 @@ if(E.fam==='groupe'){const k=E.k,Q=gQ(E),r=gR(E),B=E.box,add=[];for(let i=0;i<Q;
  L.push({toks:add});L.push({toks:[`On ${W(E).v3} `,b(Q),` ${Q>1?B.plur:B.sing}`,...(r?[' et il reste ',b(r,'t'),` ${r>1?E.item.plur:E.item.sing}`]:[]),'.']});
  L.push({opt:1,label:'Au CE1 et au CE2, avec la multiplication :',toks:[b(Q),` × ${k}`,...(r?[' + ',b(r,'t')]:[]),' = '+fmt(T)]});return L}
 const tg=targets(E);
-if(E.fam==='egal'){const n=K.length,s=tg[0],add=[];K.forEach((_,i)=>{if(i)add.push(' + ');add.push(b(s,'k'+i))});add.push(' = '+fmt(T));
- L.push({toks:add});L.push({toks:['Chacun reçoit ',b(s),' '+U+'.']});L.push({opt:1,label:'Au CE2, avec la division :',toks:[`${fmt(T)} : ${n} = `,b(s)]});return L}
+if(E.fam==='egal'){const n=K.length,s=tg[0],r=E.rest||0,add=[];K.forEach((_,i)=>{if(i)add.push(' + ');add.push(b(s,'k'+i))});if(r){add.push(' + ');add.push(b(r,'t'))}add.push(' = '+fmt(T));
+ L.push({toks:add});L.push({toks:['Chacun reçoit ',b(s),' '+U,...(r?[', et il reste ',b(r,'t'),' sur la table']:[]),'.']});L.push({opt:1,label:'Au CE2, avec la division :',toks:[`${fmt(T)} : ${n} = `,b(s),...(r?[' reste ',b(r,'t')]:[])]});return L}
 const a=tg[0],c=tg[1];L.push({toks:[b(a,'k0'),' + ',b(c,'k1'),' = '+fmt(T)]});
 L.push({toks:E.fam==='diff'?[b(a,'k0'),' − ',b(c,'k1'),' = ',b(E.diff)]:[`${E.k} × `,b(c,'k1'),' = ',b(a,'k0')]});
 L.push({toks:[`${K[0]} reçoit `,b(a,'k0'),` ${U}, ${K[1]} reçoit `,b(c,'k1'),` ${U}.`]});return L}
-function calcV(E,m,pi){const L=calcLines(E,m),cb=m.cbad||[];
+/* the operation the child then poses on the same page, digit by digit */
+function poseFor(E){const tg=targets(E),n=E.kids.length;const o=E.fam==='groupe'?['/r',[E.total,E.k]]:E.fam==='egal'?['/r',[E.total,n]]:E.fam==='diff'?['+',[tg[0],tg[1]]]:['*',[tg[1],E.k]];return{op:o[0],nums:o[1],k:0,hl:0,bad:null}}
+function poseHint(pi){const m=S.m[pi],ps=m.pose;if(!ps||m.pdone)return;const P=buildPose(ps.op,ps.nums),tg=P.seq[ps.k],h=(tg&&tg.hints)||[];if(ps.hl>=h.length){m.msg='Tu as déjà tous mes indices pour cette case. Prends ton temps et essaie : je vérifie avec toi.';return}m.phints++;m.msg=h[ps.hl++]}
+function calcV(E,m,pi){const L=calcLines(E,m),cb=m.cbad||[];if(m.cdone&&!m.pose)m.pose=poseFor(E);
 const cell=(t,l,i)=>typeof t==='string'?esc(t):`<input class="cb${E.money||t.e>=1000?' w':''}${cb.includes(l+'-'+i)?' bad':''}" data-cb="${l}-${i}"${t.z?` data-zl="${t.z}"`:''} inputmode="numeric" autocomplete="off" aria-label="Nombre à écrire" value="${esc(m.cv[l+'-'+i]??'')}"${m.cdone?' disabled':''}>`;
 return `<section class="calcp" aria-label="Le calcul"><h3>Écris le calcul qui correspond à ton plateau</h3>${L.map((ln,l)=>`${ln.label?`<p class="meta">${esc(ln.label)} (facultatif)</p>`:''}<p class="cl">${ln.toks.map((t,i)=>cell(t,l,i)).join('')}</p>`).join('')}
-<p class="tip" aria-live="polite">${esc(m.msg||'')}</p>${m.cdone?`<div class="row"><button class="btn go" data-go="${pi?6:4}">${pi?'Voir le bilan':'Continuer : du plateau au schéma'}</button></div>`:`<div class="tools"><button class="go" data-act="cchk">Vérifier mon calcul</button></div>`}</section>`}
+${m.cdone?'':`<p class="tip" aria-live="polite">${esc(m.msg||'')}</p><div class="tools"><button class="go" data-act="cchk">Vérifier mon calcul</button></div>`}</section>${m.cdone?`<section class="calcp" aria-label="L’opération posée"><h3>Pose l’opération comme en classe</h3>${poseV(m.pose)}<p class="tip" aria-live="polite">${esc(m.msg||'')}</p>${m.pdone?`<div class="row"><button class="btn go" data-go="${pi?6:4}">${pi?'Voir le bilan':'Continuer : du plateau au schéma'}</button></div>`:'<div class="tools"><button data-act="phint">Un indice</button></div>'}</section>`:''}`}
 const zoneName=(E,z)=>z==='t'?'la table':z[0]==='b'?`${W(E).le} ${+z.slice(1)+1}`:`la part de ${nm(E)[+z.slice(1)]}`;
 function calcCheck(pi){const E=exOf(pi),m=S.m[pi],L=calcLines(E,m),bad=[];let miss=0,first=null;
 document.querySelectorAll('[data-cb]').forEach(el=>m.cv[el.dataset.cb]=el.value);
 L.forEach((ln,l)=>{const keys=ln.toks.map((t,i)=>typeof t==='string'?null:[l+'-'+i,t]).filter(Boolean),val=k=>String(m.cv[k]??'').trim();if(ln.opt&&!keys.some(([k])=>val(k)))return;
  keys.forEach(([k,t])=>{if(!val(k)){miss++;return}if(Math.abs(pNum(val(k))-t.e)>1e-9){bad.push(k);if(!first)first=t}})});
 m.cbad=bad;
-if(!bad.length&&!miss){m.cdone=true;m.msg='Ton calcul dit exactement ce que montre ton plateau. Tu as observé, manipulé, vérifié et calculé. Bravo !';return}
+if(!bad.length&&!miss){m.cdone=true;m.pose=poseFor(E);const P=buildPose(m.pose.op,m.pose.nums);m.msg=`Ton calcul dit exactement ce que montre ton plateau. Bravo ! Maintenant, on pose l’opération comme en classe. ${P.intro} ${P.seq[0].ask}`;return}
 if(bad.length){m.cerr++;if(!m.errors.includes('calc'))m.errors.push('calc');m.msg=first.z?`Un nombre ne correspond pas au plateau. Regarde ${zoneName(E,first.z)} : combien y en a-t-il ?`:'Un nombre ne correspond pas au plateau. Recompte ce que tu as fait.'}
 else m.msg='Il reste des cases vides. Regarde ton plateau pour les remplir.'}
 function manip(pi){const E=exOf(pi),m=S.m[pi],u=sums(m),ss=m.pieces.filter(p=>m.sel.includes(p.id)).reduce((a,p)=>a+p.v,0),K=nm(E);
@@ -1220,7 +1224,9 @@ write:[`(${fmt(T)} − ${fmt(d)}) ÷ 2 = ${fmt(b)}`,`${fmt(b)} + ${fmt(d)} = ${f
 if(E.fam==='ratio'){const a=tg[0],b=tg[1],k=E.k;return{rows:[{n:K[0],c:COL[0],segs:Array.from({length:k},()=>({w:1/k,l:b,show:2}))},{n:K[1],c:COL[1],segs:[{w:1/k,l:b,show:2}]}],
 steps:[[`${k} + 1 =`,k+1,'On compte toutes les parts égales.'],[`${fmt(T)} ÷ ${k+1} =`,b,`Une part : c’est ce que reçoit ${K[1]}.`],[`${k} × ${fmt(b)} =`,a,`${K[0]} reçoit ${k} parts.`]],
 write:[`${fmt(T)} ÷ (${k} + 1) = ${fmt(b)}`,`${k} × ${fmt(b)} = ${fmt(a)}`],tot:`Toutes les parts ensemble : ${q(E,T)}`}}
-const n=K.length,s=T/n;return{rows:[{n:'Total',c:'#22307a',segs:K.map((k,i)=>({w:1/n,l:s,show:1,c:COL[i]}))}],
+const n=K.length,s=tg[0],r=E.rest||0;if(r)return{rows:[{n:'Total',c:'#22307a',segs:[...K.map((k,i)=>({w:s/T,l:s,show:1,c:COL[i]})),{w:r/T,l:r,dif:1}]}],
+steps:[[`${n} × ? = le plus près possible de ${fmt(T)}, sans dépasser. ? =`,s,`Chacun reçoit ${q(E,s)}.`],[`${fmt(T)} − ${n} × ${fmt(s)} =`,r,'Ce qui reste sur la table.']],
+write:[`${fmt(T)} = ${n} × ${fmt(s)} + ${r}`,`${fmt(T)} : ${n} = ${fmt(s)}, reste ${r}`],tot:`${list(K)} : une part chacun, et ${q(E,r)} sur la table`};return{rows:[{n:'Total',c:'#22307a',segs:K.map((k,i)=>({w:1/n,l:s,show:1,c:COL[i]}))}],
 steps:[[`${fmt(T)} ÷ ${n} =`,s,'On partage le total en parts égales : c’est la part de chacun.'],[`${fmt(s)} × ${n} =`,T,'On vérifie : toutes les parts ensemble redonnent le total.']],
 write:[`${fmt(T)} ÷ ${n} = ${fmt(s)}`,`${fmt(s)} × ${n} = ${fmt(T)}`],tot:`${list(K)} : une part chacun, ${q(E,T)} en tout`}}
 function bars(){const E=S.ex,B=barData(E),done=S.bar>=B.steps.length;
@@ -1232,7 +1238,7 @@ const dem=m=>E.fam!=='diff'?'—':m.usedSide?'Mettre la différence de côté, p
 const errs=m=>m.errors.length?m.errors.map(e=>ERR[e]).join(' ; '):'aucune',pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 const read=m1.done?(m1.hints<m0.hints||m1.hints===0?'Problème nouveau résolu avec moins d’aide : bon signe d’autonomie, à confirmer sur d’autres séances.':'Problème nouveau résolu, mais avec autant d’aide : reprendre une variante proche.'):'Le transfert n’est pas encore fait.';
 return[['Exercice',S.title],['Compréhension de l’histoire',S.q>=S.Q.length?`Terminée, ${pl(S.qwrong,'réponse')} reprise${S.qwrong>1?'s':''}`:'Non terminée'],
-['Partage',m0.done?`Réussi en ${pl(m0.checks,'vérification')}`:'Non terminé'],['Calcul de confirmation',m0.cdone?`Réussi, ${pl(m0.cerr||0,'erreur')} reprise${(m0.cerr||0)>1?'s':''}`:m0.done?'Non terminé':'—'],['Démarche choisie',m0.hints>=3?'Guidée par une démonstration':dem(m0)],['Indices demandés',`${m0.hints} sur 4`],['Erreurs rencontrées',errs(m0)],
+['Partage',m0.done?`Réussi en ${pl(m0.checks,'vérification')}`:'Non terminé'],['Calcul de confirmation',m0.cdone?`Réussi, ${pl(m0.cerr||0,'erreur')} reprise${(m0.cerr||0)>1?'s':''}`:m0.done?'Non terminé':'—'],['Opération posée',m0.pdone?`Réussie, ${pl(m0.perr||0,'erreur')} reprise${(m0.perr||0)>1?'s':''}, ${pl(m0.phints||0,'indice')}`:m0.cdone?'Non terminée':'—'],['Démarche choisie',m0.hints>=3?'Guidée par une démonstration':dem(m0)],['Indices demandés',`${m0.hints} sur 4`],['Erreurs rencontrées',errs(m0)],
 ['Schéma et calcul écrit',S.bar>=B.steps.length?`Réussi, ${pl(S.barErr,'erreur')} reprise${S.barErr>1?'s':''}`:'Non terminé'],
 ['Nouveau défi',m1.done?`Réussi en ${pl(m1.checks,'vérification')}, ${pl(m1.hints,'indice')}`:'Non terminé'],['Erreurs au nouveau défi',errs(m1)],['Lecture',read]]}
 const V=[v0,
@@ -1248,10 +1254,10 @@ $('#stage').innerHTML=V[S.step]();const c=$('#steps [aria-current]');if(c){const
 function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});sayStep(i);if(i===1)vigStart()}
 /* ---------- sharing logic ---------- */
 const snap=m=>{m.hist.push(m.pieces.map(p=>p.z));if(m.hist.length>60)m.hist.shift()};
-function move(pi,z){const E=exOf(pi),m=S.m[pi];if(E.fam==='groupe'&&z[0]==='b'){const have=m.pieces.filter(p=>p.z===z).length;if(have+m.sel.length>E.k){const w=W(E);m.msg=have>=E.k?`${w.Ce} est ${w.cpl(1)}. Ajoute ${w.autre}.`:have?`Il faut ${E.k} ${E.item.plur} dans ${w.un}. Il y en a déjà ${have} : choisis-en au plus ${E.k-have}.`:`Il faut ${E.k} ${E.item.plur} dans ${w.un}, pas plus. Tu en as choisi ${m.sel.length} : il faut en enlever ${m.sel.length-E.k} de ta sélection.`;return}}snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
+function move(pi,z){const E=exOf(pi),m=S.m[pi];if(E.fam==='groupe'&&z[0]==='b'){const vv=f=>m.pieces.filter(f).reduce((a,p)=>a+p.v,0),have=vv(p=>p.z===z),sv=vv(p=>m.sel.includes(p.id));if(have+sv>E.k){const w=W(E);m.msg=have>=E.k?`${w.Ce} est ${w.cpl(1)}. Ajoute ${w.autre}.`:have?`Il faut ${E.k} ${E.item.plur} dans ${w.un}. Il y en a déjà ${have} : choisis-en au plus ${E.k-have}.`:`Il faut ${E.k} ${E.item.plur} dans ${w.un}, pas plus. Tu en as choisi ${sv} : il faut en enlever ${sv-E.k} de ta sélection.`;return}}snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
 const u=sums(m);if(E.kids.length===2&&u.k0&&u.k0===u.k1&&u.k0===E.total/2)m.equalSeen=true}
-function solve(m,E){m.pieces.forEach(p=>p.z='t');if(E.fam==='groupe'){const Q=gQ(E);m.nb=Math.max(m.nb||1,Q);m.pieces.slice(0,Q*E.k).forEach((p,i)=>p.z='b'+Math.floor(i/E.k));return}targets(E).forEach((t,i)=>{const ids=pick(m.pieces.filter(p=>p.z==='t'),t);if(ids)m.pieces.forEach(p=>{if(ids.includes(p.id))p.z='k'+i})})}
-function checkGrp(E,m){const u=sums(m),k=E.k,w=W(E),P=E.item.plur,c=Array.from({length:m.nb||1},(_,i)=>m.pieces.filter(p=>p.z==='b'+i).length);let e=null,t;
+function solve(m,E){m.pieces.forEach(p=>p.z='t');if(E.fam==='groupe'){const Q=gQ(E);m.nb=Math.max(m.nb||1,Q);const u=E.u||1,per=E.k/u;m.pieces.slice(0,Q*per).forEach((p,i)=>p.z='b'+Math.floor(i/per));return}targets(E).forEach((t,i)=>{const ids=pick(m.pieces.filter(p=>p.z==='t'),t);if(ids)m.pieces.forEach(p=>{if(ids.includes(p.id))p.z='k'+i})})}
+function checkGrp(E,m){const u=sums(m),k=E.k,w=W(E),P=E.item.plur,c=Array.from({length:m.nb||1},(_,i)=>m.pieces.filter(p=>p.z==='b'+i).reduce((a,p)=>a+p.v,0));let e=null,t;
 const part=c.findIndex(x=>x>0&&x<k),over=c.findIndex(x=>x>k);
 if(over>=0){e='trop';t=`${w.Le} ${over+1} a ${c[over]} ${P} : c’est trop. Il en faut ${k} dans ${w.un}.`}
 else if(part>=0){e='nonplein';t=`${w.Le} ${part+1} n’est pas ${w.cpl(1)} : ${w.il} a ${c[part]} ${c[part]>1?P:E.item.sing}, il en faut ${k}. Quand il n’y en a pas assez pour ${w.un}, on les laisse sur la table.`}
@@ -1260,7 +1266,8 @@ else{const f=c.filter(x=>x===k).length;m.done=true;m.sel=[];t=`${cap(w.nb(f))} $
 if(e&&!m.errors.includes(e))m.errors.push(e);m.msg=t}
 function check(pi){const E=exOf(pi),m=S.m[pi],u=sums(m),K=nm(E),v=K.map((_,i)=>u['k'+i]||0),T=E.total;m.checks++;let e=null,t;if(E.fam==='groupe'){checkGrp(E,m);return}
 const win=()=>{m.done=true;m.sel=[];return (E.fam==='egal'?`Tout est partagé, et chacun a ${q(E,v[0])}.`:E.fam==='diff'?`Tout est partagé, et ${K[0]} a bien ${q(E,E.diff)} de plus que ${K[1]}.`:`Tout est partagé, et ${K[0]} a bien ${E.k} fois plus que ${K[1]}.`)+' Bravo ! Maintenant, écris le calcul qui correspond à ton partage.'};
-if(u.t>0){e='table';t='Il reste encore quelque chose sur la table. Est-ce que tout a été partagé ?'}
+if(E.fam==='egal'&&E.rest&&u.s===0){const n=K.length,z=K.filter((_,i)=>!v[i]),eq=v[0]>0&&v.every(x=>x===v[0]);if(eq&&u.t<n){m.done=true;m.sel=[];t=`Chacun a ${q(E,v[0])}, et il reste ${q(E,u.t)} sur la table : pas assez pour en donner encore 1 à chacun. Bravo ! Maintenant, écris le calcul qui correspond à ton partage.`}else if(eq){e='encore';t=`Il reste ${q(E,u.t)} sur la table : c’est assez pour donner encore 1 ${E.item.sing} à chacun !`}else if(z.length){e='vide';t=`${list(z)} n’${z.length>1?'ont':'a'} encore rien reçu.`}else{const hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));e='inegal';t=`${K[hi]} a ${q(E,v[hi])} et ${K[lo]} a ${q(E,v[lo])}. Les parts ne sont pas encore égales. Que peux-tu déplacer ?`}}
+else if(u.t>0){e='table';t='Il reste encore quelque chose sur la table. Est-ce que tout a été partagé ?'}
 else if(u.s>0){e='side';t=`Il y a ${q(E,u.s)} mis de côté. À qui cela doit-il revenir ?`}
 else if(E.fam==='egal'){const z=K.filter((_,i)=>!v[i]);if(v.every(x=>x===v[0]))t=win();else if(z.length){e='vide';t=`${list(z)} n’${z.length>1?'ont':'a'} encore rien reçu.`}else{const hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));e='inegal';t=`${K[hi]} a ${q(E,v[hi])} et ${K[lo]} a ${q(E,v[lo])}. Les parts ne sont pas encore égales. Que peux-tu déplacer ?`}}
 else{const a=v[0],b=v[1],d=a-b;
@@ -1318,7 +1325,8 @@ next:()=>{S.line++;render();const l=storyOf(S.ex)[S.line];say(l[2],l[0])},
 back:()=>{S.line=0;render();const l=storyOf(S.ex)[0];say(l[2],l[0])},
 ready:()=>go(2),
 valid:()=>judge(S.pick),
-cchk:()=>{const pi=pid();calcCheck(pi);render();say(S.m[pi].msg);const f=document.querySelector('.cb.bad')||[...document.querySelectorAll('.cb')].find(x=>!x.value&&!x.disabled);if(f)f.focus()},
+phint:()=>{const pi=pid();poseHint(pi);render();say(S.m[pi].msg);focusPose()},
+cchk:()=>{const pi=pid();calcCheck(pi);render();say(S.m[pi].msg);const f=document.querySelector('.cb.bad')||[...document.querySelectorAll('.cb')].find(x=>!x.value&&!x.disabled);if(f)f.focus();else if(S.m[pi].cdone)focusPose()},
 addbox:()=>{const m=S.m[pid()];if((m.nb||1)<10)m.nb=(m.nb||1)+1;render()},
 undo:()=>{const m=S.m[pid()],h=m.hist.pop();if(h){m.pieces.forEach((p,i)=>p.z=h[i]);m.sel=[]}render()},
 reset:()=>{const m=S.m[pid()];snap(m);m.pieces.forEach(p=>p.z='t');m.sel=[];m.msg='On recommence. Tout est revenu sur la table.';render()},

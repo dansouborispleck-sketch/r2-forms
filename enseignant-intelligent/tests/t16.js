@@ -2,6 +2,10 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];const p=await b.newPage({viewport:{width:420,height:900}});p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file://'+__dirname+'/test.html');await p.waitForTimeout(100);
+const pose=async(pi,wrong)=>{let n=0,err=null;for(;n<80;n++){const tg=await p.evaluate(pi=>{const m=T.S.m[pi],ps=m.pose;if(!ps||m.pdone)return null;const P=T.buildPose(ps.op,ps.nums),t=P.seq[ps.k];return{id:t.id,ans:t.ans,multi:!!t.multi,ask:t.ask}},pi);if(!tg)break;
+ if(wrong&&n===1){const bad=tg.ans===','?'5':String((+tg.ans+1)%10);await p.fill(`[data-pc="${tg.id}"]`,bad);if(await p.$(`[data-pc="${tg.id}"]`))await p.press(`[data-pc="${tg.id}"]`,'Enter');err=await p.evaluate(pi=>T.S.m[pi].msg,pi)}
+ await p.fill(`[data-pc="${tg.id}"]`,tg.ans);if(tg.multi&&await p.$(`[data-pc="${tg.id}"]`))await p.press(`[data-pc="${tg.id}"]`,'Enter')}
+ return{cases:n,err,msg:await p.evaluate(pi=>T.S.m[pi].msg,pi),pdone:await p.evaluate(pi=>T.S.m[pi].pdone,pi)}};
 const st=()=>p.evaluate(()=>{const m=T.S.m[0];return{step:T.S.step,msg:m.msg,done:m.done,cdone:m.cdone,nb:m.nb,errors:m.errors,boxes:[...document.querySelectorAll('.zone .zt')].map(x=>x.textContent)}});
 const exi=await p.evaluate(()=>[...document.querySelectorAll('[data-ex]')].findIndex(x=>/sachets de mangues/.test(x.textContent)));
 await p.click(`[data-ex="${exi}"]`);await p.click('[data-go="1"]');
@@ -24,6 +28,7 @@ await fill([5,5,5,5,4,4,4]);await p.click('[data-act=cchk]');console.log('calcul
 await p.focus('[data-cb="0-8"]');console.log('zone allumée :',await p.$$eval('.zone.lit',a=>a.map(x=>x.dataset.z)));
 await fill([5,5,5,5,3,4,3]);await p.click('[data-act=cchk]');s=await st();console.log('calcul juste :',s.cdone,s.msg);
 await p.screenshot({path:__dirname+'/vig/t16-calcul.png',fullPage:true});
+console.log('opération posée :',JSON.stringify(await pose(0,true)));await p.screenshot({path:__dirname+'/vig/t16-pose.png',fullPage:true});
 await p.click('.calcp [data-go="4"]');console.log('schéma :',await p.evaluate(()=>[...document.querySelectorAll('.bar .seg')].map(x=>x.textContent).join(' ')),'|',await p.evaluate(()=>T.S.bmsg));
 const tr=await p.evaluate(()=>({text:T.S.tr.text,T:T.S.tr.ex.total,k:T.S.tr.ex.k}));console.log('nouveau défi :',JSON.stringify(tr));
 // partage égal : calcul de confirmation
@@ -31,6 +36,6 @@ const e2=await p.evaluate(()=>[...document.querySelectorAll('[data-ex]')].length
 const mi=await p.evaluate(()=>[...document.querySelectorAll('[data-ex]')].findIndex(x=>/Maman AFI/.test(x.textContent)));await p.click(`[data-ex="${mi}"]`);
 await p.evaluate(()=>{T.S.max=3;T.render()});await p.click('[data-go="3"]');await p.click('[data-act=hint]');await p.click('[data-act=hint]');await p.click('[data-act=hint]');await p.click('[data-act=hint]');await p.click('[data-act=check]');
 console.log('égal :',(await st()).msg);console.log('cases égal',await p.$$eval('.cl',a=>a.map(x=>x.textContent.trim()+' ['+x.querySelectorAll('input').length+' cases]')));
-await fill([15,15,15,15,15]);await p.click('[data-act=cchk]');console.log('égal calcul :',(await st()).cdone,(await st()).msg);
+await fill([15,15,15,15,15]);await p.click('[data-act=cchk]');console.log('égal calcul :',(await st()).cdone,(await st()).msg);console.log('égal posé :',JSON.stringify(await pose(0,false)));
 console.log('bilan :',await p.evaluate(()=>{T.S.max=6;T.render();return null}));await p.click('[data-go="6"]');console.log(await p.$$eval('.rep dt,.rep dd',a=>a.map(x=>x.textContent).join(' | ').slice(0,400)));
 console.log('ERRS',errs);await b.close()})();
