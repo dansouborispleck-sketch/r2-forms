@@ -1,4 +1,4 @@
-# Enseignant intelligent — maquette
+# KITOKO — maquette
 
 Page unique (`index.html`) : un énoncé de maths du primaire devient une histoire avec LUMI.
 Claude lit l'énoncé (personnages, données, tâches, répliques) ; la page calcule tous les nombres et les indices.

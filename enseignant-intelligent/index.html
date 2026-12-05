@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enseignant intelligent</title>
+<title>KITOKO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -11,21 +11,21 @@
 /* VOICE everyday, for a child of 9-11 and the adult beside them: warm, clear, one action at a time
    IDEA a storybook that builds itself from any sharing problem, then hands the child the objects to share
    PICTURE the illustrated scene (place, cast, objects from the exercise), then the sharing board
-   COLOUR white ground, indigo school band, sun yellow for LUMI, one shirt colour per child carried into their zone and bars
+   COLOUR calm cream ground; bright, clear (not neon) colours with one job each: blue structure, sun yellow = look here, orange = act now, green = success; one bright colour per character
    TYPE Baloo 2 display + Nunito text
    LAYOUT one column: exercise picker and check form, then scene, LUMI's bubble, action; phone keeps the same order */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121633);
+--bg:light-dark(#fffdf7,#121633);
 --ink:light-dark(#1b1d3a,#f3f1ea);
 --soft:light-dark(#f3f0e8,#1d2350);
 --line:light-dark(#d8d3c6,#3a4178);
 --muted:light-dark(#5b5d76,#b9bbd3);
---band:#22307a;
---act:light-dark(#22307a,#ffc21a);
---actink:light-dark(#ffffff,#1b1d3a);
+--band:#1f5fd1;
+--act:light-dark(#ff8a00,#ffb020);
+--actink:#1b1d3a;
 --sun:#ffc21a;
---ok:light-dark(#2d7a31,#86d78a);
---bad:light-dark(#b3261e,#ff8a80)}
+--ok:light-dark(#2b8a3e,#8ce99a);
+--bad:light-dark(#c2410c,#ffa94d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,9 +33,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system
 header{background:var(--band);color:#fff;padding:18px max(4vw,16px) 0}
 .hd{max-width:920px;margin:0 auto}
 h1{font:800 clamp(30px,5vw,44px)/1.05 'Baloo 2',system-ui,sans-serif;margin:0;letter-spacing:-.01em}
-.sub{margin:4px 0 10px;color:#d6dbff;font-size:15px}
+.sub{margin:4px 0 10px;color:#eef2ff;font-size:15px}
 .steps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.steps button{flex:none;background:none;border:0;color:#c3c9f3;font:700 15px Nunito,sans-serif;padding:10px 12px 12px;border-bottom:4px solid transparent;cursor:pointer;min-height:44px}
+.steps button{flex:none;background:none;border:0;color:#e3e9ff;font:700 15px Nunito,sans-serif;padding:10px 12px 12px;border-bottom:4px solid transparent;cursor:pointer;min-height:44px}
 .steps button[aria-current=step]{color:#fff;border-color:var(--sun)}
 .steps button:disabled{opacity:.4;cursor:default}
 main{max-width:920px;margin:0 auto;padding:18px 16px 40px}
@@ -129,7 +129,7 @@ textarea{min-height:110px;resize:vertical}
 .cl{font:800 clamp(20px,3.4vw,26px)/1.5 'Baloo 2',sans-serif;margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;row-gap:6px;white-space:pre}
 .cb{width:2.8em;font:800 22px 'Baloo 2',sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;padding:2px 4px;min-height:44px;background:var(--bg);color:var(--ink)}
 .cb.w{width:4.4em}
-.cb.bad{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,var(--bg))}
+.cb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
 .cb:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}
 .cb:disabled{opacity:1;border-color:var(--ok)}
 .zk .zh b{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
@@ -265,7 +265,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0723f"/><stop offset="1" stop-color="#b0552b"/></linearGradient>
 </defs></svg>
 <header><div class="hd">
-<h1>Enseignant intelligent</h1>
+<h1>KITOKO</h1>
 <p class="sub">Maquette : chaque énoncé devient une histoire à vivre, puis un raisonnement guidé et un schéma</p>
 <nav class="steps" id="steps" aria-label="Étapes de la séance"></nav>
 </div></header>
@@ -280,7 +280,7 @@ const FAM={diff:'Partage avec une différence (… de plus que …)',ratio:'Part
 const PLACES={ecole:'La cour de l’école',marche:'Le marché',maison:'La maison',champ:'Le champ',boutique:'La boutique',route:'La route',terrain:'Le terrain de sport'};
 const KINDS={habit:'Habit',chaussure:'Chaussure',jouet:'Jouet ou cadeau',condiment:'Condiment (tomate, piment…)',riz:'Riz, maïs ou farine',pain:'Pain',poisson:'Poisson ou viande',savon:'Savon',boisson:'Boisson',stylo:'Stylo ou crayon',fruit:'Fruit',livre:'Cahier ou livre',bille:'Bille ou balle',bonbon:'Bonbon ou biscuit',oeuf:'Œuf',sac:'Sac',argent:'Argent',mesure:'Mesure',temps:'Durée',autre:'Autre objet'};
 const ITEMC={orange:'#f28c28',rouge:'#d93b3b',jaune:'#f2c230',vert:'#4caf50',bleu:'#3b7dd8',violet:'#8a4fc4',brun:'#8b5a2b'};
-const COL=['#c4532d','#11798c','#7a4bb5','#c2407a','#4d7a1f'];
+const COL=['#e03131','#1c7ed6','#8f3fd6','#e64980','#2f9e44'];
 const NAMES=[['AÏCHA','f'],['KOSSI','m'],['AFI','f'],['KOMLAN','m'],['ESSI','f'],['YAO','m'],['AMA','f'],['KODJO','m'],['SÉNA','f'],['EDEM','m'],['ABLA','f'],['KOFFI','m'],['MAWUSI','f'],['DODZI','m']];
 const BILLC={10000:'#6a4c93',5000:'#2a7f62',2000:'#1f6fb2',1000:'#c0611f',500:'#3d78c2'};
 const EXAMPLES=[
