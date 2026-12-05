@@ -11,8 +11,8 @@ const base=await p.evaluate(()=>T.prompt);
 for(let i=0;i<X.length;i++){if(process.argv[2]!=null&&process.argv[2]!=String(i))continue;const txt=X[i];
  let r,errs=null,story;for(let k=0;k<3;k++){const pr=k===0?base+'\n\nÉnoncé :\n"""'+txt+'"""':base+'\n\nÉnoncé :\n"""'+txt+'"""\n\nTa réponse précédente :\n'+JSON.stringify(r).slice(0,6000)+'\n\nL’application n’a pas pu l’utiliser, pour ces raisons :\n- '+errs.join('\n- ')+'\nRelis l’énoncé et renvoie l’objet JSON complet, corrigé.';
   try{r=await ask(pr)}catch(e){console.log(i,'ERREUR API',String(e));break}
-  const o=await p.evaluate(([r,txt])=>{const d=T.normDraft(r,txt);if(!d.supported)return{unsup:d.reason};const b=T.buildEx(d);if(!b.ex)return{errs:b.errs};const E=b.ex,C=T.computeAll(E);
-   return{cast:(E.cast||[]).map(c=>c.name),tasks:(E.tasks||[]).map((t,j)=>t.title+' → '+C.R[j].main),story:E.mode==='general'?T.storyG(E).map(l=>l[1]+' : '+l[2]):[]}},[r,txt]);
+  const o=await p.evaluate(([r,txt])=>{const d=T.normDraft(r,txt);if(!d.supported)return{unsup:d.reason};const b=T.buildEx(d);if(!b.ex)return{errs:b.errs};const E=b.ex;if(E.mode!=='general')return{cast:[E.giver&&E.giver.name,...(E.kids||[]).map(k=>k.name)].filter(Boolean),tasks:[],story:T.story(E).map(l=>l[1]+' : '+l[2])};const C=T.computeAll(E);
+   return{cast:(E.cast||[]).map(c=>c.name),tasks:(E.tasks||[]).map((t,j)=>t.title+' → '+C.R[j].main),story:T.storyG(E).map(l=>l[1]+' : '+l[2])}},[r,txt]);
   if(o.errs){errs=o.errs;continue}story=o;break}
  console.log('\n=== '+i+' '+txt);console.log(JSON.stringify(story||{echec:errs},null,1))}
 await b.close()})();
