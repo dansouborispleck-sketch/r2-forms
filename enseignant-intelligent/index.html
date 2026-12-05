@@ -51,6 +51,20 @@ h3{font:800 21px/1.2 'Baloo 2',sans-serif;margin:0 0 8px}
 .bob{animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.bob{animation:none}.pc{transition:none}}
+.vig{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.vig .vf{position:relative;aspect-ratio:8/5;max-height:340px;width:100%;border-radius:18px;overflow:hidden;background:var(--soft);border:3px solid var(--line)}
+.vig .vf svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vig .vf.in svg{animation:vin .6s ease-out}
+@keyframes vin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes vp{50%{transform:scale(.7);opacity:.6}}
+.vig .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.vig .strip button{flex:none;width:84px;aspect-ratio:8/5;padding:0;border:3px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);cursor:pointer;position:relative}
+.vig .strip button[aria-current]{border-color:#ffc21a}
+.vig .strip svg{position:absolute;inset:0;width:100%;height:100%}
+.vig .strip button:focus-visible{outline:3px solid #22307a;outline-offset:2px}
+.vig .vm{margin:0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.vig .vm i{flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,#ffc21a 45%,transparent 70%);animation:vp 1.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.vig .vf.in svg,.vig .vm i{animation:none}}
 .lumi{display:grid;grid-template-columns:60px minmax(0,1fr) 48px;gap:12px;align-items:center;margin:14px 0;background:var(--soft);border-radius:18px;padding:12px 14px}
 .ly{width:60px;height:60px}
 .bub{margin:0;font-size:18px;line-height:1.45}
@@ -534,7 +548,7 @@ if(id[0]==='t'){const t=E.tasks[+id.slice(1)-1];if(t&&t.type==='calc'){const s=t
 return{}}
 function refV(E,ti,id,C){const t=E.tasks[ti];if(id&&id[0]==='s'){const k=+id.slice(1),s=t.steps[k-1];return{v:C.R[ti].res[k-1],u:s.unit,up:s.unitp,label:s.label}}const v=C.R[ti].L[id];return{v,...refU(E,id)}}
 const fillG=(E,t)=>String(t).replace(/\{(n\d+)\}/g,(m,id)=>{const g=E.givens.find(x=>x.id===id);return g?qu(g.value,g.unit,g.unitp):''}).replace(/\{(h\d+)\}/g,(m,id)=>{const x=E.times.find(y=>y.id===id);return x?hm(x):''});
-const castG=E=>{let a=0;return E.cast.map((c,i)=>({id:'c'+i,name:c.name,g:c.g,adult:c.adult,shirt:c.adult?['#2c3c94','#7a4322','#3d6b2a'][a++%3]:COL[i%5]}))};
+const castG=E=>{let a=0;return E.cast.map((c,i)=>{const k=c.adult?a++:0;return{id:'c'+i,name:c.name,g:c.g,adult:c.adult,shirt:c.adult?['#2c3c94','#7a4322','#3d6b2a'][k%3]:COL[i%5],wrap:['#e0a42a','#2a9d8f','#c2185b'][k%3]}})};
 function storyG(E){const L=[['lumi','LUMI','Salut ! Regarde bien qui parle dans cette histoire. Tu peux toucher les personnages.']];
 const who=w=>w!=='lumi'&&E.cast[w]?['c'+w,E.cast[w].name]:['lumi','LUMI'];
 E.lines.forEach(l=>L.push([...who(l.who),fillG(E,l.text)]));
@@ -990,11 +1004,11 @@ sac:`<path d="M-8-4h16l2 14h-20z" fill="${c}"/><path d="M-4-4q4-8 8 0" stroke="#
 argent:`<circle r="9" fill="#d9a72b"/><circle r="6" fill="none" stroke="#a77a12" stroke-width="1.5"/>`,mesure:`<rect x="-11" y="-4" width="22" height="8" rx="1" fill="#f2c230"/><path d="M-7-4v4M-3-4v3M1-4v4M5-4v3" stroke="#5b3b1c"/>`,temps:`<circle r="9" fill="#fff" stroke="#22307a" stroke-width="2"/><path d="M0 0V-6M0 0h4" stroke="#22307a" stroke-width="2"/>`,autre:`<rect x="-8" y="-8" width="16" height="16" rx="4" fill="${c}"/>`}[kind]||''}
 const tag=(n,y)=>{const w=n.length*11+28;return `<g class="tag"><rect x="${-w/2}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" stroke="#ffc21a" stroke-width="3"/><text x="0" y="${y+21}" text-anchor="middle">${esc(n)}</text></g>`};
 function person(c,x,s,on,ty){const f=c.g==='f',skin=c.adult?'#6a3f24':'#7a4a2c',sh=c.shirt;let body;
-if(c.adult&&f)body=`<path d="M-24-62L-28 0H28L24-62Z" fill="#e0a42a"/><path d="M-26-40H26M-27-20H27" stroke="#b5452a" stroke-width="5"/>`;
+const wr=c.wrap||'#e0a42a';if(c.adult&&f)body=`<path d="M-24-62L-28 0H28L24-62Z" fill="${wr}"/><path d="M-26-40H26M-27-20H27" stroke="#b5452a" stroke-width="5"/>`;
 else if(c.adult)body=`<rect x="-16" y="-62" width="13" height="62" rx="5" fill="#3a2a1f"/><rect x="3" y="-62" width="13" height="62" rx="5" fill="#3a2a1f"/>`;
 else body=`<rect x="-16" y="-62" width="13" height="62" rx="5" fill="${skin}"/><rect x="3" y="-62" width="13" height="62" rx="5" fill="${skin}"/>`+(f?'':`<rect x="-19" y="-66" width="38" height="28" rx="6" fill="#b8a06a"/>`);
 const torso=f&&!c.adult?`<path d="M-24-118Q0-124 24-118L32-40H-32Z" fill="${sh}"/>`:`<path d="M-26-58Q-29-118 0-122Q29-118 26-58Z" fill="${sh}"/>`;
-const hair=f?(c.adult?`<path d="M-24-160Q-26-196 0-200Q26-196 24-160Q12-172 0-171Q-12-172-24-160Z" fill="#e0a42a"/><path d="M8-196q16-10 18 6q-10-2-18-6z" fill="#b5452a"/>`:`<circle cx="-15" cy="-172" r="9" fill="#1b1410"/><circle cx="15" cy="-172" r="9" fill="#1b1410"/><path d="M-22-156Q-21-177 0-176Q21-177 22-156Q12-167 0-166Q-12-167-22-156Z" fill="#1b1410"/>`):`<path d="M-22-156Q-21-178 0-177Q21-178 22-156Q12-168 0-167Q-12-168-22-156Z" fill="#1b1410"/>`;
+const hair=f?(c.adult?`<path d="M-24-160Q-26-196 0-200Q26-196 24-160Q12-172 0-171Q-12-172-24-160Z" fill="${wr}"/><path d="M8-196q16-10 18 6q-10-2-18-6z" fill="#b5452a"/>`:`<circle cx="-15" cy="-172" r="9" fill="#1b1410"/><circle cx="15" cy="-172" r="9" fill="#1b1410"/><path d="M-22-156Q-21-177 0-176Q21-177 22-156Q12-167 0-166Q-12-167-22-156Z" fill="#1b1410"/>`):`<path d="M-22-156Q-21-178 0-177Q21-178 22-156Q12-168 0-167Q-12-168-22-156Z" fill="#1b1410"/>`;
 return `<g class="chr${on?' on':''}" data-c="${c.id}" transform="translate(${x} 268) scale(${s})"><ellipse class="halo" rx="48" ry="10" fill="#ffc21a"/><ellipse rx="34" ry="6" fill="#000" opacity=".18"/>${body}
 <rect x="-35" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(10 -30 -114)"/><rect x="24" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(-10 30 -114)"/>${torso}<path d="M6-121Q26-116 26-58L12-58Z" fill="#000" opacity=".12"/>
 <rect x="-6" y="-134" width="12" height="14" fill="#5e351c"/><circle cy="-152" r="22" fill="${skin}"/><path d="M8-172A22 22 0 0 1 22-150L14-150Z" fill="#000" opacity=".1"/>${hair}
@@ -1027,6 +1041,66 @@ function piece(E,p,sel){const a=`data-id="${p.id}" aria-pressed="${sel}"`,cl=sel
 if(E.money)return p.v>=500?`<button class="pc bill${cl}" ${a} style="background:${BILLC[p.v]||'#c0611f'}" aria-label="Billet de ${p.v} francs">${fmt(p.v)}</button>`:`<button class="pc coin${p.v<=50?' ag':''}${cl}" ${a} aria-label="Pièce de ${p.v} francs">${p.v}</button>`;
 const ic=`<svg viewBox="-12 -12 24 24" aria-hidden="true">${icon(E.item.kind,E.item.color)}</svg>`;
 return p.v===1?`<button class="pc unit${cl}" ${a} aria-label="Une ${esc(E.item.sing)}">${ic}</button>`:`<button class="pc pack${cl}" ${a} aria-label="Paquet de ${p.v} ${esc(E.item.plur)}">${ic}<span>${p.v}</span></button>`}
+/* ---------- vignettes: Claude draws each line of the story; the page cleans every drawing ---------- */
+const VT=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','defs','linearGradient','radialGradient','stop','use']);
+const VA=new Set(['d','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','fx','fy','width','height','points','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','opacity','fill-opacity','stroke-opacity','fill-rule','transform','viewBox','id','offset','stop-color','stop-opacity','gradientUnits','gradientTransform','href']);
+const VVAL=/^[#\w\s.,%()\-+]*$/;
+function cleanSvg(src,k){src=String(src||'');const a=src.indexOf('<svg'),b=src.lastIndexOf('</svg>');if(a<0||b<a)return'';src=src.slice(a,b+6);if(src.length>14000)return'';
+let doc;try{doc=new DOMParser().parseFromString(src,'image/svg+xml')}catch(e){return''}const root=doc.documentElement;if(!root||root.nodeName!=='svg'||doc.querySelector('parsererror'))return'';
+const ids={},pre='v'+k+'_';let n=0,bad=false;
+const walk=el=>{for(const c of [...el.children]){if(!VT.has(c.nodeName)||++n>400){c.remove();continue}walk(c)}
+ for(const at of [...el.attributes]){const nm=at.name.replace(/^xlink:/,''),v=at.value;if(!VA.has(nm)||!VVAL.test(v)||/url\((?!#)/i.test(v)){el.removeAttribute(at.name);continue}
+  if(nm==='id'){ids[v]=pre+v;el.setAttribute('id',pre+v)}}};
+walk(root);for(const t of [...root.querySelectorAll('*')].map(x=>x).filter(x=>x.childNodes.length))for(const c of [...t.childNodes])if(c.nodeType!==1)c.remove();
+for(const el of [root,...root.querySelectorAll('*')])for(const at of [...el.attributes]){const nm=at.name.replace(/^xlink:/,'');
+ if(nm==='href'){const h=at.value;el.removeAttribute(at.name);if(/^#vp\d$/.test(h))el.setAttribute('href',h);else if(ids[h.slice(1)])el.setAttribute('href','#'+ids[h.slice(1)]);else if(el.nodeName==='use')bad=true;continue}
+ if(/url\(#/.test(at.value))el.setAttribute(at.name,at.value.replace(/url\(#([\w-]+)\)/g,(m,id)=>ids[id]?`url(#${ids[id]})`:'none'))}
+root.querySelectorAll('use:not([href])').forEach(u=>u.remove());
+['width','height','x','y'].forEach(x=>root.removeAttribute(x));root.setAttribute('viewBox','0 0 320 200');root.setAttribute('preserveAspectRatio','xMidYMid slice');root.setAttribute('aria-hidden','true');
+if(n<3)return'';return new XMLSerializer().serializeToString(root).replace(/ xmlns(:\w+)?="[^"]*"/g,'').replace(/^<svg/,'<svg xmlns="http://www.w3.org/2000/svg"')}
+const vigIdx=E=>{const L=storyOf(E);return L.map((l,i)=>i>0&&i<L.length-1?i:-1).filter(i=>i>=0)};
+function castDesc(c){return `${c.name} (${c.adult?(c.g==='f'?'une femme':'un homme'):(c.g==='f'?'une fille':'un garçon')}${c.role?', '+c.role:''})`}
+function vigSyms(E){return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${castOf(E).map((c,i)=>`<symbol id="vp${i}" viewBox="-50 63 100 215">${person({...c,name:''},0,1,false,0).replace(/<g class="tag">[\s\S]*?<\/g>/,'').replace(/class="chr[^"]*"/,'').replace(/<ellipse class="halo"[^>]*>/,'')}</symbol>`).join('')}</defs></svg>`}
+function vigPrompt(E,text,i){const L=storyOf(E),C=castOf(E),G=E.mode==='general'?E.cast:null,ids=C.map(c=>c.id);
+const sp=L[i][0],who=sp==='lumi'?'LUMI, la narratrice (elle n’apparaît pas sur l’image)':L[i][1];
+return `Tu illustres un livre d’images de mathématiques pour un enfant de l’école primaire (Afrique de l'Ouest francophone, Togo, Bénin). L’histoire vient de cet énoncé :
+"""${String(text||'').slice(0,1500)}"""
+
+Décor : ${PLACES[E.place]}.
+Personnages, déjà dessinés : utilise-les tels quels avec <use href="#vpK" x="…" y="…" width="L" height="H"/>, où H vaut environ 2,15 fois L (les pieds sont en bas du cadre x,y,L,H). Ne les redessine jamais toi-même et ne crée aucun autre personnage.
+${C.map((c,k)=>`- #vp${k} : ${castDesc(G?{...c,role:G[k].role}:c)}`).join('\n')}
+
+L’histoire, réplique par réplique :
+${L.map((l,k)=>`${k}. ${l[1]} : ${l[2]}`).join('\n')}
+
+Dessine UNE vignette pour la réplique ${i} (${who} : « ${L[i][2]} »).
+- Montre ce que dit cette réplique : le lieu, les objets dont elle parle, l’action. On doit pouvoir comprendre la réplique en regardant l’image, sans lire.
+- Personnages : ${sp==='lumi'?'ceux dont parle la réplique':'celui qui parle, et ceux dont parle la réplique'} ; hauteur entre 80 et 130, debout sur le sol (bas de l’image).
+- Objets : dessine-les simplement et reconnaissables (sac de riz, pagne, chaussures, jouets, tomates et piment, billets, bus, horloge, champ…). S’il y en a 5 ou moins, dessine-en exactement ce nombre ; s’il y en a plus, dessine un tas ou une rangée qui montre « beaucoup », jamais un nombre précis faux. Un prix se montre par une étiquette vide accrochée à l’objet. Une heure se montre par une horloge dont les aiguilles indiquent cette heure.
+- Ne montre jamais le résultat d’une question ni ce qui se passera après la réplique.
+- AUCUN texte, aucune lettre, aucun chiffre sur l’image.
+- Style : livre d’images, aplats de couleurs vives et chaudes, formes simples avec une ombre douce, ciel ou mur au fond, sol en bas.
+- Technique : un seul élément <svg viewBox="0 0 320 200">, rempli entièrement (fond compris). Éléments permis : g, path, rect, circle, ellipse, line, polyline, polygon, defs, linearGradient, radialGradient, stop, use. Attributs de dessin seulement (pas de style, de class, de script, de texte, d’image). 6000 caractères au plus.
+Réponds uniquement avec le <svg>…</svg>.`}
+let vctl=null,vrun=false,vFor=null;
+function vigReset(){if(vctl)vctl.abort();vctl=null;vrun=false;vFor=null;S.vig={};S.vigBad={};S.vigNew=null;S.vigMsg='';S.lmax=0}
+async function vigStart(){if(!sample||vrun||S.step!==1)return;if(!S.vig||vFor!==S.ex){vigReset();vFor=S.ex}
+const E=S.ex,I=vigIdx(E);vrun=true;vctl=new AbortController();const sig=vctl.signal;
+try{for(;;){if(S.ex!==E||sig.aborted)break;const todo=I.filter(i=>!S.vig[i]&&!S.vigBad[i]);if(!todo.length)break;
+ const i=todo.find(i=>i>=S.line)??todo[0];let svg='';
+ for(let k=0;k<2&&!svg;k++){let r;try{r=await sample(vigPrompt(E,S.text0,i),{signal:sig})}catch(e){if(e&&e.code==='rate_limited'){S.vigMsg='Trop de demandes : les images reprendront plus tard.'}else if(!(e&&e.code==='cancelled'))S.vigMsg=e&&e.code==='not_granted'?'Les images ont besoin de Claude.':'';throw e}
+  svg=cleanSvg(r&&r.text,i)}
+ if(S.ex!==E)break;if(svg){S.vig[i]=svg;S.vigNew=i}else S.vigBad[i]=1;if(S.step===1)render()}}
+catch(e){}finally{if(vFor===E){vrun=false;if(S.step===1)render()}}}
+function vigView(E){if(!sample&&!(S.vig&&Object.keys(S.vig).length))return'';const I=vigIdx(E),V=vFor===E?S.vig||{}:{};if(!I.length)return'';
+const cur=I.includes(S.line)?S.line:[...I].reverse().find(i=>i<S.line);if(cur==null)return'';
+const shown=V[cur]?cur:[...I].reverse().find(i=>i<cur&&V[i]),svg=shown!=null?V[shown]:'',fresh=svg&&S.vigNew===shown;if(fresh)S.vigNew=null;
+const wait=!V[cur]&&!S.vigBad?.[cur]&&vrun;
+S.lmax=Math.max(S.lmax||0,S.line);const past=I.filter(i=>i<=S.lmax&&V[i]);
+const note=wait?'Claude dessine cette scène…':S.vigMsg;
+return `<div class="vig">${vigSyms(E)}${svg?`<div class="vf${fresh?' in':''}" role="img" aria-label="Image de la réplique">${svg}</div>`:''}${note?`<p class="vm">${wait?'<i></i>':''}${esc(note)}</p>`:''}
+${past.length>1?`<div class="strip" aria-label="Les images déjà racontées">${past.map(i=>`<button data-vl="${i}"${i===shown?' aria-current="true"':''} aria-label="Revoir la réplique ${i+1}">${V[i]}</button>`).join('')}</div>`:''}
+</div>`}
 /* ---------- state ---------- */
 const exOf=pi=>pi?S.tr.ex:S.ex;
 const mk=(E,tr)=>({pieces:makePieces(E),sel:[],hist:[],hints:0,checks:0,errors:[],usedSide:false,equalSeen:false,done:false,
@@ -1105,7 +1179,7 @@ return[['Exercice',S.title],['Compréhension de l’histoire',S.q>=S.Q.length?`T
 ['Schéma et calcul écrit',S.bar>=B.steps.length?`Réussi, ${pl(S.barErr,'erreur')} reprise${S.barErr>1?'s':''}`:'Non terminé'],
 ['Nouveau défi',m1.done?`Réussi en ${pl(m1.checks,'vérification')}, ${pl(m1.hints,'indice')}`:'Non terminé'],['Erreurs au nouveau défi',errs(m1)],['Lecture',read]]}
 const V=[v0,
-()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;return scene(S.ex,sp,S.tap)+lumi(who,t)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
+()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
 ()=>{const Q=S.Q,end=S.q>=Q.length,qq=Q[S.q];const GM=S.ex.mode==='general';return scene(S.ex,end?(GM?[]:S.ex.kids.map((_,i)=>'kid'+i)):qq.hl,S.tap)+lumi('LUMI',S.qmsg)+(S.q?`<ul class="done-q">${Q.slice(0,S.q).map(x=>`<li>${esc(x.done)}</li>`).join('')}</ul>`:'')+
 (end?`<div class="row"><button class="btn go" data-go="3">${GM?'Passer à la recherche':'Passer au partage'}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
 ()=>S.ex.mode==='general'?`<h2>Chercher</h2>`+solveV(0):`<h2>Partage</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
@@ -1114,7 +1188,7 @@ const V=[v0,
 ()=>`<h2>Bilan pour l’adulte</h2><p class="meta">Ce que la séance a permis d’observer.</p><dl class="rep">${(S.ex.mode==='general'?reportG():report()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="row"><button class="btn go" data-act="copy">Copier le bilan</button><button class="btn" data-act="again">Refaire cet exercice</button><button class="btn" data-go="0">Autre exercice</button></div>`];
 function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex.mode==='general'&&i===3?'Chercher':S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
 $('#stage').innerHTML=V[S.step]();const c=$('#steps [aria-current]');if(c){const n=c.parentNode;n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.clientWidth/2}}
-function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0})}
+function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});if(i===1)vigStart()}
 /* ---------- sharing logic ---------- */
 const snap=m=>{m.hist.push(m.pieces.map(p=>p.z));if(m.hist.length>60)m.hist.shift()};
 function move(pi,z){const E=exOf(pi),m=S.m[pi];snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
@@ -1190,6 +1264,7 @@ document.addEventListener('click',e=>{const t=e.target;
 const g=t.closest('[data-go]');if(g){if(!g.disabled)go(+g.dataset.go);return}
 const ex=t.closest('[data-ex],[data-rec]');if(ex){const src=ex.dataset.ex!=null?EXAMPLES[+ex.dataset.ex]:S.recent[+ex.dataset.rec];if(!src)return;const dd=normDraft(src.d,src.d.text||src.text),r=buildEx(dd);if(r.ex){startEx(r.ex,src.text||src.d.text,src.title);S.byClaude=!!ex.dataset.rec;S.draft=null;render()}return}
 const c=t.closest('.chr');if(c){S.tap=c.dataset.c;render();const C=castOf(S.ex).find(x=>x.id===S.tap);say(S.tap==='lumi'?'Lumi, la luciole. Elle éclaire ce qu’il faut regarder.':C?C.name:'');return}
+const vl=t.closest('[data-vl]');if(vl){S.line=+vl.dataset.vl;render();say(storyOf(S.ex)[S.line][2]);return}
 if(t.closest('[data-say]')){const b=$('#bub .t');if(b)say(b.textContent);return}
 if(t.closest('[data-read]')){say(S.tr.text);return}
 const o=t.closest('[data-opt]');if(o){answer(o.dataset.opt);return}
