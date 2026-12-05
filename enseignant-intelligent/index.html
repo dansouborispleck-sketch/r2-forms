@@ -107,6 +107,16 @@ textarea{min-height:110px;resize:vertical}
 .zone{border:2px solid var(--line);border-radius:16px;padding:10px;min-height:130px;background:var(--bg)}
 .zt0{grid-column:1/-1;background:var(--soft)}
 .zk{border-color:var(--c)}
+.zb.full{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.zone.lit{outline:4px solid #ffc21a;outline-offset:2px}
+.calcp{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.calcp h3{margin:0 0 6px;font:800 18px Nunito,sans-serif}
+.cl{font:800 clamp(20px,3.4vw,26px)/1.5 'Baloo 2',sans-serif;margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;row-gap:6px;white-space:pre}
+.cb{width:2.8em;font:800 22px 'Baloo 2',sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;padding:2px 4px;min-height:44px;background:var(--bg);color:var(--ink)}
+.cb.w{width:4.4em}
+.cb.bad{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,var(--bg))}
+.cb:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}
+.cb:disabled{opacity:1;border-color:var(--ok)}
 .zk .zh b{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
 .zs{border-style:dashed}
 .picking .zone{cursor:pointer}
@@ -251,7 +261,7 @@ footer{max-width:920px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
 const STEPS=['Exercice','Histoire','Comprendre','Partager','Schéma','Nouveau défi','Bilan'];
-const FAM={diff:'Partage avec une différence (… de plus que …)',ratio:'Partage « fois plus » (le double, le triple…)',egal:'Partage en parts égales'};
+const FAM={diff:'Partage avec une différence (… de plus que …)',ratio:'Partage « fois plus » (le double, le triple…)',egal:'Partage en parts égales',groupe:'Groupement (ranger par paquets, sachets, boîtes…)'};
 const PLACES={ecole:'La cour de l’école',marche:'Le marché',maison:'La maison',champ:'Le champ',boutique:'La boutique',route:'La route',terrain:'Le terrain de sport'};
 const KINDS={habit:'Habit',chaussure:'Chaussure',jouet:'Jouet ou cadeau',condiment:'Condiment (tomate, piment…)',riz:'Riz, maïs ou farine',pain:'Pain',poisson:'Poisson ou viande',savon:'Savon',boisson:'Boisson',stylo:'Stylo ou crayon',fruit:'Fruit',livre:'Cahier ou livre',bille:'Bille ou balle',bonbon:'Bonbon ou biscuit',oeuf:'Œuf',sac:'Sac',argent:'Argent',mesure:'Mesure',temps:'Durée',autre:'Autre objet'};
 const ITEMC={orange:'#f28c28',rouge:'#d93b3b',jaune:'#f2c230',vert:'#4caf50',bleu:'#3b7dd8',violet:'#8a4fc4',brun:'#8b5a2b'};
@@ -263,6 +273,8 @@ const EXAMPLES=[
 d:{fam:'diff',giver:{name:'M. KUNA',g:'m'},kids:[{name:'MAWULE',g:'m'},{name:'TEDO',g:'m'}],total:27000,diff:3000,money:true,place:'ecole',lines:[{who:'giver',text:'MAWULE, TEDO, vous avez bien travaillé tous les deux.'}]}},
 {title:'Les mangues de Maman AFI',text:'Maman AFI rapporte 60 mangues du marché. Elle les partage également entre ses 4 enfants : ESSI, KOMLAN, AMA et YAO. Combien de mangues chaque enfant reçoit-il ?',
 d:{fam:'egal',giver:{name:'MAMAN AFI',g:'f'},kids:[{name:'ESSI',g:'f'},{name:'KOMLAN',g:'m'},{name:'AMA',g:'f'},{name:'YAO',g:'m'}],total:60,money:false,item:{sing:'mangue',plur:'mangues',kind:'fruit',color:'orange'},place:'marche',lines:[{who:'giver',text:'Les enfants, regardez ce beau panier de mangues !'},{who:'kid3',text:'Oh, elles sentent bon !'}]}},
+{title:'Les sachets de mangues',text:'AFI a 23 mangues. Elle les range dans des sachets de 5 mangues. Combien de sachets peut-elle remplir ? Combien de mangues reste-t-il ?',
+d:{fam:'groupe',giver:{name:'AFI',g:'f'},kids:[],total:23,k:5,box:{sing:'sachet',plur:'sachets'},money:false,item:{sing:'mangue',plur:'mangues',kind:'fruit',color:'orange'},place:'marche',lines:[{who:'giver',text:'Regarde toutes ces mangues !'}]}},
 {title:'Le gain des cahiers',text:'En vendant des cahiers, KODJO et SÉNA ont gagné 12 000 F. KODJO doit recevoir 2 fois plus que SÉNA, car il a travaillé plus longtemps. Combien chacun reçoit-il ?',
 d:{fam:'ratio',giver:null,kids:[{name:'KODJO',g:'m'},{name:'SÉNA',g:'f'}],total:12000,k:2,money:true,place:'boutique',lines:[{who:'kid1',text:'Nous avons vendu tous les cahiers de la boutique !'},{who:'kid0',text:'J’ai travaillé plus longtemps que toi, tu te souviens ?'}]}},
 {title:'Les achats de Noël',text:'Pour la fête de Noël, maman va au marché avec une somme de 200 000F. Elle achète dans une boutique des habits à 36 500F, des chaussures à 12 465F, des jouets à 16 650F et des condiments pour 11 000F. Au retour, elle te demande de l’aider à faire le point de ses achats. a) Décompose les nombres 21 900 et 16 650. b) Arrondis le prix des chaussures à la dizaine près, puis à la centaine près. c) Calcule la dépense totale effectuée par maman. d) Calcule la somme ramenée à la maison. Maman a quitté la maison à 9 h 20 min et y est retournée à 17 h 45 min. e) Calcule la durée de ses courses. f) Transforme l’heure de départ de maman en minutes.',
@@ -297,7 +309,7 @@ givens:[{id:'n1',value:45,unit:'m',label:'la longueur du champ',owner:0,item:{ki
 steps:[{a:'n1',op:'+',b:'n2',label:'une longueur et une largeur mises bout à bout',unit:'m',hint:'Pour faire le tour, on met bout à bout une longueur et une largeur. Quelle opération ?'},{a:'s1',op:'*',b:'n3',label:'le tour du champ',unit:'m',hint:'Un rectangle a deux longueurs et deux largeurs : on refait ce chemin deux fois. Quelle opération ?'}],
 question:'Papa, quelle longueur de clôture faut-il acheter ?',answer:'Il faut acheter {r} de clôture.',asker:1,
 lines:[{who:'lumi',text:'PAPA KOMLAN montre son champ à sa fille ESSI.'},{who:0,text:'Mon champ est un rectangle : il mesure {n1} de long et {n2} de large.'},{who:0,text:'Je veux l’entourer d’une clôture pour protéger les jeunes plants.'},{who:'lumi',text:'Un rectangle a deux longueurs et deux largeurs.'}]}}];
-const ERR={table:'oublis sur la table',side:'parts laissées de côté',inverse:'parts inversées',equal:'parts égales au lieu de différentes',double:'écart doublé (toute la différence transférée)',ecart:'écart incorrect',ratio:'rapport « fois plus » incorrect',inegal:'parts inégales',vide:'une personne oubliée'};
+const ERR={nonplein:'paquet pas rempli jusqu’au bout',encore:'paquets encore possibles',trop:'paquet trop rempli',calc:'calcul qui ne correspond pas au plateau',table:'oublis sur la table',side:'parts laissées de côté',inverse:'parts inversées',equal:'parts égales au lieu de différentes',double:'écart doublé (toute la différence transférée)',ecart:'écart incorrect',ratio:'rapport « fois plus » incorrect',inegal:'parts inégales',vide:'une personne oubliée'};
 const $=s=>document.querySelector(s);
 let S,sample=null,tts=null,canImg=false,ctl=null;
 /* ---------- speech ---------- */
@@ -308,8 +320,13 @@ const say=t=>{const s=clean(t);if(tts){tts.speak(s,{language:'fr'}).catch(e=>{if
 const q=(E,n)=>E.money?fmt(n)+'\u00a0F':fmt(n)+'\u00a0'+(n>1?E.item.plur:E.item.sing);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
 const nm=E=>E.kids.map(k=>k.name);
-function targets(E){const T=E.total;if(E.fam==='diff'){const b=(T-E.diff)/2;return[b+E.diff,b]}if(E.fam==='ratio'){const b=T/(E.k+1);return[E.k*b,b]}return E.kids.map(()=>T/E.kids.length)}
-function makePieces(E){
+function targets(E){const T=E.total;if(E.fam==='groupe')return[];if(E.fam==='diff'){const b=(T-E.diff)/2;return[b+E.diff,b]}if(E.fam==='ratio'){const b=T/(E.k+1);return[E.k*b,b]}return E.kids.map(()=>T/E.kids.length)}
+const gQ=E=>Math.floor(E.total/E.k),gR=E=>E.total%E.k,de=x=>(/^[aeiouyéèêàâîôûœh]/i.test(x)?"d’":"de ")+x;
+const NONC=/^(tas|rangée|rang|groupe|équipe|ligne|file|bouquet|botte|pile|colonne|paquet|lot|tour|part)s?$/;
+function W(E){const B=E.box,s=B.sing,p=B.plur,f=B.g?B.g==='f':/e$/.test(s)&&!/^(groupe|panier|verre|seau|pagne|carton)$/.test(s),v=/^[aeiouéèêàâîôû]/i.test(s),c=!NONC.test(s);
+return{s,p,f,c,un:(f?'une ':'un ')+s,autre:(f?'une autre ':'un autre ')+s,le:(v?'l’':f?'la ':'le ')+s,Le:(v?'L’':f?'La ':'Le ')+s,Ce:(f?'Cette ':v?'Cet ':'Ce ')+s,il:f?'elle':'il',
+ cpl:n=>f?(n>1?'complètes':'complète'):(n>1?'complets':'complet'),inf:c?'remplir':'faire',v3:c?'remplit':'fait',put1:c?'Je les range dans des':'Je les mets par',put3:c?'On les range dans des':'On les met par',nb:n=>`${n} ${n>1?p:s}`}}
+function makePieces(E){if(E.fam==='groupe')return Array.from({length:E.total},(_,id)=>({id,v:1,z:'t'}));
 const D=E.money?[1,5,10,25,50,100,200,500,1000,2000,5000,10000]:[1,10,100],T=E.total,tg=targets(E);
 const parts=E.fam==='diff'?[tg[1],tg[1],E.diff]:E.fam==='ratio'?Array(E.k+1).fill(tg[1]):tg;
 const m=D.find(x=>T/x<=30)||D[D.length-1];
@@ -326,6 +343,7 @@ const nmClean=s=>String(s||'').replace(/[^A-Za-zÀ-ÿ' .-]/g,'').replace(/\s+/g,
 const word=s=>String(s||'').replace(/[^A-Za-zÀ-ÿœ' -]/g,'').trim().toLowerCase().slice(0,20);
 const num=v=>{const n=parseInt(String(v??'').replace(/[^\d]/g,''),10);return n>0?n:''};
 const gOf=n=>(NAMES.find(x=>x[0]===n)||[])[1]||'m';
+const boxOf=b=>{const s=word(b&&typeof b==='object'?b.sing:b)||'sachet';return{sing:s,plur:word(b&&b.plur)||(/[sxz]$/.test(s)?s:s+'s'),...(b&&(b.g==='f'||b.g==='m')?{g:b.g}:{})}};
 function normDraft(r,text){r=r&&typeof r==='object'?r:{};
 const it=r.item&&typeof r.item==='object'?r.item:{},sing=word(it.sing);
 const kids=(Array.isArray(r.kids)?r.kids:[]).slice(0,5).map(k=>({name:nmClean(k&&k.name),g:k&&k.g==='f'?'f':'m'}));
@@ -333,16 +351,17 @@ if(!kids.length&&Array.isArray(r.cast))r.cast.filter(c=>c&&!c.adult).slice(0,2).
 while(kids.length<2)kids.push({name:'',g:'m'});
 return{kind:r.kind==='general'?'general':(FAM[r.fam]?r.fam:'diff'),g:normG(r),fam:FAM[r.fam]?r.fam:'diff',supported:r.supported!==false,reason:String(r.reason||'').slice(0,240),
 giver:r.giver&&nmClean(r.giver.name)?{name:nmClean(r.giver.name),g:r.giver.g==='f'?'f':'m'}:{name:'',g:'m'},kids,
-total:num(r.total)||(Array.isArray(r.givens)?Math.max(0,...r.givens.map(x=>pNum(x&&x.value)||0))||'':''),diff:num(r.diff),k:num(r.k),money:!!r.money,
+total:num(r.total)||(Array.isArray(r.givens)?Math.max(0,...r.givens.map(x=>pNum(x&&x.value)||0))||'':''),diff:num(r.diff),k:num(r.k),box:boxOf(r.box),money:!!r.money,
 item:{sing:sing||'objet',plur:word(it.plur)||(sing?sing+'s':'objets'),kind:KINDS[it.kind]?it.kind:'autre',color:ITEMC[it.color]?it.color:'orange'},
 place:PLACES[r.place]?r.place:'ecole',
 lines:(Array.isArray(r.lines)?r.lines:[]).filter(l=>l&&typeof l.text==='string'&&l.text.trim()&&!/\d/.test(l.text)).slice(0,3).map(l=>({who:String(l.who||'lumi').slice(0,8),text:l.text.replace(/[<>]/g,'').trim().slice(0,160)})),
 text:String(text||r.statement||'').slice(0,1200)}}
 const PROMPT=`Tu lis un énoncé de problème de mathématiques de l'école primaire (Afrique de l'Ouest francophone). Une application va le mettre en scène comme une petite histoire avec des personnages. Réponds uniquement avec un objet JSON, de l'une des deux formes suivantes.
 
-FORME 1, seulement si c'est un partage d'une quantité entre des personnes (avec une différence, « fois plus », ou en parts égales) :
+FORME 1, seulement si c'est un partage d'une quantité entre des personnes (avec une différence, « fois plus », ou en parts égales), ou un groupement (on range des objets par paquets, sachets, boîtes… de même taille et on cherche combien on en remplit) :
 {"kind":"partage","supported":true,"fam":"diff","statement":"l'énoncé recopié mot pour mot","giver":{"name":"M. KUNA","g":"m"},"kids":[{"name":"MAWULE","g":"m"},{"name":"TEDO","g":"m"}],"total":27000,"diff":3000,"k":null,"money":true,"item":null,"place":"ecole","lines":[{"who":"giver","text":"Vous avez bien travaillé tous les deux."}]}
-- fam "diff" : l'une reçoit une quantité de plus que l'autre ; "ratio" : l'une reçoit k fois plus (le double : k=2) ; "egal" : parts égales entre 2 à 5 personnes. Mets en premier dans kids celle qui reçoit le plus. Si des personnes ne sont pas nommées (« ses 4 enfants »), invente des prénoms courants du Togo ou du Bénin.
+Exemple de groupement : {"kind":"partage","supported":true,"fam":"groupe","statement":"l'énoncé recopié mot pour mot","giver":{"name":"AFI","g":"f"},"kids":[],"total":23,"k":5,"box":{"sing":"sachet","plur":"sachets","g":"m"},"diff":null,"money":false,"item":{"sing":"mangue","plur":"mangues","kind":"fruit","color":"orange"},"place":"marche","lines":[{"who":"giver","text":"Regarde toutes ces mangues !"}]}
+- fam "diff" : l'une reçoit une quantité de plus que l'autre ; "ratio" : l'une reçoit k fois plus (le double : k=2) ; "egal" : parts égales entre 2 à 5 personnes ; "groupe" : on range des objets par paquets de même taille (k = le nombre d'objets dans un paquet, box = le nom du contenant ou du regroupement (sachet, boîte, tas, rangée…) au singulier et au pluriel, avec son genre g ("m" ou "f"), giver = la personne qui range ou un nom vide, kids = []). Le groupement se fait seulement avec des objets (money false), 100 objets au plus. Mets en premier dans kids celle qui reçoit le plus. Si des personnes ne sont pas nommées (« ses 4 enfants »), invente des prénoms courants du Togo ou du Bénin.
 - money : true si c'est de l'argent, sinon item = {"sing":"mangue","plur":"mangues","kind":"fruit|livre|bille|bonbon|oeuf|sac|autre","color":"orange|rouge|jaune|vert|bleu|violet|brun"}.
 - lines : 1 à 3 répliques de contexte, sans aucun nombre, sans parler du partage. Elles n'ajoutent aucun fait absent de l'énoncé : pas de lien de parenté (« mes enfants »), de métier ou de raison qui n'y figure pas.
 
@@ -409,7 +428,7 @@ function setDraft(d,src){S.draft=d;const ns=src?[...src.matchAll(/\d{1,3}(?:[ .\
 S.warn=[];if(src){if(d.total&&!ns.includes(+d.total))S.warn.push(`le total ${fmt(d.total)} n’apparaît pas dans l’énoncé`);if(d.fam==='diff'&&d.diff&&!ns.includes(+d.diff))S.warn.push(`la différence ${fmt(d.diff)} n’apparaît pas dans l’énoncé`)}
 if(d.kind==='general'){S.warn=[];if(src)d.g.givens.filter(g=>!g.known&&g.value>0&&!ns.some(v=>Math.abs(v-g.value)<1e-9)&&![...src.matchAll(NUMRE)].some(m=>Math.abs(pNum(m[0])-g.value)<1e-9)).forEach(g=>S.warn.push(`la donnée « ${g.label} » (${fN(g.value)}) n’apparaît pas en chiffres dans l’énoncé`));if(!d.g.tasks.length)S.warn.push('aucune tâche : ajoute-les ci-dessous')}
 else if(d.kids.some(k=>!k.name))S.warn.push('un prénom manque');}
-function buildEx(d){if(!d.kind)d.kind=d.fam||'diff';if(!d.g)d.g=normG({});if(d.kind==='general')return buildG(d.g);d.fam=d.kind;const errs=[],K=d.kids.filter(k=>k.name),n=K.length,T=+d.total;
+function buildEx(d){if(!d.kind)d.kind=d.fam||'diff';if(!d.g)d.g=normG({});if(d.kind==='general')return buildG(d.g);d.fam=d.kind;if(d.fam==='groupe')return buildGrp(d);const errs=[],K=d.kids.filter(k=>k.name),n=K.length,T=+d.total;
 if(d.fam!=='egal'&&n!==2)errs.push('Ce type de problème demande exactement deux personnes qui reçoivent.');
 if(d.fam==='egal'&&(n<2||n>5))errs.push('Le partage égal se fait entre 2 et 5 personnes.');
 if(new Set(K.map(k=>k.name)).size!==n)errs.push('Deux personnes ont le même prénom.');
@@ -422,11 +441,18 @@ if(d.fam==='egal'&&n>=2&&T%n)errs.push(`${fmt(T)} ne se partage pas juste entre 
 if(!d.money&&!d.item.sing)errs.push('Indique le nom de l’objet.');
 if(errs.length)return{errs};
 return{ex:{fam:d.fam,giver:d.giver.name?{...d.giver}:null,kids:K.map(k=>({...k})),total:T,diff:d.fam==='diff'?+d.diff:null,k:d.fam==='ratio'?+d.k:null,money:!!d.money,item:d.money?null:{...d.item},place:d.place,lines:d.lines||[]}}}
+function buildGrp(d){const errs=[],T=+d.total,k=+d.k,actor=d.giver.name?d.giver:(d.kids.find(x=>x.name)||null);
+if(!(T>0))errs.push('Indique la quantité totale.');else if(T>100)errs.push('Plus de 100 objets, c’est trop pour les ranger un par un.');
+if(!(k>=2&&k<=20))errs.push('Indique combien d’objets va dans un paquet (entre 2 et 20).');else if(T>0&&T<k)errs.push('Il y a moins d’objets que dans un seul paquet.');else if(T>0&&T/k>10)errs.push('Plus de 10 paquets, c’est trop pour les manipuler.');
+if(d.money)errs.push('Le groupement se fait avec des objets, pas avec de l’argent.');if(!d.item.sing)errs.push('Indique le nom de l’objet.');
+if(errs.length)return{errs};
+return{ex:{fam:'groupe',giver:null,kids:actor?[{name:actor.name,g:actor.g}]:[],total:T,diff:null,k,box:d.box&&d.box.sing?{...d.box}:boxOf(''),money:false,item:{...d.item},place:d.place,lines:(d.lines||[]).map(l=>({...l,who:l.who==='giver'?'kid0':l.who}))}}}
 /* ---------- texts built from the structure ---------- */
-function summary(E){const K=nm(E),T=E.total;return E.fam==='diff'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit être ${q(E,E.diff)} plus grande que celle de ${K[1]}.`:E.fam==='ratio'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit valoir ${E.k} fois celle de ${K[1]}.`:`Nous devons partager ${q(E,T)} entre ${list(K)}, en parts égales.`}
+function summary(E){const K=nm(E),T=E.total;if(E.fam==='groupe')return (w=>`Nous devons ranger ${q(E,T)} ${w.c?'dans des':'par'} ${w.p} de ${E.k}. Combien ${de(w.p)} peut-on ${w.inf}, et combien en reste-t-il ?`)(W(E));return E.fam==='diff'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit être ${q(E,E.diff)} plus grande que celle de ${K[1]}.`:E.fam==='ratio'?`Nous devons partager ${q(E,T)} entre ${K[0]} et ${K[1]}, et la part de ${K[0]} doit valoir ${E.k} fois celle de ${K[1]}.`:`Nous devons partager ${q(E,T)} entre ${list(K)}, en parts égales.`}
 function story(E){const K=nm(E),G=E.giver,T=E.total,L=[['lumi','LUMI','Salut ! Regarde bien qui parle dans cette histoire. Tu peux toucher les personnages.']];
 const who=w=>w==='giver'&&G?['giver',G.name]:/^kid[0-4]$/.test(w)&&K[+w[3]]?[w,K[+w[3]]]:['lumi','LUMI'];
 (E.lines||[]).forEach(l=>{const[id,n]=who(l.who);L.push([id,n,l.text])});
+if(E.fam==='groupe'){const A=K[0],sp=A?['kid0',A]:['lumi','LUMI'],P=E.item.plur,w=W(E);L.push([...sp,A?`J’ai ${q(E,T)}.`:`Il y a ${q(E,T)}.`]);L.push([...sp,`${A?w.put1:w.put3} ${w.p} de ${E.k} ${P}.`]);L.push([...sp,`Combien ${de(w.p)} ${A?'puis-je':'peut-on'} ${w.inf} ? Restera-t-il des ${P} ?`]);L.push(['lumi','LUMI','Bonne question ! Avant de ranger, vérifions que nous avons bien compris l’histoire.']);return L}
 const sp=G?['giver',G.name]:['lumi','LUMI'],give=G?(E.money?`Je vous donne ${q(E,T)} en tout.`:`Voici ${q(E,T)} pour vous.`):`${list(K)} doivent se partager ${q(E,T)}.`;
 L.push([...sp,give]);
 if(E.fam==='diff')L.push([...sp,`${K[0]} doit recevoir ${q(E,E.diff)} de plus que ${K[1]}.`]);
@@ -435,6 +461,7 @@ if(E.fam==='egal')L.push([...sp,G?'Partagez tout, et que chacun ait la même par
 L.push(['kid'+(K.length-1),K[K.length-1],'Merci ! Mais comment allons-nous partager ?']);
 L.push(['lumi','LUMI','Bonne question ! Avant de partager, vérifions que nous avons bien compris l’histoire.']);return L}
 function questions(E){const K=nm(E),G=E.giver,T=E.total,o=(a,right)=>[...new Set(a.filter(x=>x>0))].sort((x,y)=>x-y).map(x=>q(E,x)).concat([]).filter((x,i,arr)=>arr.indexOf(x)===i);
+if(E.fam==='groupe')return questionsGrp(E,o);
 const Q=[{q:`Qui doit recevoir ${E.money?'de l’argent':'des '+E.item.plur} ? Touche ${K.length===2?'les deux':'toutes les'} bonnes réponses.`,multi:1,opts:[...K,G?G.name:'LUMI'],ans:K,hl:E.kids.map((_,i)=>'kid'+i),good:`Oui : ${list(K)}.`,wrong:`${G?G.name+' donne':'Regarde bien'} : qui reçoit ? Il y a ${K.length} personnes.`,done:`${list(K)} reçoivent.`},
 {q:'Combien y a-t-il à partager en tout ?',opts:o(E.fam==='diff'?[T,E.diff,T+E.diff]:[T,T*2,T%2?T+10:T/2]),ans:[q(E,T)],hl:[G?'giver':'lumi'],good:`Oui, ${q(E,T)} en tout.`,wrong:`Réécoute : « ${G?(E.money?'Je vous donne ':'Voici '):'Ils se partagent '}${q(E,T)} ». C’est toute la quantité.`,done:`Il y a ${q(E,T)} à partager.`}];
 if(E.fam==='diff')Q.push({q:'Qui doit recevoir le plus ?',opts:[K[0],K[1]],ans:[K[0]],hl:[G?'giver':'lumi'],good:`Oui, c’est ${K[0]}.`,wrong:`On a dit : « ${K[0]} doit recevoir ${q(E,E.diff)} de plus que ${K[1]}. »`,done:`${K[0]} reçoit le plus.`},
@@ -444,11 +471,20 @@ if(E.fam==='ratio')Q.push({q:'Qui doit recevoir le plus ?',opts:[K[0],K[1]],ans:
 if(E.fam==='egal'){const n=K.length;Q.push({q:'Entre combien de personnes partage-t-on ?',opts:[n-1>=2?n-1:n+2,n,n+1].sort((a,b)=>a-b).map(String),ans:[String(n)],hl:E.kids.map((_,i)=>'kid'+i),good:`Oui, ${n} personnes.`,wrong:'Compte les personnes qui reçoivent dans l’histoire.',done:`On partage entre ${n} personnes.`},
 {q:'Les parts doivent-elles être égales ?',opts:['Oui','Non'],ans:['Oui'],hl:[G?'giver':'lumi'],good:'Oui, chacun doit avoir la même part.',wrong:'Réécoute : « Chacun doit avoir la même part. »',done:'Les parts doivent être égales.'})}
 return Q}
+function questionsGrp(E,o){const T=E.total,k=E.k,P=E.item.plur,w=W(E),hl=E.kids.length?['kid0']:['lumi'];
+return[{q:`Combien y a-t-il ${de(P)} en tout ?`,opts:o([T,k,T+k]),ans:[q(E,T)],hl,good:`Oui, ${q(E,T)} en tout.`,wrong:`Réécoute le début de l’histoire : combien ${de(P)} y a-t-il ?`,done:`Il y a ${q(E,T)}.`},
+{q:`Combien ${de(P)} y a-t-il dans ${w.un} ?`,opts:[k-1,k,k+1].filter(x=>x>0).map(String),ans:[String(k)],hl,good:`Oui, ${k} ${P} dans chaque ${w.s}.`,wrong:`Écoute encore : « ${w.c?'dans des':'par'} ${w.p} de … ${P} ». Quel nombre entends-tu ?`,done:`Il y a ${k} ${P} dans ${w.un}.`},
+{q:'Que cherche-t-on ?',opts:[`Le nombre ${de(w.p)}`,`Le nombre ${de(P)} dans ${w.un}`,`Le nombre ${de(P)} en tout`],ans:[`Le nombre ${de(w.p)}`],hl,good:`Oui : combien ${de(w.p)} on peut ${w.inf}, et ce qui reste.`,wrong:'Ce nombre-là, l’histoire nous le donne déjà. Que demande la question ?',done:`On cherche le nombre ${de(w.p)}, et ce qui reste.`}]}
 function hints(E){const K=nm(E),T=E.total,tg=targets(E);
+if(E.fam==='groupe'){const k=E.k,P=E.item.plur,w=W(E),Q=gQ(E),r=gR(E);return[{t:`Prends ${k} ${P} et mets-les dans ${w.le} 1. Quand ${w.il} est ${w.cpl(1)}, ajoute ${w.autre}.`},{t:`Continue tant qu’il reste au moins ${k} ${P} sur la table. S’il en reste moins de ${k}, on ne peut plus ${w.inf} ${w.un} : ce qui reste reste sur la table.`},{t:`Compte de ${k} en ${k} : ${Array.from({length:Q},(_,i)=>(i+1)*k).join(', ')}… Combien de fois as-tu compté ?`},{t:`Voici la correction : ${w.nb(Q)} ${w.cpl(Q)}${r?` et ${q(E,r)} sur la table`:''}. Appuie sur Vérifier.`,act:'solve'}]}
 if(E.fam==='diff'){const d=E.diff,a=tg[0],b=tg[1];return[{t:`Regarde les deux conditions : tout doit être partagé, et ${K[0]} doit avoir ${q(E,d)} de plus que ${K[1]}.`},{t:`Une idée : mets d’abord ${q(E,d)} « de côté ». Ce sera le supplément de ${K[0]}. Ensuite, partage le reste en deux parts égales.`},{t:`Je te montre le début : j’ai mis ${q(E,d)} de côté. Partage ce qui reste sur la table en deux parts égales, puis donne ce qui est de côté à ${K[0]}.`,act:'side'},{t:`Voici la correction : on enlève ${q(E,d)}, il reste ${q(E,T-d)}. ${fmt(T-d)} ÷ 2 = ${fmt(b)} pour chacun. ${K[0]} reçoit ${fmt(b)} + ${fmt(d)} = ${q(E,a)} et ${K[1]} reçoit ${q(E,b)}. Appuie sur Vérifier.`,act:'solve'}]}
 if(E.fam==='ratio'){const k=E.k,a=tg[0],b=tg[1];return[{t:`Deux conditions : tout partager, et la part de ${K[0]} doit valoir ${k} fois celle de ${K[1]}.`},{t:`Une idée : fais des tas égaux. ${K[1]} reçoit 1 tas, ${K[0]} reçoit ${k} tas. Cela fait ${k+1} tas en tout.`},{t:`Chaque tas vaut ${fmt(T)} ÷ ${k+1} = ${q(E,b)}. Donne 1 tas à ${K[1]} et ${k} tas à ${K[0]}.`},{t:`Voici la correction : ${K[1]} reçoit ${q(E,b)} et ${K[0]} reçoit ${k} × ${fmt(b)} = ${q(E,a)}. Appuie sur Vérifier.`,act:'solve'}]}
 const n=K.length,s=T/n;return[{t:'Deux conditions : tout distribuer, et chacun doit avoir autant que les autres.'},{t:'Une idée : donne une part à chacun, chacun son tour, comme quand on distribue des cartes. Puis compare.'},{t:`Il y a ${q(E,T)} pour ${n} personnes. ${fmt(T)} ÷ ${n} = ${fmt(s)} : chacun doit avoir ${q(E,s)}.`},{t:`Voici la correction : chacun reçoit ${q(E,s)}. Appuie sur Vérifier.`,act:'solve'}]}
-function transfer(E){let seed=E.total%9973+E.kids.length*31+7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function transferGrp(E){const k=E.k===5?4:E.k>=10?E.k-2:E.k+1,r=gR(E)?Math.max(1,Math.min(k-1,gR(E))):0;let Q=Math.max(2,gQ(E)+(gQ(E)>5?-2:1));Q=Math.max(1,Math.min(Q,9,Math.floor((100-r)/k)));const T=Q*k+r;
+const used=new Set(nm(E)),pool=NAMES.filter(x=>!used.has(x[0])),[name,g]=pool[(E.total*7)%pool.length]||['AFI','f'];
+const X={...E,k,total:T,kids:[{name,g}],lines:[],giver:null},P=E.item.plur,w=W(E),il=g==='f'?'elle':'il';
+return{ex:X,text:`${name} a ${q(X,T)}. ${cap(il)} ${w.c?'les range dans des':'les met par'} ${w.p} de ${k} ${P}. Combien ${de(w.p)} peut-${il} ${w.inf} ? Combien ${de(P)} reste-t-il ?`}}
+function transfer(E){if(E.fam==='groupe')return transferGrp(E);let seed=E.total%9973+E.kids.length*31+7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const used=new Set([...nm(E),...(E.giver?E.giver.name.split(' '):[])]),pool=NAMES.filter(x=>!used.has(x[0]));
 const take=c=>{const o=[];while(o.length<c&&pool.length)o.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);return o.map(([name,g])=>({name,g}))};
 const pcs=makePieces(E),freq={};pcs.forEach(p=>freq[p.v]=(freq[p.v]||0)+1);const st=+Object.keys(freq).sort((a,b)=>freq[b]-freq[a])[0];
@@ -1103,7 +1139,7 @@ ${past.length>1?`<div class="strip" aria-label="Les images déjà racontées">${
 </div>`}
 /* ---------- state ---------- */
 const exOf=pi=>pi?S.tr.ex:S.ex;
-const mk=(E,tr)=>({pieces:makePieces(E),sel:[],hist:[],hints:0,checks:0,errors:[],usedSide:false,equalSeen:false,done:false,
+const mk=(E,tr)=>({pieces:makePieces(E),sel:[],nb:1,cv:{},cdone:false,cerr:0,cbad:[],hist:[],hints:0,checks:0,errors:[],usedSide:false,equalSeen:false,done:false,
 msg:tr?'Nouveau défi ! Cette fois, j’interviens moins. Partage, puis vérifie.':`À toi d’essayer. Tu peux commencer par l’idée qui te semble la plus naturelle. Touche ${E.money?'des billets':'des '+E.item.plur}, puis touche l’endroit où les poser.`});
 const storyOf=E=>E.mode==='general'?storyG(E):story(E);
 const summaryOf=E=>E.mode==='general'?(E.tasks.length>1?`Tu as bien compris l’histoire. Il y a ${E.tasks.length} tâches : on va les réaliser une par une. Allons-y !`:`Tu as bien compris l’histoire. ${E.tasks[0].title} Allons-y !`):summary(E);
@@ -1122,17 +1158,18 @@ const r=buildEx(d),KIND={general:'Problème avec des calculs (achat, mesure, dur
 if(d.kind==='general')return `<section class="panel" id="val">${head}<div class="fg"><label>Type de problème<select id="f-kind" data-f="kind">${o(KIND,d.kind)}</select></label></div>${formG(d)}<p class="sum" id="sum">${r.ex?esc(sumLineG(r.ex)):''}</p>${foot}`;
 return `<section class="panel" id="val"><h3>Vérifie ce que LUMI a compris</h3>${S.warn.length?`<p class="warn">À vérifier : ${S.warn.map(esc).join(' ; ')}.</p>`:''}${!d.supported?`<p class="warn">${esc(d.reason||'Ce type de problème n’est pas encore pris en charge.')} Tu peux l’adapter à l’un des trois partages ci-dessous.</p>`:''}
 <div class="fg"><label>Type de problème<select id="f-kind" data-f="kind">${o(KIND,d.kind)}</select></label><label>Lieu de l’histoire<select id="f-place" data-f="place">${o(PLACES,d.place)}</select></label>
-<label>Qui donne (facultatif)<input id="f-giver" data-f="giver.name" value="${esc(d.giver.name)}" autocomplete="off"></label><label>Cette personne est<select data-f="giver.g">${o({m:'un homme',f:'une femme'},d.giver.g)}</select></label>
-<div class="kids"><b>Qui reçoit${d.fam==='diff'?' (en premier : celui qui reçoit le plus)':d.fam==='ratio'?' (en premier : celui qui reçoit le plus)':''}</b>${d.kids.map((k,i)=>`<div class="kid"><input id="f-kid${i}" data-f="kids.${i}.name" value="${esc(k.name)}" aria-label="Prénom ${i+1}" autocomplete="off">${gs(`kids.${i}.g`,k.g)}${d.fam==='egal'&&d.kids.length>2?`<button class="x" data-act="kidrm" data-i="${i}" aria-label="Retirer">×</button>`:'<span></span>'}</div>`).join('')}
-${d.fam==='egal'&&d.kids.length<5?'<div><button class="btn sm" data-act="kidadd">Ajouter une personne</button></div>':''}</div>
+<label>${d.fam==='groupe'?'Qui range (facultatif)':'Qui donne (facultatif)'}<input id="f-giver" data-f="giver.name" value="${esc(d.giver.name)}" autocomplete="off"></label><label>Cette personne est<select data-f="giver.g">${o({m:'un homme',f:'une femme'},d.giver.g)}</select></label>
+${d.fam==='groupe'?'':`<div class="kids"><b>Qui reçoit${d.fam==='diff'?' (en premier : celui qui reçoit le plus)':d.fam==='ratio'?' (en premier : celui qui reçoit le plus)':''}</b>${d.kids.map((k,i)=>`<div class="kid"><input id="f-kid${i}" data-f="kids.${i}.name" value="${esc(k.name)}" aria-label="Prénom ${i+1}" autocomplete="off">${gs(`kids.${i}.g`,k.g)}${d.fam==='egal'&&d.kids.length>2?`<button class="x" data-act="kidrm" data-i="${i}" aria-label="Retirer">×</button>`:'<span></span>'}</div>`).join('')}
+${d.fam==='egal'&&d.kids.length<5?'<div><button class="btn sm" data-act="kidadd">Ajouter une personne</button></div>':''}</div>`}
 <label>Ce qu’on partage<select id="f-money" data-f="money">${o({1:'De l’argent (F CFA)',0:'Des objets'},d.money?'1':'0')}</select></label>
 <label>Quantité totale<input id="f-total" data-f="total" inputmode="numeric" value="${esc(d.total)}" autocomplete="off"></label>
 ${d.fam==='diff'?`<label>Différence<input id="f-diff" data-f="diff" inputmode="numeric" value="${esc(d.diff)}" autocomplete="off"></label>`:''}
+${d.fam==='groupe'?`<label>Objets dans un paquet<input id="f-k" data-f="k" inputmode="numeric" value="${esc(d.k)}" autocomplete="off"></label><label>Contenant (un)<input data-f="box.sing" value="${esc(d.box.sing)}"></label><label>Contenants (plusieurs)<input data-f="box.plur" value="${esc(d.box.plur)}"></label>`:''}
 ${d.fam==='ratio'?`<label>Combien de fois plus<input id="f-k" data-f="k" inputmode="numeric" value="${esc(d.k)}" autocomplete="off"></label>`:''}
 ${d.money?'':`<label>Objet (un)<input id="f-sing" data-f="item.sing" value="${esc(d.item.sing)}"></label><label>Objets (plusieurs)<input id="f-plur" data-f="item.plur" value="${esc(d.item.plur)}"></label><label>Dessin<select data-f="item.kind">${o(KINDS,d.item.kind)}</select></label><label>Couleur<select data-f="item.color">${o(Object.fromEntries(Object.keys(ITEMC).map(c=>[c,c[0].toUpperCase()+c.slice(1)])),d.item.color)}</select></label>`}</div>
 <p class="sum" id="sum">${r.ex?esc(sumLine(r.ex)):''}</p><ul class="errs" id="errs">${(r.errs||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
 <div class="row"><button class="btn go" data-act="create">Créer l’histoire</button><button class="btn" data-act="cancel">Annuler</button></div></section>`}
-const sumLine=E=>{const tg=targets(E),K=nm(E);return 'LUMI a compris : '+summary(E)+' Solution calculée : '+K.map((k,i)=>`${k} ${q(E,tg[i])}`).join(', ')+'.'};
+const sumLine=E=>{const tg=targets(E),K=nm(E);if(E.fam==='groupe')return 'LUMI a compris : '+summary(E)+` Solution calculée : ${W(E).nb(gQ(E))} ${W(E).cpl(gQ(E))}, reste ${gR(E)}.`;return 'LUMI a compris : '+summary(E)+' Solution calculée : '+K.map((k,i)=>`${k} ${q(E,tg[i])}`).join(', ')+'.'};
 function v0(){const rec=S.recent;
 return `<h2>Choisis un exercice</h2><p class="meta">Les exemples sont prêts. Pour un nouvel exercice, colle ou photographie l’énoncé : Claude trouve lui-même les personnages et les tâches, sans rien demander à personne, puis l’histoire, les questions, les objets, les indices et le schéma se créent tout seuls.</p>
 <div class="exs">${EXAMPLES.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-ex="${i}"><b>${esc(e.title)}</b><span>${esc(e.text)}</span>${S.title===e.title?'<i>En cours</i>':''}</button>`).join('')}
@@ -1143,20 +1180,47 @@ ${rec.map((e,i)=>`<button class="exc${S.title===e.title?' cur':''}" data-rec="${
 <div class="row"><button class="btn go" data-act="read"${S.busy?' disabled':''}>Créer l’histoire</button>${canImg?`<label class="btn file">Photo de l’énoncé<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"${S.busy?' disabled':''}></label>`:''}${S.busy?'<button class="btn" data-act="stop">Arrêter</button>':''}</div>
 <p class="meta" id="status" aria-live="polite">${esc(S.status||(sample?'Claude lit l’énoncé et crée l’histoire, ses personnages et ses tâches.':'Pour créer une histoire, cette page doit être ouverte dans Claude.'))}</p></section>
 `}
+/* --- confirming the board with a written calculation, on the same page --- */
+function calcLines(E,m){const K=nm(E),T=E.total,U=E.money?'F':E.item.plur,b=(e,z)=>({e,z}),L=[];
+if(E.fam==='groupe'){const k=E.k,Q=gQ(E),r=gR(E),B=E.box,add=[];for(let i=0;i<Q;i++){if(i)add.push(' + ');add.push(b(k,'b'+i))}if(r){add.push(' + ');add.push(b(r,'t'))}add.push(' = '+fmt(T));
+ L.push({toks:add});L.push({toks:[`On ${W(E).v3} `,b(Q),` ${Q>1?B.plur:B.sing}`,...(r?[' et il reste ',b(r,'t'),` ${r>1?E.item.plur:E.item.sing}`]:[]),'.']});
+ L.push({opt:1,label:'Au CE1 et au CE2, avec la multiplication :',toks:[b(Q),` × ${k}`,...(r?[' + ',b(r,'t')]:[]),' = '+fmt(T)]});return L}
+const tg=targets(E);
+if(E.fam==='egal'){const n=K.length,s=tg[0],add=[];K.forEach((_,i)=>{if(i)add.push(' + ');add.push(b(s,'k'+i))});add.push(' = '+fmt(T));
+ L.push({toks:add});L.push({toks:['Chacun reçoit ',b(s),' '+U+'.']});L.push({opt:1,label:'Au CE2, avec la division :',toks:[`${fmt(T)} : ${n} = `,b(s)]});return L}
+const a=tg[0],c=tg[1];L.push({toks:[b(a,'k0'),' + ',b(c,'k1'),' = '+fmt(T)]});
+L.push({toks:E.fam==='diff'?[b(a,'k0'),' − ',b(c,'k1'),' = ',b(E.diff)]:[`${E.k} × `,b(c,'k1'),' = ',b(a,'k0')]});
+L.push({toks:[`${K[0]} reçoit `,b(a,'k0'),` ${U}, ${K[1]} reçoit `,b(c,'k1'),` ${U}.`]});return L}
+function calcV(E,m,pi){const L=calcLines(E,m),cb=m.cbad||[];
+const cell=(t,l,i)=>typeof t==='string'?esc(t):`<input class="cb${E.money||t.e>=1000?' w':''}${cb.includes(l+'-'+i)?' bad':''}" data-cb="${l}-${i}"${t.z?` data-zl="${t.z}"`:''} inputmode="numeric" autocomplete="off" aria-label="Nombre à écrire" value="${esc(m.cv[l+'-'+i]??'')}"${m.cdone?' disabled':''}>`;
+return `<section class="calcp" aria-label="Le calcul"><h3>Écris le calcul qui correspond à ton plateau</h3>${L.map((ln,l)=>`${ln.label?`<p class="meta">${esc(ln.label)} (facultatif)</p>`:''}<p class="cl">${ln.toks.map((t,i)=>cell(t,l,i)).join('')}</p>`).join('')}
+<p class="tip" aria-live="polite">${esc(m.msg||'')}</p>${m.cdone?`<div class="row"><button class="btn go" data-go="${pi?6:4}">${pi?'Voir le bilan':'Continuer : du plateau au schéma'}</button></div>`:`<div class="tools"><button class="go" data-act="cchk">Vérifier mon calcul</button></div>`}</section>`}
+const zoneName=(E,z)=>z==='t'?'la table':z[0]==='b'?`${W(E).le} ${+z.slice(1)+1}`:`la part de ${nm(E)[+z.slice(1)]}`;
+function calcCheck(pi){const E=exOf(pi),m=S.m[pi],L=calcLines(E,m),bad=[];let miss=0,first=null;
+document.querySelectorAll('[data-cb]').forEach(el=>m.cv[el.dataset.cb]=el.value);
+L.forEach((ln,l)=>{const keys=ln.toks.map((t,i)=>typeof t==='string'?null:[l+'-'+i,t]).filter(Boolean),val=k=>String(m.cv[k]??'').trim();if(ln.opt&&!keys.some(([k])=>val(k)))return;
+ keys.forEach(([k,t])=>{if(!val(k)){miss++;return}if(Math.abs(pNum(val(k))-t.e)>1e-9){bad.push(k);if(!first)first=t}})});
+m.cbad=bad;
+if(!bad.length&&!miss){m.cdone=true;m.msg='Ton calcul dit exactement ce que montre ton plateau. Tu as observé, manipulé, vérifié et calculé. Bravo !';return}
+if(bad.length){m.cerr++;if(!m.errors.includes('calc'))m.errors.push('calc');m.msg=first.z?`Un nombre ne correspond pas au plateau. Regarde ${zoneName(E,first.z)} : combien y en a-t-il ?`:'Un nombre ne correspond pas au plateau. Recompte ce que tu as fait.'}
+else m.msg='Il reste des cases vides. Regarde ton plateau pour les remplir.'}
 function manip(pi){const E=exOf(pi),m=S.m[pi],u=sums(m),ss=m.pieces.filter(p=>m.sel.includes(p.id)).reduce((a,p)=>a+p.v,0),K=nm(E);
-const zone=(z,label,cls,c)=>{const ps=m.pieces.filter(p=>p.z===z).sort((x,y)=>y.v-x.v);
-return `<div class="zone ${cls}" data-z="${z}"${c?` style="--c:${c}"`:''}><div class="zh"><b>${esc(label)}</b>${ps.length&&!m.done?`<button class="all" data-all="${z}">Tout choisir</button>`:''}<span class="zt">${esc(q(E,u[z]||0))}</span></div><div class="pcs">${ps.map(p=>piece(E,p,m.sel.includes(p.id))).join('')||'<span class="empty">Vide</span>'}</div></div>`};
+const zone=(z,label,cls,c,tot)=>{const ps=m.pieces.filter(p=>p.z===z).sort((x,y)=>y.v-x.v);
+return `<div class="zone ${cls}" data-z="${z}"${c?` style="--c:${c}"`:''}><div class="zh"><b>${esc(label)}</b>${ps.length&&!m.done?`<button class="all" data-all="${z}">Tout choisir</button>`:''}<span class="zt">${esc(tot??q(E,u[z]||0))}</span></div><div class="pcs">${ps.map(p=>piece(E,p,m.sel.includes(p.id))).join('')||'<span class="empty">Vide</span>'}</div></div>`};
 const kz=K.map((k,i)=>zone('k'+i,'Part de '+k,'zk',COL[i]));
-const zones=E.fam==='diff'?zone('t','Sur la table','zt0')+kz[0]+zone('s','De côté','zs')+kz[1]:zone('t','Sur la table','zt0')+kz.join('');
+const zones=E.fam==='groupe'?zone('t','Sur la table','zt0')+Array.from({length:m.nb||1},(_,i)=>{const n=u['b'+i]||0;return zone('b'+i,`${cap(E.box.sing)} ${i+1}`,'zk zb'+(n===E.k?' full':''),COL[i%5],`${n} / ${E.k}`)}).join(''):E.fam==='diff'?zone('t','Sur la table','zt0')+kz[0]+zone('s','De côté','zs')+kz[1]:zone('t','Sur la table','zt0')+kz.join('');
 const packs=!E.money&&m.pieces.some(p=>p.v>1)?` Un paquet marqué 10 contient 10 ${esc(E.item.plur)}.`:'';
 const tg=targets(E),v=K.map((_,i)=>u['k'+i]||0);
 const eqs=E.fam==='egal'?[`${v.map(fmt).join(' + ')} = ${fmt(E.total)}`,`Chacun a ${q(E,v[0])}`]:[`${fmt(v[0])} + ${fmt(v[1])} = ${q(E,E.total)}`,E.fam==='diff'?`${fmt(v[0])} − ${fmt(v[1])} = ${q(E,E.diff)}`:`${E.k} × ${fmt(v[1])} = ${q(E,v[0])}`];
 return `<div class="board${E.fam==='diff'?' b3':''}${m.sel.length?' picking':''}">${zones}</div>
 <p class="tip">${m.done?'':m.sel.length?`${m.sel.length} choisi${m.sel.length>1?'s':''} : ${esc(q(E,ss))}. Touche maintenant l’endroit où les poser.`:'Touche pour choisir, puis touche l’endroit où poser.'+packs}</p>
-${m.done?`<div class="win">${eqs.map(e=>`<p class="eq">${esc(e)}</p>`).join('')}<p class="meta">Les conditions de l’histoire sont respectées.</p></div><div class="row"><button class="btn go" data-go="${pi?6:4}">${pi?'Voir le bilan':'Continuer : du partage au schéma'}</button></div>`
-:`<div class="tools"><button data-act="undo">Annuler</button><button data-act="reset">Recommencer</button><button data-act="hint">Un indice</button><button class="go" data-act="check">Vérifier mon partage</button></div>`}`}
-function barIntro(E){const K=nm(E);return `Sur ta feuille, tu n’auras pas de ${E.money?'billets':E.item.plur}. Dessinons ce partage avec des barres. `+(E.fam==='diff'?'Si on enlève la différence, combien reste-t-il ?':E.fam==='ratio'?`${K[1]} a 1 part, ${K[0]} a ${E.k} parts. Combien de parts en tout ?`:'Combien vaut chaque part ?')}
+${m.done?calcV(E,m,pi)
+:`<div class="tools">${E.fam==='groupe'?`<button data-act="addbox"${(m.nb||1)>=10?' disabled':''}>Ajouter ${esc(W(E).un)}</button>`:''}<button data-act="undo">Annuler</button><button data-act="reset">Recommencer</button><button data-act="hint">Un indice</button><button class="go" data-act="check">Vérifier mon partage</button></div>`}`}
+function barIntro(E){const K=nm(E);if(E.fam==='groupe')return `Sur ta feuille, tu n’auras pas ${de(E.item.plur)}. Dessinons les ${E.box.plur} avec une barre. Combien ${de(E.item.plur)} y a-t-il dans les ${E.box.plur} ${W(E).cpl(2)} ?`;return `Sur ta feuille, tu n’auras pas de ${E.money?'billets':E.item.plur}. Dessinons ce partage avec des barres. `+(E.fam==='diff'?'Si on enlève la différence, combien reste-t-il ?':E.fam==='ratio'?`${K[1]} a 1 part, ${K[0]} a ${E.k} parts. Combien de parts en tout ?`:'Combien vaut chaque part ?')}
 function barData(E){const K=nm(E),T=E.total,tg=targets(E);
+if(E.fam==='groupe'){const k=E.k,Q=gQ(E),r=gR(E),B=E.box;return{rows:[{n:'Total',c:'#22307a',segs:[...Array.from({length:Q},(_,i)=>({w:k/T,l:k,show:0,c:COL[i%5]})),...(r?[{w:r/T,l:r,dif:1}]:[])]}],
+steps:[[`${Q} × ${k} =`,Q*k,`${cap(W(E).nb(Q))} ${W(E).cpl(Q)}.`],...(r?[[`${fmt(T)} − ${fmt(Q*k)} =`,r,'Ce qui reste sur la table.']]:[])],
+write:[r?`${fmt(T)} = ${Q} × ${k} + ${r}`:`${Q} × ${k} = ${fmt(T)}`,`${Q} ${Q>1?B.plur:B.sing}${r?`, il reste ${r} ${r>1?E.item.plur:E.item.sing}`:''}`],tot:`${q(E,T)} : ${Q} ${Q>1?B.plur:B.sing} de ${k}${r?` et ${r} en reste`:''}`}}
 if(E.fam==='diff'){const a=tg[0],b=tg[1],d=E.diff;return{rows:[{n:K[0],c:COL[0],segs:[{w:b/a,l:b,show:2},{w:d/a,l:d,dif:1}]},{n:K[1],c:COL[1],segs:[{w:b/a,l:b,show:2}]}],
 steps:[[`${fmt(T)} − ${fmt(d)} =`,T-d,'On enlève la différence : il reste deux parts égales.'],[`${fmt(T-d)} ÷ 2 =`,b,`On partage ce reste en deux : c’est la part de ${K[1]}.`],[`${fmt(b)} + ${fmt(d)} =`,a,`On ajoute la différence : c’est la part de ${K[0]}.`]],
 write:[`(${fmt(T)} − ${fmt(d)}) ÷ 2 = ${fmt(b)}`,`${fmt(b)} + ${fmt(d)} = ${fmt(a)}`],tot:`Les deux barres ensemble : ${q(E,T)}`}}
@@ -1175,27 +1239,34 @@ const dem=m=>E.fam!=='diff'?'—':m.usedSide?'Mettre la différence de côté, p
 const errs=m=>m.errors.length?m.errors.map(e=>ERR[e]).join(' ; '):'aucune',pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 const read=m1.done?(m1.hints<m0.hints||m1.hints===0?'Problème nouveau résolu avec moins d’aide : bon signe d’autonomie, à confirmer sur d’autres séances.':'Problème nouveau résolu, mais avec autant d’aide : reprendre une variante proche.'):'Le transfert n’est pas encore fait.';
 return[['Exercice',S.title],['Compréhension de l’histoire',S.q>=S.Q.length?`Terminée, ${pl(S.qwrong,'réponse')} reprise${S.qwrong>1?'s':''}`:'Non terminée'],
-['Partage',m0.done?`Réussi en ${pl(m0.checks,'vérification')}`:'Non terminé'],['Démarche choisie',m0.hints>=3?'Guidée par une démonstration':dem(m0)],['Indices demandés',`${m0.hints} sur 4`],['Erreurs rencontrées',errs(m0)],
+['Partage',m0.done?`Réussi en ${pl(m0.checks,'vérification')}`:'Non terminé'],['Calcul de confirmation',m0.cdone?`Réussi, ${pl(m0.cerr||0,'erreur')} reprise${(m0.cerr||0)>1?'s':''}`:m0.done?'Non terminé':'—'],['Démarche choisie',m0.hints>=3?'Guidée par une démonstration':dem(m0)],['Indices demandés',`${m0.hints} sur 4`],['Erreurs rencontrées',errs(m0)],
 ['Schéma et calcul écrit',S.bar>=B.steps.length?`Réussi, ${pl(S.barErr,'erreur')} reprise${S.barErr>1?'s':''}`:'Non terminé'],
 ['Nouveau défi',m1.done?`Réussi en ${pl(m1.checks,'vérification')}, ${pl(m1.hints,'indice')}`:'Non terminé'],['Erreurs au nouveau défi',errs(m1)],['Lecture',read]]}
 const V=[v0,
 ()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?'Je suis prêt':'Suivant'}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byClaude?'<p class="meta">Histoire, personnages et tâches créés par Claude à partir de l’énoncé.</p>':''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
 ()=>{const Q=S.Q,end=S.q>=Q.length,qq=Q[S.q];const GM=S.ex.mode==='general';return scene(S.ex,end?(GM?[]:S.ex.kids.map((_,i)=>'kid'+i)):qq.hl,S.tap)+lumi('LUMI',S.qmsg)+(S.q?`<ul class="done-q">${Q.slice(0,S.q).map(x=>`<li>${esc(x.done)}</li>`).join('')}</ul>`:'')+
-(end?`<div class="row"><button class="btn go" data-go="3">${GM?'Passer à la recherche':'Passer au partage'}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
-()=>S.ex.mode==='general'?`<h2>Chercher</h2>`+solveV(0):`<h2>Partage</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
+(end?`<div class="row"><button class="btn go" data-go="3">${GM?'Passer à la recherche':S.ex.fam==='groupe'?'Passer au rangement':'Passer au partage'}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
+()=>S.ex.mode==='general'?`<h2>Chercher</h2>`+solveV(0):`<h2>${S.ex.fam==='groupe'?'Ranger par paquets':'Partage'}</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
 ()=>S.ex.mode==='general'?schemaG():bars(),
 ()=>!S.tr?`<h2>Nouveau défi</h2><p>Je n’ai pas pu fabriquer automatiquement une variante juste de cet énoncé. Propose à l’enfant un problème proche, puis reviens au bilan.</p><div class="row"><button class="btn go" data-go="6">Voir le bilan</button></div>`:`<h2>Nouveau défi</h2><div class="card"><p>${esc(S.tr.text)}</p><button class="spk" data-read aria-label="Écouter l’énoncé">${SPK}</button></div>`+(S.ex.mode==='general'?solveV(1):lumi('LUMI',S.m[1].msg)+manip(1)),
 ()=>`<h2>Bilan pour l’adulte</h2><p class="meta">Ce que la séance a permis d’observer.</p><dl class="rep">${(S.ex.mode==='general'?reportG():report()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="row"><button class="btn go" data-act="copy">Copier le bilan</button><button class="btn" data-act="again">Refaire cet exercice</button><button class="btn" data-go="0">Autre exercice</button></div>`];
-function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex.mode==='general'&&i===3?'Chercher':S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
+function render(){$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex.mode==='general'&&i===3?'Chercher':S.ex.fam==='groupe'&&i===3?'Ranger':S.ex.mode==='general'&&i===4?'Récapitulatif':n}</button>`).join('');
 $('#stage').innerHTML=V[S.step]();const c=$('#steps [aria-current]');if(c){const n=c.parentNode;n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.clientWidth/2}}
 function go(i){S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});if(i===1)vigStart()}
 /* ---------- sharing logic ---------- */
 const snap=m=>{m.hist.push(m.pieces.map(p=>p.z));if(m.hist.length>60)m.hist.shift()};
-function move(pi,z){const E=exOf(pi),m=S.m[pi];snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
+function move(pi,z){const E=exOf(pi),m=S.m[pi];if(E.fam==='groupe'&&z[0]==='b'){const have=m.pieces.filter(p=>p.z===z).length;if(have+m.sel.length>E.k){const w=W(E);m.msg=have>=E.k?`${w.Ce} est ${w.cpl(1)}. Ajoute ${w.autre}.`:have?`Il faut ${E.k} ${E.item.plur} dans ${w.un}. Il y en a déjà ${have} : choisis-en au plus ${E.k-have}.`:`Il faut ${E.k} ${E.item.plur} dans ${w.un}, pas plus. Tu en as choisi ${m.sel.length} : il faut en enlever ${m.sel.length-E.k} de ta sélection.`;return}}snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;
 const u=sums(m);if(E.kids.length===2&&u.k0&&u.k0===u.k1&&u.k0===E.total/2)m.equalSeen=true}
-function solve(m,E){m.pieces.forEach(p=>p.z='t');targets(E).forEach((t,i)=>{const ids=pick(m.pieces.filter(p=>p.z==='t'),t);if(ids)m.pieces.forEach(p=>{if(ids.includes(p.id))p.z='k'+i})})}
-function check(pi){const E=exOf(pi),m=S.m[pi],u=sums(m),K=nm(E),v=K.map((_,i)=>u['k'+i]||0),T=E.total;m.checks++;let e=null,t;
-const win=()=>{m.done=true;m.sel=[];return E.fam==='egal'?`${v.map(fmt).join(' + ')} = ${fmt(T)} : tout est partagé, et chacun a ${q(E,v[0])}. Bravo ! Tu as observé, essayé et vérifié.`:E.fam==='diff'?`${fmt(v[0])} + ${fmt(v[1])} = ${q(E,T)} : tout est partagé. ${fmt(v[0])} − ${fmt(v[1])} = ${q(E,E.diff)} : ${K[0]} a bien ${q(E,E.diff)} de plus. Bravo ! Tu as observé, essayé et vérifié.`:`${fmt(v[0])} + ${fmt(v[1])} = ${q(E,T)} : tout est partagé. ${E.k} × ${fmt(v[1])} = ${fmt(v[0])} : ${K[0]} a bien ${E.k} fois plus que ${K[1]}. Bravo ! Tu as observé, essayé et vérifié.`};
+function solve(m,E){m.pieces.forEach(p=>p.z='t');if(E.fam==='groupe'){const Q=gQ(E);m.nb=Math.max(m.nb||1,Q);m.pieces.slice(0,Q*E.k).forEach((p,i)=>p.z='b'+Math.floor(i/E.k));return}targets(E).forEach((t,i)=>{const ids=pick(m.pieces.filter(p=>p.z==='t'),t);if(ids)m.pieces.forEach(p=>{if(ids.includes(p.id))p.z='k'+i})})}
+function checkGrp(E,m){const u=sums(m),k=E.k,w=W(E),P=E.item.plur,c=Array.from({length:m.nb||1},(_,i)=>m.pieces.filter(p=>p.z==='b'+i).length);let e=null,t;
+const part=c.findIndex(x=>x>0&&x<k),over=c.findIndex(x=>x>k);
+if(over>=0){e='trop';t=`${w.Le} ${over+1} a ${c[over]} ${P} : c’est trop. Il en faut ${k} dans ${w.un}.`}
+else if(part>=0){e='nonplein';t=`${w.Le} ${part+1} n’est pas ${w.cpl(1)} : ${w.il} a ${c[part]} ${c[part]>1?P:E.item.sing}, il en faut ${k}. Quand il n’y en a pas assez pour ${w.un}, on les laisse sur la table.`}
+else if(u.t>=k){e='encore';t=`Il reste ${q(E,u.t)} sur la table : c’est assez pour ${w.inf} ${w.autre} !`}
+else{const f=c.filter(x=>x===k).length;m.done=true;m.sel=[];t=`${cap(w.nb(f))} ${w.cpl(f)}${u.t?`, et ${q(E,u.t)} sur la table`:', et rien sur la table'}. Bravo ! Maintenant, écris le calcul qui correspond.`}
+if(e&&!m.errors.includes(e))m.errors.push(e);m.msg=t}
+function check(pi){const E=exOf(pi),m=S.m[pi],u=sums(m),K=nm(E),v=K.map((_,i)=>u['k'+i]||0),T=E.total;m.checks++;let e=null,t;if(E.fam==='groupe'){checkGrp(E,m);return}
+const win=()=>{m.done=true;m.sel=[];return (E.fam==='egal'?`Tout est partagé, et chacun a ${q(E,v[0])}.`:E.fam==='diff'?`Tout est partagé, et ${K[0]} a bien ${q(E,E.diff)} de plus que ${K[1]}.`:`Tout est partagé, et ${K[0]} a bien ${E.k} fois plus que ${K[1]}.`)+' Bravo ! Maintenant, écris le calcul qui correspond à ton partage.'};
 if(u.t>0){e='table';t='Il reste encore quelque chose sur la table. Est-ce que tout a été partagé ?'}
 else if(u.s>0){e='side';t=`Il y a ${q(E,u.s)} mis de côté. À qui cela doit-il revenir ?`}
 else if(E.fam==='egal'){const z=K.filter((_,i)=>!v[i]);if(v.every(x=>x===v[0]))t=win();else if(z.length){e='vide';t=`${list(z)} n’${z.length>1?'ont':'a'} encore rien reçu.`}else{const hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));e='inegal';t=`${K[hi]} a ${q(E,v[hi])} et ${K[lo]} a ${q(E,v[lo])}. Les parts ne sont pas encore égales. Que peux-tu déplacer ?`}}
@@ -1221,6 +1292,7 @@ if(p[0]==='g'){let o=d.g;for(let i=1;i<p.length-1;i++)o=o[/^\d+$/.test(p[i])?+p[
 if(k==='name')o[k]=nmClean(val);else if(k==='value')o[k]=pNum(val);else if(k==='h'||k==='m')o[k]=Math.round(pNum(val));else if((k==='from'||k==='to')&&o.type==='convert')o[k]=un(val);else if(k==='title')o[k]=lab(val).slice(0,200);else if(k==='ref'){o.ref=val;if(!val&&!(o.value>0))o.value=NaN}else if(k==='adult')o[k]=val==='1';else if(k==='asker')o[k]=+val;else if(k==='unit'){o.unit=un(val);o.unitp=plur(o.unit)}else if(k==='label'||k==='question')o[k]=String(val).replace(/[<>{}]/g,'').slice(0,120);else o[k]=val;return}
 if(p[0]==='giver')d.giver[p[1]]=p[1]==='name'?nmClean(val):val;
 else if(p[0]==='kids')d.kids[+p[1]][p[2]]=p[2]==='name'?nmClean(val):val;
+else if(p[0]==='box')d.box[p[1]]=word(val);
 else if(p[0]==='item')d.item[p[1]]=p[1]==='kind'||p[1]==='color'?val:word(val);
 else if(['total','diff','k'].includes(p[0]))d[p[0]]=num(val);
 else if(p[0]==='money')d.money=val==='1';
@@ -1253,6 +1325,8 @@ next:()=>{S.line++;render();say(storyOf(S.ex)[S.line][2])},
 back:()=>{S.line=0;render();say(storyOf(S.ex)[0][2])},
 ready:()=>go(2),
 valid:()=>judge(S.pick),
+cchk:()=>{const pi=pid();calcCheck(pi);render();say(S.m[pi].msg);const f=document.querySelector('.cb.bad')||[...document.querySelectorAll('.cb')].find(x=>!x.value&&!x.disabled);if(f)f.focus()},
+addbox:()=>{const m=S.m[pid()];if((m.nb||1)<10)m.nb=(m.nb||1)+1;render()},
 undo:()=>{const m=S.m[pid()],h=m.hist.pop();if(h){m.pieces.forEach((p,i)=>p.z=h[i]);m.sel=[]}render()},
 reset:()=>{const m=S.m[pid()];snap(m);m.pieces.forEach(p=>p.z='t');m.sel=[];m.msg='On recommence. Tout est revenu sur la table.';render()},
 hint:()=>{const pi=pid();hint(pi);render();say(S.m[pi].msg)},
@@ -1275,9 +1349,10 @@ const pi=pid();if(pi<0||S.ex.mode==='general')return;const m=S.m[pi];if(!m||m.do
 const pc=t.closest('[data-id]');if(pc){const id=+pc.dataset.id;m.sel=m.sel.includes(id)?m.sel.filter(x=>x!==id):[...m.sel,id];render();return}
 const al=t.closest('[data-all]');if(al){const ids=m.pieces.filter(p=>p.z===al.dataset.all).map(p=>p.id),all=ids.every(i=>m.sel.includes(i));m.sel=all?m.sel.filter(i=>!ids.includes(i)):[...new Set([...m.sel,...ids])];render();return}
 const z=t.closest('[data-z]');if(z&&m.sel.length){move(pi,z.dataset.z);render()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.pc){poseIn(t,false);return}if(t.id==='extext'){S.text=t.value;return}if(t.dataset.f&&t.tagName==='INPUT'){setF(t.dataset.f,t.value);refreshForm()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cb!=null){const pi=pid();if(pi>=0&&S.m[pi])S.m[pi].cv[t.dataset.cb]=t.value;return}if(t.dataset&&t.dataset.pc){poseIn(t,false);return}if(t.id==='extext'){S.text=t.value;return}if(t.dataset.f&&t.tagName==='INPUT'){setF(t.dataset.f,t.value);refreshForm()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='photo'&&t.files&&t.files[0]){read(t.files[0]);return}if(t.dataset.tg!=null){const tk=S.draft.g.tasks[+t.dataset.tg],P=+t.value;tk.to=t.checked?[...new Set([...(tk.to||[]),P])].sort((a,b)=>a-b):(tk.to||[]).filter(x=>x!==P);refreshForm();return}if(t.dataset.f&&t.tagName==='SELECT'){setF(t.dataset.f,t.value);render();const n=document.getElementById(t.id);if(n)n.focus()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pc){e.preventDefault();poseIn(e.target,true);return}if(e.key==='Enter'&&e.target.id==='bi'){e.preventDefault();barSubmit()}if(e.key==='Enter'&&e.target.id==='ri'){e.preventDefault();ACT.res()}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pf!=null){e.preventDefault();ACT.part()}});
+document.addEventListener('focusin',e=>{const z=e.target.dataset&&e.target.dataset.zl;document.querySelectorAll('.zone.lit').forEach(x=>x.classList.remove('lit'));if(z){const el=document.querySelector(`.zone[data-z="${z}"]`);if(el)el.classList.add('lit')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.cb!=null){e.preventDefault();ACT.cchk();return}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pc){e.preventDefault();poseIn(e.target,true);return}if(e.key==='Enter'&&e.target.id==='bi'){e.preventDefault();barSubmit()}if(e.key==='Enter'&&e.target.id==='ri'){e.preventDefault();ACT.res()}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pf!=null){e.preventDefault();ACT.part()}});
 function poseIn(el,enter){const pi=pid();if(pi<0)return;if(poseKey(pi,el.dataset.pc,el.value,enter)){render();say(S.m[pi].msg);focusPose()}}
 function focusPose(){const f=$('[data-pc]');if(f)f.focus({preventScroll:false})}
 const start=d=>{if(d&&d.ex&&d.m&&d.Q){S=d;S.busy=false}else fresh();S.recent=loadRecent();render()};
