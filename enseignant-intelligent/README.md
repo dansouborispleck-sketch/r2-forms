@@ -20,7 +20,7 @@ node tests/t21.js                 # langues : séance complète en anglais et en
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
 node tests/t23.js                 # pays et parcours CP1 à CM2 : 6 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t24.js                 # test de positionnement : 6 profils d’enfants (montée, descente, étape proposée), questions dans chaque pays et langue
-node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1, CP2) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
+node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1, CP2, CE1) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -72,7 +72,11 @@ chiffre par chiffre avec les retenues (le même moteur que l’autre module), aj
 Après une manipulation, il écrit le calcul qui correspond à ce qu’il a fait ; la page vérifie chaque étape. Les indices viennent
 un par un ; « Montre-moi » fait l’étape à sa place, et l’exercice compte alors comme fait avec aide (un autre du même genre suit).
 Les exercices de reconnaissance (lire un nombre entendu, comparer, ranger, formes, longueurs, heure) restent à choix.
-Le carnet garde la méthode utilisée. Du CE1 au CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
+Au CE1 s’ajoutent : poser les additions et soustractions à 3 chiffres et la multiplication (bonds de 100 possibles sur la
+droite des nombres), décomposer une multiplication (dizaines puis unités), compléter par bonds jusqu’à 100 ou 1 000 et rendre
+la monnaie en complétant depuis le prix, faire des paquets avec les objets (avec ou sans reste) ou compter de k en k, compter
+centaines, dizaines et unités, découper une durée sur l’horloge, et résoudre les problèmes à deux étapes une étape après l’autre.
+Le carnet garde la méthode utilisée. Du CE2 au CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
 
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec

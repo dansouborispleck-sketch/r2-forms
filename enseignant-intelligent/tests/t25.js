@@ -19,6 +19,7 @@ async function solve(meth,shot){let s=await st(),g=0;
   else if(w.kind==='take'){const n=w.z.filter(z=>z==='g').length;if(n<o.c)await p.click(`[data-act=lv_o][data-i="${w.z.findIndex(z=>z==='a')}"]`);else await p.click('[data-act=lv_ok]')}
   else if(w.kind==='frame')await p.click(`[data-act=lv_o][data-i="${w.f.indexOf(0)}"]`);
   else if(w.kind==='tens'){await p.click(`.stkb:not(.on)`)}
+  else if(w.kind==='groups')await p.click('.ptable');
   else if(w.kind==='share'){const i=w.pl.indexOf(Math.min(...w.pl));await p.click(`[data-act=lv_o][data-i="${i}"]`)}
   else if(w.kind==='steps'){await p.fill('[data-lv=s]',w.S[w.k]);await p.click('[data-act=lv_ok]')}
   else if(w.kind==='tap'){await p.click(`g[data-act=lv_o][data-i="${w.pos+(w.op==='+'?1:-1)}"]`)}
@@ -27,10 +28,11 @@ async function solve(meth,shot){let s=await st(),g=0;
   s=await st()}
  return s}
 const CASES=[['count',{max:10}],['addP',{max:10}],['subP',{max:10}],['addN',{max:20}],['subN',{max:20}],['bond',{to:10}],['tens',{lo:11,hi:30}],['money',{L:2}],['seq',{max:10,d:1}],
- ['tensU',{}],['skip',{s:5}],['add2',{c:0}],['sub2',{c:0}],['add2',{c:1}],['sub2',{c:1}],['addS',{c:0}],['subS',{c:1}],['double',{max:10}],['double',{max:25}],['half',{max:10}],['mulG',{}],['mul',{t:[2,5,10]}],['shareG',{max:20}],['money2',{L:2}],['ruler',{}]];
-const SHOT={'count/obj':'compter','addP/obj':'ajouter-objets','subP/obj':'retirer-objets','addN/line':'droite-cp1','bond/obj':'boite','tens/obj':'paquets','money/obj':'pieces','add2/line':'droite-cp2','sub2/pose':'pose-sub','shareG/obj':'partage','mulG/rep':'groupes','addS/pose':'pose-add'};
-let n=0;for(const [type,o] of CASES){const meths=await p.evaluate(([t,o])=>T.PG[t](T.mkR(T.hashS('t25|1')),o,['Ama','Kofi','Yao','Afi']).L.meths,[type,o]);
- for(const m of meths)for(let s=1;s<=4;s++){await load(type,o,s);const shot=s===1?SHOT[type+'/'+m]:null;if(shot&&!(await st()).lv.opOk)await p.screenshot({path:__dirname+`/vig/t25-${shot}-op.png`});
+ ['tensU',{}],['skip',{s:5}],['add2',{c:0}],['sub2',{c:0}],['add2',{c:1}],['sub2',{c:1}],['addS',{c:0}],['subS',{c:1}],['double',{max:10}],['double',{max:25}],['half',{max:10}],['mulG',{}],['mul',{t:[2,5,10]}],['shareG',{max:20}],['money2',{L:2}],['ruler',{}],
+ ['blocks',{}],['cdu',{}],['seqS',{s:10,d:1}],['compl',{to:100,st:1}],['compl',{to:1000,st:50}],['compl',{to:100,st:10}],['add3',{c:2}],['sub3',{c:2}],['addS3',{c:1}],['subS3',{c:1}],['mul21',{c:1}],['mulS',{}],['divG',{}],['divG',{r:1}],['money3',{}],['change',{}],['dur',{}],['conv',{k:['mcm']}],['twoBuy',{}],['twoGive',{}]];
+const SHOT={'count/obj':'compter','addP/obj':'ajouter-objets','subP/obj':'retirer-objets','addN/line':'droite-cp1','bond/obj':'boite','tens/obj':'paquets','money/obj':'pieces','add2/line':'droite-cp2','sub2/pose':'pose-sub','shareG/obj':'partage','mulG/rep':'groupes','addS/pose':'pose-add','compl/stp':'ce1-complement','mul21/pose':'ce1-pose-mul','mul21/stp':'ce1-decompose','divG/obj':'ce1-paquets','change/stp':'ce1-rendre','dur/stp':'ce1-duree','twoBuy/stp':'ce1-etapes','sub3/pose':'ce1-pose-sub','blocks/stp':'ce1-blocs'};
+let n=0;for(const [type,o] of CASES)for(let s=1;s<=4;s++){const meths=await p.evaluate(([t,o,s])=>T.PG[t](T.mkR(T.hashS('t25|'+s)),o,['Ama','Kofi','Yao','Afi']).L.meths,[type,o,s]);
+ for(const m of meths){await load(type,o,s);const shot=s===1?SHOT[type+'/'+m]:null;if(shot&&!(await st()).lv.opOk)await p.screenshot({path:__dirname+`/vig/t25-${shot}-op.png`});
   let r;try{r=await solve(m,shot)}catch(e){console.log("ÉCHEC",type,m,s,JSON.stringify((await st()).lv).slice(0,400));throw e}n++;if(!r.ok)errs.push(`${type}/${m}/${s} : ${JSON.stringify(r.lv)}`);if(shot)await p.screenshot({path:__dirname+`/vig/t25-${shot}-fin.png`})}}
 console.log('exercices résolus :',n);
 // erreurs, indices, mauvaise opération, « Montre-moi »
