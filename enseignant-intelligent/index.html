@@ -626,6 +626,7 @@ const poseIt=(op,nums,q,done,hints)=>{const P=buildPose(op,nums);return{kind:'po
 const durFin=(d,h)=>({kind:'fields',q:'Alors, quelle est la durée totale ?',fields:d>=60?[{label:'h',ans:Math.floor(d/60)},{label:'min',ans:d%60}]:[{label:'min',ans:d}],hints:[...h,'Écris 0 s’il n’y a pas de minutes.'],done:`Durée : ${dur(d)}.`});
 function durConv(r){const{a,b,d}=r,P=[];
 if(!a.m&&!b.m){P.push({...poseIt('-',[b.h,a.h],`Les deux heures tombent pile : on calcule directement en heures. Durée = ${b.h} h − ${a.h} h. Pose la soustraction.`,`${b.h} h − ${a.h} h = ${b.h-a.h} h.`),kv:'D'});P.push(durFin(d,['La soustraction t’a donné les heures.']));return P}
+if(a.h===b.h){P.push({...poseIt('-',[b.m,a.m],`On reste dans la même heure, ${a.h} h : seules les minutes changent. Pas besoin de convertir : durée = ${b.m} min − ${a.m} min. Pose la soustraction.`,`Durée : ${b.m} − ${a.m} = ${d} min.`),kv:'D'});P.push(durFin(d,['La soustraction t’a donné les minutes.']));return P}
 const toMin=(t,nm,kv)=>{const H=t.h*60,M=H+t.m;
  if(t.h)P.push({...poseIt('*',[t.h,60],`${cap(nm)} : ${hm(t)}. On le change en minutes. Rappel : 1 h = 60 min, donc ${t.h} h = ${t.h} × 60 min. Pose la multiplication.`,`${t.h} h = ${fN(H)} min.`,['Une heure, c’est 60 minutes. Pour plusieurs heures, on répète 60 : on multiplie par 60.']),kv:t.m?null:kv});
  if(t.h&&t.m)P.push({...poseIt('+',[H,t.m],`On ajoute les ${t.m} minutes : ${fN(H)} min + ${t.m} min. Pose l’addition.`,`${hm(t)} = ${fN(M)} min.`),kv});
@@ -653,6 +654,7 @@ function colViz(r,P,ts){const{a,b,d}=r,f=k=>{const i=P.findIndex(p=>p.col===k);r
 return `<table class="dcol" aria-label="Soustraction en colonnes"><thead><tr><th></th><th>h</th><th>min</th></tr></thead><tbody>${br?`<tr class="brw"><td></td><td>${b.h-1}</td><td>${b.m+60}</td></tr>`:''}<tr><td></td><td${br?' class="xo"':''}>${b.h}</td><td${br?' class="xo"':''}>${z(b.m)}</td></tr><tr><td>−</td><td>${a.h}</td><td>${z(a.m)}</td></tr><tr class="res"><td></td><td>${f('h')||(f('m')&&!P.some(p=>p.col==='h'))?Math.floor(d/60):'?'}</td><td>${f('m')?z(d%60):'?'}</td></tr></tbody></table>`}
 function convViz(r,P,ts){const{a,b,d}=r,f=k=>{const i=P.findIndex(p=>p.kv===k);return i<0?k!=='D'&&k!=='R':ts.done||ts.pi>i},A=a.h*60+a.m,B=b.h*60+b.m;
 if(!a.m&&!b.m)return `<p class="rap">Les deux heures tombent pile : on peut calculer en heures.</p>`;
+if(a.h===b.h)return `<p class="rap">Même heure : on soustrait directement les minutes.</p>`;
 return `<div class="dconv"><p class="rap">Rappel : 1 h = 60 min</p><table><tr><td>Départ</td><td>${hm(a)}</td><td>= ${f('A')?fN(A):'?'} min</td></tr><tr><td>Arrivée</td><td>${hm(b)}</td><td>= ${f('B')?fN(B):'?'} min</td></tr><tr class="res"><td>Durée</td><td></td><td>= ${f('D')?fN(d):'?'} min${d>=60&&f('R')?` = ${dur(d)}`:''}</td></tr></table></div>`}
 function plan(E,ti,C,meth){const t=E.tasks[ti],r=C.R[ti];
 if(t.type==='decomp'){const n=r.n,ds=String(n).split('').reverse().map(Number),L=ds.length,terms=ds.map((d,p)=>d*10**p).filter(x=>x).reverse(),W=Math.min(3,Math.ceil(L/3)+1)*3,cols=[];
