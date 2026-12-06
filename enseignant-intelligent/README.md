@@ -20,7 +20,7 @@ node tests/t21.js                 # langues : séance complète en anglais et en
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
 node tests/t23.js                 # pays et parcours CP1 à CM2 : 6 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t24.js                 # test de positionnement : 6 profils d’enfants (montée, descente, étape proposée), questions dans chaque pays et langue
-node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1 à CM1) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
+node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1 à CM2) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -87,7 +87,13 @@ cherchant avec les multiples (10 fois, 20 fois… puis la table), trouver la fra
 décomposant, minutes en secondes, et la proportionnalité en passant par le prix d’un seul ou par « combien de fois plus ».
 Les réponses décimales s’écrivent avec une virgule ou un point (`lvVal`, en dixièmes ou centièmes entiers, sans erreur d’arrondi).
 Lire et comparer des nombres, reconnaître un angle, un multiple ou un diviseur, et l’heure d’arrivée restent à choix.
-Le carnet garde la méthode utilisée. Au CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
+Au CM2 s’ajoutent : poser la multiplication de deux décimaux et la division décimale (le quotient continue après la virgule),
+simplifier une fraction en cherchant le plus grand diviseur commun, additionner des fractions de même dénominateur,
+écrire une fraction sur 100, les pourcentages et les réductions en passant par une fraction (20 % = 1/5), l’échelle centimètre
+par centimètre, la vitesse heure par heure, l’aire du triangle (base × hauteur, puis la moitié), le cercle et le disque
+(diamètre ou rayon × rayon, puis × 3,14, posé ou non), le volume couche par couche, la moyenne, et les problèmes avec des
+données inutiles. Lire un grand nombre et comparer restent à choix, ainsi que l’heure d’arrivée au CM1.
+Le carnet garde la méthode utilisée.
 
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec
