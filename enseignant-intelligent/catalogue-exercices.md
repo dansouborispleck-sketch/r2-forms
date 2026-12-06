@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique, 4 pays d’Europe et le Japon lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique, 4 pays d’Europe, le Japon et 4 pays d’Amérique lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -293,10 +293,86 @@ Principe japonais à retenir : chaque notion part d’une **activité mathémati
 - **Philippines** : le ministère refuse les téléchargements automatiques (erreur 403).
 - **Chine, Vietnam, Corée** : programmes officiels seulement dans leur langue, pas de traduction officielle trouvée.
 
+## 13. Amérique
+
+| Source | Pays | Classes | Licence |
+|---|---|---|---|
+| [Common Core State Standards for Mathematics](https://www.thecorestandards.org/wp-content/uploads/Math_Standards1.pdf) | États-Unis | K → 12 | © NGA / CCSSO ; licence publique annoncée sur leur site (non vérifiée dans le PDF) |
+| [Aide-mémoire du programme de mathématique du primaire](https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/formations/Aide-memoire-programme-math-primaire.pdf) (ministère, 2020) | Québec | 1re → 6e | document de travail du ministère |
+| [*Desafíos matemáticos*, 5º, cahier de l’élève](https://www.septlaxcala.gob.mx/tiempocompleto/material/Desafios_matematicos_alumnos/ETC-DESAFIOS-ALUM-5.pdf) (SEP) | Mexique | 5º (CM2) | manuel gratuit de l’État |
+| [Rapport d’achèvement, matériels didactiques en mathématiques](https://openjicareport.jica.go.jp/pdf/1000043434.pdf) (MENFP + JICA, 2019) | Haïti | 1re → 6e AF | rapport, pas d’exercices |
+
+### États-Unis : la grille complète des types de problèmes
+
+Le Common Core donne **deux tableaux** qui recensent toutes les situations d’addition-soustraction (15 cases) et de multiplication-division (9 cases). C’est la grille la plus complète trouvée : elle peut servir de **liste de contrôle unique** pour tout KITOKO (elle recoupe le CAPS §10 et le programme français §11).
+
+**Addition et soustraction** (exemples réécrits) :
+
+| | Résultat inconnu | Changement inconnu | Départ inconnu |
+|---|---|---|---|
+| **Ajout** | 2 poules, 3 arrivent : combien ? | 2 poules, il en arrive, il y en a 5 : combien sont arrivées ? | Des poules, 3 arrivent, il y en a 5 : combien au début ? |
+| **Retrait** | 5 mangues, j’en mange 2 : combien ? | 5 mangues, j’en mange, il en reste 3 : combien mangées ? | Des mangues, j’en mange 2, il en reste 3 : combien au début ? |
+
+| | Total inconnu | Une partie inconnue | Les deux parties inconnues |
+|---|---|---|---|
+| **Réunion / séparation** | 3 rouges et 2 vertes | 5 en tout, 3 rouges, combien de vertes ? | 5 fleurs dans deux vases : toutes les façons (0 + 5, 1 + 4…) |
+
+| | Écart inconnu | Le plus grand inconnu | Le plus petit inconnu |
+|---|---|---|---|
+| **Comparaison** (« de plus » et « de moins ») | Awa 5, Musa 2 : combien de plus ? | Awa a 3 de plus que Musa qui a 2 | Awa a 3 de plus que Musa, Awa a 5 : combien a Musa ? |
+
+Le Common Core précise que les versions où le mot ne donne pas l’opération (« Musa a 3 **de moins** qu’Awa, Musa a 2 : combien a Awa ? ») sont les plus difficiles : ce sont les **énoncés piège** du §11, à proposer exprès.
+
+« Les deux parties inconnues » est nouveau : **plusieurs réponses justes**, on cherche toutes les décompositions. KITOKO doit pouvoir accepter plusieurs réponses (déjà demandé pour les compositions de billets, §9).
+
+**Multiplication et division** :
+
+| | Produit inconnu | Taille d’un groupe inconnue | Nombre de groupes inconnu |
+|---|---|---|---|
+| **Groupes égaux** | 3 sacs de 6 prunes | 18 prunes dans 3 sacs | 18 prunes, 6 par sac : combien de sacs ? |
+| **Rangées / aire** | 3 rangées de 6 ; rectangle 3 cm × 6 cm | 18 en 3 rangées ; aire 18, un côté 3 | 18 en rangées de 6 ; aire 18, un côté 6 |
+| **Comparaison** (« fois plus ») | chapeau bleu 6 F, le rouge 3 fois plus cher | le rouge 18 F, 3 fois plus cher que le bleu | rouge 18 F, bleu 6 F : combien de fois plus cher ? |
+
+Chaque case a aussi une **version mesure** (ficelle coupée en morceaux, élastique étiré 3 fois) : bon moyen de varier les contextes.
+
+### Mexique (*Desafíos matemáticos* 5º)
+
+Le manuel est fait de « défis » courts à résoudre en équipe. Nouveau pour KITOKO :
+
+| Exercice | Exemple (réécrit) | Schéma |
+|---|---|---|
+| **Gros et détail** (mayoreo / menudeo) : 2 tonnes en sacs de 50 kg, puis en sachets de 500 g | Un boutiquier reçoit 40 sacs de riz de 50 kg et les revend en sachets d’un demi-kilo. | barre en paquets (lien avec §1 Les échanges) |
+| **Épargne partagée** (rapports en chaîne) : sur 5 F gagnés il en garde 3 ; sur 12 F gardés il en envoie 7 | Un fils qui travaille en ville envoie une part à sa famille au village. | barre en parts |
+| **Combien de chiffres aura le résultat ?** sans calculer (837 ÷ 93, 10 500 ÷ 250) | — | aucun |
+| **Choisir le bon résultat** parmi trois, de tête, puis dire comment on a fait | 840 ÷ 20 : 4 ? 42 ? 420 ? | aucun |
+| Répartir ce qui reste (reste partagé en fractions) | — | cf. §10 |
+| Matin ou soir, ligne du temps, durées | — | horloge, frise |
+| Unités agraires (are, hectare) | — | quadrillage |
+| Systèmes de numération : romain, **égyptien** | — | **nouveau** : signes à assembler |
+| Se repérer et décrire un chemin sur un plan ; bataille navale (coordonnées) | — | quadrillage (cf. §10) |
+
+### Québec
+
+- Trois compétences travaillées ensemble : **résoudre une situation-problème**, raisonner, communiquer (expliquer sa démarche).
+- Probabilité dès le primaire : prédire, expérimenter le hasard, dénombrer les résultats possibles.
+- Frises et dallages, températures, « repères culturels » (l’histoire des nombres).
+
+### Haïti
+
+Pas de programme détaillé en ligne. Le ministère et la JICA ont fait de 2017 à 2019 des cahiers d’exercices de maths pour la 1re à la 6e année fondamentale (versions 1–2 AF, 3–4 AF, 5–6 AF), distribués dans des écoles pilotes ; ils ne sont pas en ligne. Le rapport note que la plupart des familles n’ont pas de manuels et que l’électricité manque : **argument pour KITOKO hors ligne sur téléphone**.
+
+### Pas pu lire
+
+- **Ontario** (programme 2020, avec un volet « littératie financière » de la 1re à la 8e année : budget, épargne) : la copie trouvée refuse le téléchargement automatique (403).
+- **Québec, progression des apprentissages** : même refus (403) ; seul l’aide-mémoire a été lu.
+- **Illustrative Mathematics K–5** (version 2021 sous **CC BY 4.0**, donc réutilisable telle quelle) : lien de téléchargement mort (404).
+- **Chili** : le site du ministère coupe la connexion.
+- **Brésil** (BNCC) : pas de lien direct vers le PDF officiel trouvé.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
-2. **Beaucoup / peu / autant** au tout début du CP1, et **les types de problèmes qui manquent** (CAPS et programme français 2024 : comparaison avec deux barres, « fois plus / fois moins », produit cartésien, énoncés piège, inconnue au début, boîtes nécessaires, partage qui donne des fractions, partage proportionnel, tableau de fonction).
+2. **Beaucoup / peu / autant** au tout début du CP1, et **les types de problèmes qui manquent**, vérifiés sur la grille du Common Core (§13) (CAPS et programme français 2024 : comparaison avec deux barres, « fois plus / fois moins », produit cartésien, énoncés piège, inconnue au début, boîtes nécessaires, partage qui donne des fractions, partage proportionnel, tableau de fonction).
 3. **Masse brute / nette / tare** et **tableau de conversion** (CM1, CM2).
 4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**, **équations à trou**.
 5. **Données** : pictogrammes et diagrammes en bâtons.
@@ -305,6 +381,8 @@ Principe japonais à retenir : chaque notion part d’une **activité mathémati
 8. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
 ## Pays lus
+
+**Amérique** : États-Unis (Common Core), Québec (aide-mémoire), Mexique (*Desafíos* 5º), Haïti (rapport). Ontario, Chili, Brésil, Illustrative Mathematics : repérés, pas téléchargeables d’ici.
 
 **Asie** : Japon. Singapour, Inde, Philippines : documents repérés mais pas téléchargeables d’ici.
 
