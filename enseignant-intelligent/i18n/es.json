@@ -1680,5 +1680,19 @@
  "Distance = vitesse × durée.": "Distancia = velocidad × duración.",
  "Un car parcourt {0} km en {1} h. Quelle est sa vitesse moyenne ?": "Un autobús recorre {0} km en {1} h. ¿Cuál es su velocidad media?",
  "Vitesse = distance ÷ durée.": "Velocidad = distancia ÷ duración.",
- "Un camion roule à {0} km/h. Combien de temps lui faut-il pour parcourir {1} km ?": "Un camión va a {0} km/h. ¿Cuánto tiempo necesita para recorrer {1} km?"
+ "Un camion roule à {0} km/h. Combien de temps lui faut-il pour parcourir {1} km ?": "Un camión va a {0} km/h. ¿Cuánto tiempo necesita para recorrer {1} km?",
+ "Trouver où commencer": "Encontrar dónde empezar",
+ "Exercice {0}": "Ejercicio {0}",
+ "Touche une pierre pour commencer à cet exercice.": "Toca una piedra para empezar en ese ejercicio.",
+ "{0} répond à quelques questions, sans aide. Selon les réponses, KITOKO propose une étape de départ dans les parcours. Vous pourrez toujours la changer.": "{0} responde algunas preguntas, sin ayuda. Según las respuestas, KITOKO propone una etapa de inicio en los recorridos. Siempre se podrá cambiar.",
+ "Ce n’est pas une note. Si {0} ne sait pas, mieux vaut toucher « Je ne sais pas » que deviner : l’étape proposée sera plus juste.": "Esto no es una nota. Si {0} no sabe, es mejor tocar «No sé» que adivinar: la etapa propuesta será más acertada.",
+ "Commencer": "Empezar",
+ "Résultat": "Resultado",
+ "KITOKO propose de commencer au parcours {0}, exercice {1} : « {2} ».": "KITOKO propone empezar en el recorrido {0}, ejercicio {1}: «{2}».",
+ "Commencer ici": "Empezar aquí",
+ "Choisir moi-même": "Elegir por mi cuenta",
+ "Refaire le test": "Repetir la prueba",
+ "Question {0}": "Pregunta {0}",
+ "Je ne sais pas": "No sé",
+ "{0} : {1} bonnes réponses sur {2}": "{0}: {1} respuestas correctas de {2}"
 }

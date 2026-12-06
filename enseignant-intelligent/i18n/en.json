@@ -1680,5 +1680,19 @@
  "Distance = vitesse × durée.": "Distance = speed × duration.",
  "Un car parcourt {0} km en {1} h. Quelle est sa vitesse moyenne ?": "A bus travels {0} km in {1} h. What is its average speed?",
  "Vitesse = distance ÷ durée.": "Speed = distance ÷ duration.",
- "Un camion roule à {0} km/h. Combien de temps lui faut-il pour parcourir {1} km ?": "A lorry goes at {0} km/h. How much time does it need to travel {1} km?"
+ "Un camion roule à {0} km/h. Combien de temps lui faut-il pour parcourir {1} km ?": "A lorry goes at {0} km/h. How much time does it need to travel {1} km?",
+ "Trouver où commencer": "Find where to start",
+ "Exercice {0}": "Exercise {0}",
+ "Touche une pierre pour commencer à cet exercice.": "Touch a stone to start at this exercise.",
+ "{0} répond à quelques questions, sans aide. Selon les réponses, KITOKO propose une étape de départ dans les parcours. Vous pourrez toujours la changer.": "{0} answers a few questions, without help. Based on the answers, KITOKO suggests a starting step on the paths. You can always change it.",
+ "Ce n’est pas une note. Si {0} ne sait pas, mieux vaut toucher « Je ne sais pas » que deviner : l’étape proposée sera plus juste.": "This is not a test mark. If {0} does not know, it is better to touch \"I don't know\" than to guess: the suggested step will be more accurate.",
+ "Commencer": "Start",
+ "Résultat": "Result",
+ "KITOKO propose de commencer au parcours {0}, exercice {1} : « {2} ».": "KITOKO suggests starting on the {0} path, exercise {1}: \"{2}\".",
+ "Commencer ici": "Start here",
+ "Choisir moi-même": "Choose myself",
+ "Refaire le test": "Do the test again",
+ "Question {0}": "Question {0}",
+ "Je ne sais pas": "I don't know",
+ "{0} : {1} bonnes réponses sur {2}": "{0}: {1} correct answers out of {2}"
 }
