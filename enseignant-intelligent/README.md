@@ -20,7 +20,7 @@ node tests/t21.js                 # langues : séance complète en anglais et en
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
 node tests/t23.js                 # pays et parcours CP1 à CM2 : 6 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t24.js                 # test de positionnement : 6 profils d’enfants (montée, descente, étape proposée), questions dans chaque pays et langue
-node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1 à CE2) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
+node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1 à CM1) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -80,7 +80,14 @@ Au CE2 s’ajoutent : poser les opérations à 4 chiffres, la multiplication à 
 une multiplication en centaines, dizaines et unités, réciter la table pour diviser, chercher les boîtes pleines puis le reste,
 placer un nombre entre deux nombres ronds pour arrondir, un schéma en barre pour « le tiers de… », compter les parts d’une
 fraction, faire le tour d’une figure côté par côté, convertir les heures en minutes, et les problèmes à plusieurs étapes.
-Le carnet garde la méthode utilisée. En CM1 et CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
+Au CM1 s’ajoutent : poser les additions, soustractions et multiplications de décimaux (la virgule se place dans la grille),
+calculer sans la virgule puis la placer, multiplier par un nombre à deux chiffres, diviser par un nombre à deux chiffres en
+cherchant avec les multiples (10 fois, 20 fois… puis la table), trouver la fraction égale en cherchant par combien on multiplie,
+« les 3/4 de… » avec le schéma en barre, l’aire en comptant lignes et colonnes ou ligne après ligne, l’aire d’un grand rectangle en
+décomposant, minutes en secondes, et la proportionnalité en passant par le prix d’un seul ou par « combien de fois plus ».
+Les réponses décimales s’écrivent avec une virgule ou un point (`lvVal`, en dixièmes ou centièmes entiers, sans erreur d’arrondi).
+Lire et comparer des nombres, reconnaître un angle, un multiple ou un diviseur, et l’heure d’arrivée restent à choix.
+Le carnet garde la méthode utilisée. Au CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
 
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec
