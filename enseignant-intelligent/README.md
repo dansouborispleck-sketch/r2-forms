@@ -95,6 +95,14 @@ par centimètre, la vitesse heure par heure, l’aire du triangle (base × haute
 données inutiles. Lire un grand nombre et comparer restent à choix, ainsi que l’heure d’arrivée au CM1.
 Le carnet garde la méthode utilisée.
 
+Les échanges (une section au CE2, au CM1 et au CM2, avant « Tout revoir » ; modèles `prRev`, `benef`, `perte`, `budget`, `echChain`) :
+prix d’achat + frais = prix de revient ; prix de vente − prix de revient = bénéfice ; prix de revient − prix de vente = perte ;
+gains = dépenses + économies. Chaque modèle cherche tour à tour chacune des quantités (k : `PR`, `PA`, `F`, `B`, `PV`, `P`, `E`, `D`, `G`).
+Un schéma en barre accompagne l’énoncé (la quantité cherchée en jaune), et deux barres pour le bénéfice et la perte (l’écart en
+pointillé). L’enfant choisit l’opération, puis sa méthode (étape par étape avec le schéma, poser, de tête). Au CM1 et au CM2, `echChain`
+enchaîne deux étapes : le prix de revient, puis le bénéfice. Ces idées viennent du catalogue `catalogue-exercices.md`
+(programmes d’Afrique de l’Ouest et Centrale, « problèmes d’échanges »). Le tableau à compléter (prix d’achat, frais, prix de revient) reste à faire.
+
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec
 un bouton « Je ne sais pas ». 5 bonnes réponses ou plus : on monte d’une classe (au plus une classe au-dessus de la sienne) ;
