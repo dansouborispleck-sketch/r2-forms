@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique et 4 pays d’Europe lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique et 4 pays d’Europe lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
