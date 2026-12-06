@@ -9,15 +9,15 @@ for(const lang of ['fr','en','es']){const p=await b.newPage({viewport:{width:420
   for(const c of C){const ok=T.CTRY;}
   return{F:F.length}},C);
  for(const c of C){await p.goto('file://'+__dirname+'/test.html?lang='+lang+'&country='+c);await p.waitForTimeout(150);
-  const res=await p.evaluate(()=>{const F=T.pflat('CP1'),bad=[],N={TG:1};let n=0,same=0;const names=(['Ama']);
+  const res=await p.evaluate(()=>{const F=Object.keys(T.PATH).flatMap(g=>T.pflat(g)),bad=[],N={TG:1};let n=0,same=0;const names=(['Ama']);
    F.forEach((e,i)=>{let prev='';for(let s=0;s<40;s++){const R=T.mkR(T.hashS('x|'+i+'|'+s));const it=T.PG[e.type](R,e.o,['Ama','Kofi','Yao']);n++;
     const vals=it.opts.map(o=>String(o.v));if(new Set(vals).size!==vals.length)bad.push([i,e.type,'doublon',vals.join(',')]);
     if(it.kind==='order'){if(JSON.stringify([...it.ans].map(String).sort())!==JSON.stringify(vals.slice().sort()))bad.push([i,e.type,'ordre'])}
     else if(!vals.includes(String(it.ans)))bad.push([i,e.type,'réponse absente',it.t,it.ans,vals.join(',')]);
     const all=it.t+' '+it.help+' '+it.why+' '+it.opts.map(o=>o.h).join(' ');if(/undefined|NaN|null|\{\d/.test(all))bad.push([i,e.type,'texte',all.slice(0,160)]);
     if(it.opts.some(o=>typeof o.v==='number'&&o.v<0))bad.push([i,e.type,'négatif']);if(it.t===prev)same++;prev=it.t}});
-   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),ctry:T.CTRY}});
-  console.log(lang,c,res.g,'exercices :',res.n,'| erreurs :',res.nbad,JSON.stringify(res.bad),'| répétitions consécutives :',res.same,'| textes non traduits :',res.miss.length,res.miss.slice(0,8).join(' ‖ '))}
+   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),g2:T.gradeLocal('CP2'),ctry:T.CTRY,w:[7,17,21,44,71,80,91,99,100].map(T.numW).join(' / ')}});
+  console.log(lang,c,res.g,res.g2,'exercices :',res.n,'| erreurs :',res.nbad,JSON.stringify(res.bad),'| répétitions consécutives :',res.same,'| textes non traduits :',res.miss.length,c==='TG'?res.w:'',res.miss.slice(0,8).join(' ‖ '))}
  await p.close()}
 // 2. parcours dans l'interface (français, Togo)
 const p=await b.newPage({viewport:{width:420,height:900},deviceScaleFactor:2});p.on('pageerror',e=>errs.push(e.message));
@@ -47,7 +47,15 @@ for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.
  await right();await p.click('[data-act=p_next]')}
 await p.screenshot({path:__dirname+'/vig/t23-fin.png'});
 console.log('fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| révisions :',revs,'| exercices distincts :',new Set(sigs).size,'/',sigs.length);
-await p.click('[data-act=p_map]');await p.screenshot({path:__dirname+'/vig/t23-chemin.png',fullPage:true});
+await p.click('[data-act=p_map]');await p.screenshot({path:__dirname+'/vig/t23-chemin.png',fullPage:true});await p.click('[data-act=p_map]');
+await p.click('[data-act=p_grade]');console.log('CP2 :',await p.$eval('.pwhere',e=>e.innerText),'| grade :',await p.evaluate(()=>T.pathG(T.kidNow())));
+const seen2=[],sigs2=[];let revs2=0;const shots2={1:'cp2-dizaines',3:'cp2-du',15:'cp2-saut',19:'cp2-add',38:'cp2-retenue',43:'cp2-sub',49:'cp2-sachets',55:'cp2-partage',63:'cp2-monnaie',67:'cp2-heure',71:'cp2-demie',73:'cp2-regle'};
+for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t,sig:T.S.pi.sig});if(!q)break;if(q.rev)revs2++;seen2.push(q.t);sigs2.push(q.sig);
+ if(shots2[q.i+1]&&!q.rev){const w=await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv||!!T.S.pi.hopts)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots2[q.i+1]}.png`});delete shots2[q.i+1]}
+ await right();await p.click('[data-act=p_next]')}
+console.log('CP2 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| révisions :',revs2,'| exercices distincts :',new Set(sigs2).size,'/',sigs2.length);
+console.log('exemples CP2 :\n '+seen2.filter((_,i)=>i%7===0).join('\n '));
+await p.click('[data-act=p_map]');
 await p.click('[data-act=p_map]');await p.click('[data-act=p_home]');console.log('accueil :',await p.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
 await p.click('[data-act=pk_open]');console.log('carnet :',await p.$eval('.skl',e=>e.innerText.replace(/\s+/g,' ').slice(0,300)));
 console.log('exemples :\n '+seen.filter((_,i)=>i%9===0).join('\n '));
