@@ -18,7 +18,7 @@ node tests/t18.js                 # partages avec reste (objets et argent), gran
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
 node tests/t21.js                 # langues : séance complète en anglais et en espagnol (service de lecture réel, réponses en cache), textes restés en français
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
-node tests/t23.js                 # pays et parcours CP1 à CM1 : 5 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
+node tests/t23.js                 # pays et parcours CP1 à CM2 : 6 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -56,6 +56,10 @@ fractions, périmètre, durées et heures/minutes, km/m, L/cL, kg/g, achats et p
 Le parcours CM1 (`PATH.CM1`) : grands nombres jusqu’au million, nombres décimaux (lecture, comparaison, opérations),
 multiplications à 3 × 2 chiffres, divisions par un nombre à deux chiffres, fractions égales et fraction d’une quantité,
 multiples et diviseurs, aire, angles, conversions avec décimaux, durées, proportionnalité.
+Le parcours CM2 (`PATH.CM2`) : nombres jusqu’au milliard, décimaux multipliés et divisés par 10, 100, 1 000, produit de deux décimaux,
+division décimale, fractions (simplifier, additionner, écrire en décimal), pourcentages et réductions, échelle, vitesse,
+aire du triangle et du disque, périmètre du cercle, volumes, mesures (t, m², ha, L, dm³, cm³), moyennes, problèmes avec des informations inutiles.
+À la fin du CM2, la page dit que tout le programme du primaire est vu ; chaque étape reste refaisable depuis le chemin.
 Les exercices sont débloqués un par un ; à la fin d’un parcours, le suivant est proposé, et la carte du chemin permet de changer de parcours. Chaque exercice est tiré d’un modèle (`PG`) :
 nombres et objets changent à chaque essai, la réponse est calculée par la page. Une erreur montre une aide ; deux erreurs
 montrent la solution et proposent un autre exercice du même genre. Tous les 8 exercices réussis, une révision reprend
