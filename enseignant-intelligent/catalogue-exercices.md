@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique et 4 pays d’Europe lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique, 4 pays d’Europe et le Japon lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -260,6 +260,39 @@ Six fils par année (nombres et numération, faits numériques, addition-soustra
 - Probabilité intuitive (plus probable / moins probable) dès le 2e cycle.
 - « Sens socio-affectif » : gérer ses émotions face aux maths, **voir l’erreur comme une occasion d’apprendre** : rejoint le ton bienveillant de KITOKO.
 
+## 12. Asie
+
+| Source | Pays | Classes | Licence |
+|---|---|---|---|
+| [Course of Study, Section 3 Arithmetic](https://www.mext.go.jp/component/english/__icsFiles/afieldfile/2011/03/17/1303755_004.pdf) (traduction officielle du MEXT, programme 2008) | Japon | 1re → 6e année (CP → 6e) | aucune mention |
+| [Elementary School Teaching Guide, Mathematics Grade 1–6](https://www.criced.tsukuba.ac.jp/math/apec/ICME12/Lesson_Study_set/ElementarySchoolTeachingGuide-Mathmatics-JP-EN.pdf) (guide du maître, japonais-anglais, CRICED Tsukuba) | Japon | CP → 6e | aucune mention |
+
+Le Japon est le seul pays d’Asie lu. Pour les autres, voir plus bas.
+
+Ce que le Japon apporte de nouveau :
+
+| Exercice | Classe | Exemple réécrit | Schéma |
+|---|---|---|---|
+| **Comparer avec une quantité par unité** : « quelle salle est la plus encombrée ? » (7 enfants dans 10 m², 10 enfants dans 15 m²) ; récolte par champ, prix au mètre | CM1, CM2 | Deux marchés : 120 vendeurs sur 300 m², 90 vendeurs sur 200 m². Lequel est le plus serré ? | **nouveau** : deux rectangles remplis de points, puis ramener à la même surface |
+| Ramener à la même taille pour comparer (30 m² : 21 enfants contre 20) avant de passer au « par unité » | CM1 | idem | tableau de proportionnalité |
+| **Quantité de base, quantité comparée, rapport** (combien de fois plus ? quel pourcentage ?) | CM1, CM2 | L’équipe a gagné 12 matchs sur 20. | **barre graduée → droite double** (bande et droite numérique l’une sous l’autre) |
+| « Si l’un devient 2, 3, 4 fois plus grand, l’autre aussi » : reconnaître la proportionnalité | CE2 → CM2 | Le fil de fer : on pèse 1 m, on en déduit la longueur totale | tableau |
+| Expressions avec □, puis remplacer □ par des nombres pour explorer | CE2 → CM2 | □ × 4 = périmètre d’un carré | barre avec case vide (cf. §9 Mozambique) |
+| Mesurer d’abord avec une unité de la classe (gomme, crayon), puis l’unité officielle | CP, CE1 | Combien de crayons de long fait la table ? | **nouveau** : objet mesuré avec des copies d’un petit objet |
+| **Estimer** une longueur, un poids, une aire avant de mesurer | CE1 → CM2 | — | — |
+| Le **boulier** (soroban) pour écrire les nombres et additionner | CE2, CM1 | — | **nouveau** : boulier à toucher (proche des bâtonnets et paquets de dix) |
+| Diagrammes : bâtons (CE2), lignes brisées (CM1), circulaires et en bande (CM2), moyenne | CE2 → CM2 | — | cf. §6 |
+| **Vitesse** comme quantité par unité (km par heure) | CM2 | — | droite double |
+
+Principe japonais à retenir : chaque notion part d’une **activité mathématique** (manipuler, comparer, expliquer sa méthode aux autres), et la bande dessinée (tape diagram) devient peu à peu une droite numérique. C’est le chemin que suit déjà KITOKO : objets → schéma → calcul.
+
+**Pas pu lire :**
+
+- **Singapour** (pays de la méthode des schémas en barres) : le programme officiel n’est plus sur le site du ministère (lien mort) et le seul exemplaire trouvé est sur le site d’une école qui ne répond pas depuis notre environnement.
+- **Inde** : les manuels NCERT (*Maths Mela*) sont en ligne, mais le site du NCERT présente un certificat de sécurité incomplet ; je n’ai pas contourné la vérification.
+- **Philippines** : le ministère refuse les téléchargements automatiques (erreur 403).
+- **Chine, Vietnam, Corée** : programmes officiels seulement dans leur langue, pas de traduction officielle trouvée.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
@@ -268,10 +301,12 @@ Six fils par année (nombres et numération, faits numériques, addition-soustra
 4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**, **équations à trou**.
 5. **Données** : pictogrammes et diagrammes en bâtons.
 6. **Géométrie** : parallèles, perpendiculaires, segments, symétrie.
-7. **Problèmes atypiques** au CM (essais et ajustements, poules et lapins), **proportionnalité** dès le CP1, **meilleur prix**.
+7. **Problèmes atypiques** au CM (essais et ajustements, poules et lapins), **proportionnalité** dès le CP1, **meilleur prix**, **quantité par unité** (« quel marché est le plus serré ? », Japon).
 8. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
 ## Pays lus
+
+**Asie** : Japon. Singapour, Inde, Philippines : documents repérés mais pas téléchargeables d’ici.
 
 **Europe** : France (cycle 2 et cours moyen), Angleterre, Belgique francophone, Espagne. Suisse romande : pas de document téléchargeable.
 
