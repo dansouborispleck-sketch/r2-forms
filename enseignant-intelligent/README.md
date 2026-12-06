@@ -16,6 +16,7 @@ node tests/t16.js                 # groupement joué comme un enfant (erreurs co
 node tests/t17.js                 # voix par personnage, lecture à chaque étape, reprise au premier toucher ; effet manga
 node tests/t18.js                 # partages avec reste (objets et argent), grands rangements (paquets de 10, jusqu’à 300 objets un par un, 25 paquets), opération posée
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
+node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
 ```

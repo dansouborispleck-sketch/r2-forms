@@ -5,10 +5,10 @@ async function open(d){const p=await b.newPage({viewport:{width:420,height:900}}
  await p.addInitScript(d=>{window.claude={use:async n=>n==='sample'?{json:async()=>d,limits:async()=>({images:false})}:null}},d);
  await p.goto('file://'+__dirname+'/test.html');await p.fill('#extext',d.statement);await p.click('[data-act=read]');await p.waitForTimeout(400);
  await p.evaluate(()=>{T.S.max=3;T.render()});await p.click('[data-go="3"]');await p.waitForTimeout(200);return p}
-const play=async(p,tag,shotAt)=>{for(let n=0;n<120;n++){if(n===shotAt){console.log(' frise en cours :',await p.$$eval('.frise .bv',a=>a.map(x=>x.textContent).join(' | ')));await p.screenshot({path:__dirname+'/vig/t19-frise.png',fullPage:true})}const s=await p.evaluate(()=>{const c=T.cur(0);if(c.m.done)return{end:1};if(c.ts.done)return{next:1};
+const play=async(p,tag,shotAt)=>{for(let n=0;n<120;n++){if(n===shotAt){console.log(' frise en cours :',await p.$$eval('.frise .bv',a=>a.map(x=>x.textContent).join(' | ')));await p.screenshot({path:__dirname+'/vig/t19-frise.png',fullPage:true})}const s=await p.evaluate(()=>{const c=T.cur(0);if(c.m.done)return{end:1};if(c.ts.done)return{next:1};if(c.t.type==='duration'&&!c.ts.meth)return{meth:1};
   if(c.t.type==='calc'){if(c.ts.pose){const P=T.buildPose(c.ts.pose.op,c.ts.pose.nums),t=P.seq[c.ts.pose.k];return{pc:t.id,ans:t.ans,multi:!!t.multi}}const X=T.stepCtx(c.E,c.ti,c.C,c.ts);return c.ts.phase==='op'?{op:X.s.op}:{ri:X.r}}
-  const P=T.plan(c.E,c.ti,c.C),q=P[c.ts.pi];return{q:q.q,kind:q.kind,f:q.fields?q.fields.map(f=>f.ans):null,opts:q.opts,ans:q.ans}});
- if(s.end)return;if(s.next){await p.click('[data-act=nexttask]');continue}
+  const P=T.plan(c.E,c.ti,c.C,c.ts.meth),q=P[c.ts.pi];return{q:q.q,kind:q.kind,f:q.fields?q.fields.map(f=>f.ans):null,opts:q.opts,ans:q.ans}});
+ if(s.end)return;if(s.next){await p.click('[data-act=nexttask]');continue}if(s.meth){await p.click('[data-m="bonds"]');continue}
  if(s.op){await p.click(`[data-op="${s.op}"]`);continue}if(s.pc){await p.fill(`[data-pc="${s.pc}"]`,s.ans);if(s.multi&&await p.$(`[data-pc="${s.pc}"]`))await p.press(`[data-pc="${s.pc}"]`,'Enter');continue}
  if(s.ri!=null){await p.fill('#ri',String(s.ri));await p.click('[data-act=res]');continue}
  console.log(' '+tag+' Q:',s.q,'→',JSON.stringify(s.f||s.ans));
