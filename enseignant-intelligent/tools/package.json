@@ -1,0 +1,1 @@
+{"name":"kitoko-tools","private":true,"description":"Outils de traduction de KITOKO","dependencies":{"acorn":"^8.14.0","acorn-walk":"^8.3.4"}}

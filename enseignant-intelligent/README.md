@@ -16,7 +16,24 @@ node tests/t16.js                 # groupement joué comme un enfant (erreurs co
 node tests/t17.js                 # voix par personnage, lecture à chaque étape, reprise au premier toucher ; effet manga
 node tests/t18.js                 # partages avec reste (objets et argent), grands rangements (paquets de 10, jusqu’à 300 objets un par un, 25 paquets), opération posée
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
+node tests/t21.js                 # langues : séance complète en anglais et en espagnol (service de lecture réel, réponses en cache), textes restés en français
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
+```
+
+## Langues (français, anglais, espagnol)
+
+L’enfant choisit sa langue au premier écran ; le bouton FR / EN / ES en haut permet d’en changer.
+Dans le code, chaque texte affiché est écrit en français dans `$t\`…\``. Le texte français sert de clé ;
+les traductions sont dans `i18n/en.json` et `i18n/es.json`, puis recopiées dans `index.html` (la page reste un seul fichier).
+Dans une traduction, `{0}`, `{1}`… sont les valeurs insérées ; `{1|one|many}` choisit le singulier ou le pluriel
+d’après la terminaison française insérée en `{1}`.
+
+Après avoir ajouté ou modifié des textes :
+
+```bash
+cd tools && npm install && cd ..
+EI_CLAUDE_KEY=… node tools/i18n_translate.js   # traduit seulement les textes nouveaux, avec vérifications
+python3 tools/i18n_build.py                     # recopie les traductions dans index.html
 ```
