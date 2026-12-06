@@ -17,6 +17,7 @@ node tests/t17.js                 # voix par personnage, lecture à chaque étap
 node tests/t18.js                 # partages avec reste (objets et argent), grands rangements (paquets de 10, jusqu’à 300 objets un par un, 25 paquets), opération posée
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
 node tests/t21.js                 # langues : séance complète en anglais et en espagnol (service de lecture réel, réponses en cache), textes restés en français
+node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
