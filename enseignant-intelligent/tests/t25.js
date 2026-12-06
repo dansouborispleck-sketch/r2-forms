@@ -1,0 +1,48 @@
+// Vivre le calcul dans les parcours : choisir l'opération, choisir une méthode, manipuler, avancer sur la droite des nombres, poser, écrire le calcul.
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:420,height:900},deviceScaleFactor:1});p.on('pageerror',e=>errs.push(e.message));
+const LANG=process.argv[2]||'fr',C=process.argv[3]||'TG';
+await p.goto('file://'+__dirname+`/test.html?lang=${LANG}&country=${C}`);await p.waitForTimeout(200);
+await p.fill('#kname','Afi');await p.selectOption('#kgrade','CP1');await p.click('[data-act=pk_add]');await p.click('[data-act=p_open]');
+const st=()=>p.evaluate(()=>{const q=T.S.pi,lv=q.lv,w=lv&&lv.w;let tg=null;if(w&&w.kind==='pose'){const P=T.buildPose(w.op,w.nums);tg=P.seq[w.k]&&{id:P.seq[w.k].id,ans:P.seq[w.k].ans,multi:!!P.seq[w.k].multi}}
+ return{ok:q.ok,fail:q.fail,ans:q.ans,L:q.L,lv:lv&&{opOk:lv.opOk,meth:lv.meth,err:lv.err,msg:lv.msg,w:w&&{kind:w.kind,k:w.k,S:w.S&&w.S.map(s=>s.ans),z:w.z,f:w.f,loose:w.loose,t:w.t,pl:w.pl,pos:w.pos,n:w.n,b:w.b,op:w.op,lines:w.lines,tap:w.tap}},tg}});
+const load=(type,o,seed,meth)=>p.evaluate(([type,o,seed])=>{const R=T.mkR(T.hashS('t25|'+seed)),it=T.PG[type](R,o,['Ama','Kofi','Yao','Afi']);const S=T.S;S.pi={...it,kind:'pick',g:'CP1',idx:0,rev:false,err:0,seq:[],ok:false,fail:false,bad:null,msg:'',kid:T.kidNow().id,c:T.CTRY};S.pi.lv=T.lvNew(it);if(S.pi.lv.opOk&&S.pi.lv.meth)T.lvStart(S.pi,S.pi.lv.meth);T.render()},[type,o,seed]);
+async function solve(meth,shot){let s=await st(),g=0;
+ if(!s.lv.opOk){await p.click(`[data-act=lv_op][data-o="${s.L.op}"]`);s=await st()}
+ if(!s.lv.meth){await p.click(`[data-act=lv_m][data-m="${meth}"]`);s=await st()}
+ while(!s.ok&&!s.fail&&g++<300){const w=s.lv.w,o=s.L.obj||{};
+  if(shot&&g===3)await p.screenshot({path:__dirname+`/vig/t25-${shot}.png`});
+  if(w.kind==='tete'){await p.fill('[data-lv=t]',String(s.ans));await p.click('[data-act=lv_ok]')}
+  else if(w.kind==='count'){if(w.tap.length<o.n)await p.click(`[data-act=lv_o][data-i="${w.tap.length}"]`);else{await p.fill('[data-lv=t]',String(s.ans));await p.click('[data-act=lv_ok]')}}
+  else if(w.kind==='join'){const i=w.z.findIndex(z=>z!=='c');await p.click(`[data-act=lv_o][data-i="${i}"]`)}
+  else if(w.kind==='take'){const n=w.z.filter(z=>z==='g').length;if(n<o.c)await p.click(`[data-act=lv_o][data-i="${w.z.findIndex(z=>z==='a')}"]`);else await p.click('[data-act=lv_ok]')}
+  else if(w.kind==='frame')await p.click(`[data-act=lv_o][data-i="${w.f.indexOf(0)}"]`);
+  else if(w.kind==='tens'){await p.click(`.stkb:not(.on)`)}
+  else if(w.kind==='share'){const i=w.pl.indexOf(Math.min(...w.pl));await p.click(`[data-act=lv_o][data-i="${i}"]`)}
+  else if(w.kind==='steps'){await p.fill('[data-lv=s]',w.S[w.k]);await p.click('[data-act=lv_ok]')}
+  else if(w.kind==='tap'){await p.click(`g[data-act=lv_o][data-i="${w.pos+(w.op==='+'?1:-1)}"]`)}
+  else if(w.kind==='pose'){await p.fill(`[data-pc="${s.tg.id}"]`,s.tg.ans);if(s.tg.multi)await p.click('[data-act=pok]')}
+  else if(w.kind==='calc'){for(const [l,ln] of w.lines.entries())for(const [i,t] of ln.entries())if(t&&t.b!=null)await p.fill(`[data-lv="${l}-${i}"]`,String(t.b),{timeout:3000});if(shot)await p.screenshot({path:__dirname+`/vig/t25-${shot}-calc.png`});await p.click('[data-act=lv_ok]')}
+  s=await st()}
+ return s}
+const CASES=[['count',{max:10}],['addP',{max:10}],['subP',{max:10}],['addN',{max:20}],['subN',{max:20}],['bond',{to:10}],['tens',{lo:11,hi:30}],['money',{L:2}],['seq',{max:10,d:1}],
+ ['tensU',{}],['skip',{s:5}],['add2',{c:0}],['sub2',{c:0}],['add2',{c:1}],['sub2',{c:1}],['addS',{c:0}],['subS',{c:1}],['double',{max:10}],['double',{max:25}],['half',{max:10}],['mulG',{}],['mul',{t:[2,5,10]}],['shareG',{max:20}],['money2',{L:2}],['ruler',{}]];
+const SHOT={'count/obj':'compter','addP/obj':'ajouter-objets','subP/obj':'retirer-objets','addN/line':'droite-cp1','bond/obj':'boite','tens/obj':'paquets','money/obj':'pieces','add2/line':'droite-cp2','sub2/pose':'pose-sub','shareG/obj':'partage','mulG/rep':'groupes','addS/pose':'pose-add'};
+let n=0;for(const [type,o] of CASES){const meths=await p.evaluate(([t,o])=>T.PG[t](T.mkR(T.hashS('t25|1')),o,['Ama','Kofi','Yao','Afi']).L.meths,[type,o]);
+ for(const m of meths)for(let s=1;s<=4;s++){await load(type,o,s);const shot=s===1?SHOT[type+'/'+m]:null;if(shot&&!(await st()).lv.opOk)await p.screenshot({path:__dirname+`/vig/t25-${shot}-op.png`});
+  let r;try{r=await solve(m,shot)}catch(e){console.log("ÉCHEC",type,m,s,JSON.stringify((await st()).lv).slice(0,400));throw e}n++;if(!r.ok)errs.push(`${type}/${m}/${s} : ${JSON.stringify(r.lv)}`);if(shot)await p.screenshot({path:__dirname+`/vig/t25-${shot}-fin.png`})}}
+console.log('exercices résolus :',n);
+// erreurs, indices, mauvaise opération, « Montre-moi »
+await load('subP',{max:10},7);await p.click('[data-act=lv_op][data-o="+"]');let s=await st();console.log('mauvaise opération :',s.lv.msg);
+await p.click('[data-act=lv_op][data-o="-"]');await p.click('[data-act=lv_m][data-m=tete]');await p.fill('[data-lv=t]','99');await p.click('[data-act=lv_ok]');s=await st();console.log('erreur 1 :',s.lv.msg);
+await p.fill('[data-lv=t]','98');await p.click('[data-act=lv_ok]');s=await st();console.log('erreur 2 :',s.lv.msg,'| aide visible :',await p.$$eval('.pvis',e=>e.length));
+await p.click('[data-act=lv_back]');await p.click('[data-act=lv_m][data-m=obj]');s=await st();console.log('autre méthode :',s.lv.meth,s.lv.w.kind);
+await p.click('[data-act=lv_hint]');s=await st();console.log('indice :',s.lv.msg);
+await p.click('[data-act=lv_show]');s=await st();console.log('montre-moi →',s.lv.w.kind);s=await solve('obj');console.log('fini avec aide :',s.fail,await p.$eval('.pmsg',e=>e.innerText),'|',await p.$eval('[data-act=p_next]',e=>e.innerText));
+await load('add2',{c:1},3);await p.click('[data-act=lv_m][data-m=pose]');s=await st();await p.fill(`[data-pc="${s.tg.id}"]`,String((+s.tg.ans+1)%10));s=await st();console.log('pose, erreur :',s.lv.msg);
+await p.click('[data-act=lv_hint]');s=await st();console.log('pose, indice :',s.lv.msg);
+// parcours réel : le premier exercice du CP1 se vit
+await p.click('[data-act=p_home]');await p.evaluate(()=>{T.S.pi=null});await p.click('[data-act=p_open]');s=await st();console.log('parcours CP1, exercice 1 :',s.L&&s.L.meths,await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,220)));
+await p.screenshot({path:__dirname+'/vig/t25-choix.png'});
+console.log('ERRS',JSON.stringify(errs.slice(0,12)),errs.length);await b.close()})();

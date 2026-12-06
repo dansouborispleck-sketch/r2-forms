@@ -28,16 +28,19 @@ await p.click('[data-act=p_open]');await p.waitForTimeout(150);await p.screensho
 console.log('écran :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,200)));
 const ans=()=>p.evaluate(()=>{const q=T.S.pi;return q.kind==='order'?q.ans.map(String):[String(q.ans)]});
 const wrong=()=>p.evaluate(()=>{const q=T.S.pi;return q.opts.map(o=>String(o.v)).find(v=>q.kind==='order'?v!==String(q.ans[0]):v!==String(q.ans))});
-const right=async()=>{for(const v of await ans())await p.click(`.popt[data-v="${v}"]`)};
+const prep=async()=>{const L=await p.evaluate(()=>{const q=T.S.pi;return q.lv?{op:!q.lv.opOk?q.L.op:null,meth:q.lv.meth}:null});if(!L)return false;if(L.op)await p.click(`[data-act=lv_op][data-o="${L.op}"]`);if(!L.meth)await p.click('[data-act=lv_m][data-m=tete]');else if(L.meth!=='tete'){await p.click('[data-act=lv_back]');await p.click('[data-act=lv_m][data-m=tete]')}return true};
+const right=async()=>{if(await prep()){await p.fill('[data-lv=t]',(await ans())[0]);await p.click('[data-act=lv_ok]');return}for(const v of await ans())await p.click(`.popt[data-v="${v}"]`)};
+const bad=async k=>{if(await prep()){await p.fill('[data-lv=t]',String(+(await ans())[0]+4+k));await p.click('[data-act=lv_ok]');return true}await p.click(`.popt[data-v="${await wrong()}"]`);return false};
+const tipOr=()=>p.evaluate(()=>{const q=T.S.pi;return q.lv&&!q.ok&&!q.fail?q.lv.msg:document.querySelector('.pmsg').innerText});
 // juste du premier coup
 await right();console.log('juste :',await p.$eval('.pmsg',e=>e.innerText),'| état :',await p.evaluate(()=>JSON.stringify(T.pathSt(T.kidNow()))));
 await p.click('[data-act=p_next]');
 // une erreur, l'aide, puis juste
-const t2=await p.evaluate(()=>T.S.pi.t);await p.click(`.popt[data-v="${await wrong()}"]`);console.log('erreur 1 :',await p.$eval('.pmsg',e=>e.innerText));await p.screenshot({path:__dirname+'/vig/t23-aide.png'});
+const t2=await p.evaluate(()=>T.S.pi.t);await bad(0);console.log('erreur 1 :',await tipOr());await p.screenshot({path:__dirname+'/vig/t23-aide.png'});
 await right();console.log('après aide :',await p.evaluate(()=>JSON.stringify(T.pathSt(T.kidNow()))));await p.click('[data-act=p_next]');
 // deux erreurs : nouvel exercice du même genre, pas d'avance
-const t3=await p.evaluate(()=>[T.S.pi.idx,T.S.pi.t]);await p.click(`.popt[data-v="${await wrong()}"]`);
-const w2=await p.evaluate(()=>{const q=T.S.pi;return q.opts.map(o=>String(o.v)).find(v=>v!==String(q.ans)&&v!==q.bad)});await p.click(`.popt[data-v="${w2}"]`);
+const t3=await p.evaluate(()=>[T.S.pi.idx,T.S.pi.t]);if(await bad(0)){await bad(1);await p.click('[data-act=lv_show]')}else{
+const w2=await p.evaluate(()=>{const q=T.S.pi;return q.opts.map(o=>String(o.v)).find(v=>v!==String(q.ans)&&v!==q.bad)});await p.click(`.popt[data-v="${w2}"]`)}
 console.log('échec :',await p.$eval('.pmsg',e=>e.innerText),'| bouton :',await p.$eval('[data-act=p_next]',e=>e.innerText));await p.screenshot({path:__dirname+'/vig/t23-echec.png'});
 await p.click('[data-act=p_next]');console.log('variante :',t3,'→',await p.evaluate(()=>[T.S.pi.idx,T.S.pi.t]),JSON.stringify(await p.evaluate(()=>T.pathSt(T.kidNow()))));
 // avancer jusqu'au bout en notant les écrans, les révisions
@@ -51,13 +54,13 @@ await p.click('[data-act=p_map]');await p.screenshot({path:__dirname+'/vig/t23-c
 await p.click('[data-act=p_grade]');console.log('CP2 :',await p.$eval('.pwhere',e=>e.innerText),'| grade :',await p.evaluate(()=>T.pathG(T.kidNow())));
 const seen2=[],sigs2=[];let revs2=0;const shots2={1:'cp2-dizaines',3:'cp2-du',15:'cp2-saut',19:'cp2-add',38:'cp2-retenue',43:'cp2-sub',49:'cp2-sachets',55:'cp2-partage',63:'cp2-monnaie',67:'cp2-heure',71:'cp2-demie',73:'cp2-regle'};
 for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t,sig:T.S.pi.sig});if(!q)break;if(q.rev)revs2++;seen2.push(q.t);sigs2.push(q.sig);
- if(shots2[q.i+1]&&!q.rev){const w=await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv||!!T.S.pi.hopts)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots2[q.i+1]}.png`});delete shots2[q.i+1]}
+ if(shots2[q.i+1]&&!q.rev){const w=await p.evaluate(()=>!T.S.pi.lv)&&await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv||!!T.S.pi.hopts)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots2[q.i+1]}.png`});delete shots2[q.i+1]}
  await right();await p.click('[data-act=p_next]')}
 console.log('CP2 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| révisions :',revs2,'| exercices distincts :',new Set(sigs2).size,'/',sigs2.length);
 console.log('exemples CP2 :\n '+seen2.filter((_,i)=>i%7===0).join('\n '));
 await p.click('[data-act=p_grade]');const seen3=[],sigs3=[];const shots3={1:'ce1-blocs',8:'ce1-seq',13:'ce1-compl',20:'ce1-add',27:'ce1-sub',38:'ce1-mul',46:'ce1-div',51:'ce1-rendre',55:'ce1-quart',58:'ce1-duree',63:'ce1-mesure',68:'ce1-etapes'};
 for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t,sig:T.S.pi.sig,g:T.S.pi.g});if(!q)break;seen3.push(q.t);sigs3.push(q.sig);
- if(shots3[q.i+1]&&!q.rev){const w=await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots3[q.i+1]}.png`});delete shots3[q.i+1]}
+ if(shots3[q.i+1]&&!q.rev){const w=await p.evaluate(()=>!T.S.pi.lv)&&await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots3[q.i+1]}.png`});delete shots3[q.i+1]}
  await right();await p.click('[data-act=p_next]')}
 console.log('CE1 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| exercices distincts :',new Set(sigs3).size,'/',sigs3.length);
 console.log('exemples CE1 :\n '+seen3.filter((_,i)=>i%6===0).join('\n '));

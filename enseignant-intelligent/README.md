@@ -20,6 +20,7 @@ node tests/t21.js                 # langues : séance complète en anglais et en
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
 node tests/t23.js                 # pays et parcours CP1 à CM2 : 6 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t24.js                 # test de positionnement : 6 profils d’enfants (montée, descente, étape proposée), questions dans chaque pays et langue
+node tests/t25.js [fr|en|es] [pays]  # vivre le calcul (CP1, CP2) : chaque méthode de chaque exercice jouée au doigt, erreurs, indices, « Montre-moi »
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -61,6 +62,17 @@ Le parcours CM2 (`PATH.CM2`) : nombres jusqu’au milliard, décimaux multiplié
 division décimale, fractions (simplifier, additionner, écrire en décimal), pourcentages et réductions, échelle, vitesse,
 aire du triangle et du disque, périmètre du cercle, volumes, mesures (t, m², ha, L, dm³, cm³), moyennes, problèmes avec des informations inutiles.
 À la fin du CM2, la page dit que tout le programme du primaire est vu ; chaque étape reste refaisable depuis le chemin.
+
+Vivre le calcul (CP1 et CP2, `L` dans les modèles `PG`, module `lv…`) : comme dans l’autre module, l’enfant ne choisit plus la
+réponse parmi trois propositions, il fait le calcul. Pour un problème, il choisit d’abord l’opération (ajouter, enlever, faire
+des groupes égaux, partager). Puis il choisit sa méthode, jamais imposée, et peut en changer : manipuler les objets (compter
+en touchant, mettre ensemble, donner, remplir la boîte, faire des paquets de 10, distribuer dans les assiettes, compter les pièces),
+avancer sur la droite des nombres (bonds d’un pas au CP1 ; bonds de 10 puis passage par la dizaine au CP2), poser l’opération
+chiffre par chiffre avec les retenues (le même moteur que l’autre module), ajouter groupe après groupe, ou calculer de tête.
+Après une manipulation, il écrit le calcul qui correspond à ce qu’il a fait ; la page vérifie chaque étape. Les indices viennent
+un par un ; « Montre-moi » fait l’étape à sa place, et l’exercice compte alors comme fait avec aide (un autre du même genre suit).
+Les exercices de reconnaissance (lire un nombre entendu, comparer, ranger, formes, longueurs, heure) restent à choix.
+Le carnet garde la méthode utilisée. Du CE1 au CM2, les exercices sont encore à choix : ils passeront au même principe ensuite.
 
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec
