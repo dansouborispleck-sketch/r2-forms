@@ -16,7 +16,7 @@ for(const lang of ['fr','en','es']){const p=await b.newPage({viewport:{width:420
     else if(!vals.includes(String(it.ans)))bad.push([i,e.type,'réponse absente',it.t,it.ans,vals.join(',')]);
     const all=it.t+' '+it.help+' '+it.why+' '+it.opts.map(o=>o.h).join(' ');if(/undefined|NaN|null|\{\d/.test(all))bad.push([i,e.type,'texte',all.slice(0,160)]);
     if(it.opts.some(o=>typeof o.v==='number'&&o.v<0))bad.push([i,e.type,'négatif']);if(it.t===prev)same++;prev=it.t}});
-   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),g2:T.gradeLocal('CP2'),ctry:T.CTRY,w:[7,17,21,44,71,80,91,99,100].map(T.numW).join(' / ')}});
+   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),g2:T.gradeLocal('CP2')+' '+T.gradeLocal('CE1'),ctry:T.CTRY,w:[7,17,21,44,71,80,91,99,100,101,200,345,580,999,1000].map(T.numW3).join(' / ')}});
   console.log(lang,c,res.g,res.g2,'exercices :',res.n,'| erreurs :',res.nbad,JSON.stringify(res.bad),'| répétitions consécutives :',res.same,'| textes non traduits :',res.miss.length,c==='TG'?res.w:'',res.miss.slice(0,8).join(' ‖ '))}
  await p.close()}
 // 2. parcours dans l'interface (français, Togo)
@@ -55,6 +55,12 @@ for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.
  await right();await p.click('[data-act=p_next]')}
 console.log('CP2 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| révisions :',revs2,'| exercices distincts :',new Set(sigs2).size,'/',sigs2.length);
 console.log('exemples CP2 :\n '+seen2.filter((_,i)=>i%7===0).join('\n '));
+await p.click('[data-act=p_grade]');const seen3=[],sigs3=[];const shots3={1:'ce1-blocs',8:'ce1-seq',13:'ce1-compl',20:'ce1-add',27:'ce1-sub',38:'ce1-mul',46:'ce1-div',51:'ce1-rendre',55:'ce1-quart',58:'ce1-duree',63:'ce1-mesure',68:'ce1-etapes'};
+for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t,sig:T.S.pi.sig,g:T.S.pi.g});if(!q)break;seen3.push(q.t);sigs3.push(q.sig);
+ if(shots3[q.i+1]&&!q.rev){const w=await wrong();if(w&&await p.evaluate(()=>!!T.S.pi.hv)){await p.click(`.popt[data-v="${w}"]`)}await p.screenshot({path:__dirname+`/vig/t23-${shots3[q.i+1]}.png`});delete shots3[q.i+1]}
+ await right();await p.click('[data-act=p_next]')}
+console.log('CE1 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| exercices distincts :',new Set(sigs3).size,'/',sigs3.length);
+console.log('exemples CE1 :\n '+seen3.filter((_,i)=>i%6===0).join('\n '));
 await p.click('[data-act=p_map]');
 await p.click('[data-act=p_map]');await p.click('[data-act=p_home]');console.log('accueil :',await p.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
 await p.click('[data-act=pk_open]');console.log('carnet :',await p.$eval('.skl',e=>e.innerText.replace(/\s+/g,' ').slice(0,300)));

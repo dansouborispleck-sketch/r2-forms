@@ -18,7 +18,7 @@ node tests/t18.js                 # partages avec reste (objets et argent), gran
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
 node tests/t21.js                 # langues : séance complète en anglais et en espagnol (service de lecture réel, réponses en cache), textes restés en français
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
-node tests/t23.js                 # pays et parcours CP1 et CP2 : 2 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
+node tests/t23.js                 # pays et parcours CP1, CP2, CE1 : 3 × 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -48,6 +48,8 @@ Le pays fixe la monnaie (F CFA ou cedi), le nom des classes (CP1, CI, SIL, Prima
 
 Le parcours CP1 compte 78 exercices en 13 étapes (`PATH.CP1`), le parcours CP2 aussi (`PATH.CP2` : nombres jusqu’à 100,
 compter de 2 en 2…, additions et soustractions avec et sans retenue, doubles et moitiés, multiplier, partager, monnaie, heure, règle).
+Le parcours CE1 (`PATH.CE1`) va jusqu’à 1 000 : centaines, opérations posées avec retenues, tables de 2 à 5,
+multiplier un nombre à deux chiffres, diviser (avec reste), rendre la monnaie, quarts d’heure et durées, m/cm et kg/g, problèmes à deux étapes.
 Les exercices sont débloqués un par un ; à la fin d’un parcours, le suivant est proposé, et la carte du chemin permet de changer de parcours. Chaque exercice est tiré d’un modèle (`PG`) :
 nombres et objets changent à chaque essai, la réponse est calculée par la page. Une erreur montre une aide ; deux erreurs
 montrent la solution et proposent un autre exercice du même genre. Tous les 8 exercices réussis, une révision reprend
