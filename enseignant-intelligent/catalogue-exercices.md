@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 16 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -140,10 +140,55 @@ Ce qui est nouveau par rapport aux sections 1 à 8 :
 
 Contextes à reprendre pour les petites histoires : monnaie de chaque pays (kwanza, metical, dollar namibien, shilling, leone, franc congolais), marché, transport de sacs de riz, récolte de mangues.
 
+## 10. Afrique du Sud (programme CAPS)
+
+| Source | Classes | Licence |
+|---|---|---|
+| [CAPS Mathematics Grade 1–3](https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf) (DBE) | CP1 → CE2 | © DBE |
+| [CAPS Mathematics Grade 4–6](https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20IP%20%20MATHEMATICS%20GR%204-6%20web.pdf) (DBE) | CM1 → 6e | © DBE |
+
+Le plus utile : le programme donne une **liste des types de problèmes** que le maître doit poser et reposer toute l’année. Elle sert de grille pour vérifier que KITOKO couvre chaque type.
+
+| Type de problème (CAPS) | Exemple réécrit | Classes | Dans KITOKO ? | Schéma |
+|---|---|---|---|---|
+| **Transformation** (on ajoute, on enlève) | Awa a 5 mangues, on lui en donne 8. | CP1 → CE2 | oui | droite des bonds |
+| **Réunion** (deux parties, un tout) | 13 billes, 5 vertes, le reste bleues. | CP1 → CE2 | oui | barre partie-partie-tout |
+| **Comparaison** (combien de plus) | Le CE2 a récolté 729 F, le CE1 446 F. | CP1 → CE2 | en partie | **nouveau** : deux barres alignées, l’écart marqué |
+| **Inconnue au début** : « Il avait des sacs, on en livre 55, il y en a 170. Combien au début ? » | — | CP2 → CE2 | **non** | barre avec case vide à gauche |
+| **Inconnue au milieu** : « Il avait 500 sacs, il en vend, il en reste 324. Combien vendus ? » | — | CP2 → CE2 | en partie | barre avec case vide au milieu |
+| **Groupement, on laisse le reste** : 14 pommes en sacs de 3, combien de sacs pleins ? | — | CP1 → CE2 | en partie | paquets dessinés |
+| **Groupement, on compte le reste** : 15 œufs, boîtes de 6, combien de boîtes **faut-il** ? (réponse 3, pas 2) | — | CP1 → CM1 | **non** | paquets, le dernier incomplet |
+| **Partage, on laisse le reste** : 14 bonbons pour 3 amis | — | CP1 → CE2 | oui | partage dessiné |
+| **Partage qui donne des fractions** : 15 tablettes pour 6 amis, sans rien laisser | — | CE1 → CM1 | **non** | **nouveau** : tablettes coupées |
+| **Fraction d’une collection** : garder le tiers de 12 F | — | CE1, CE2 | oui | barre en parts |
+| **Assembler des fractions** : une demi-orange par joueur, 14 joueurs, combien d’oranges ? | — | CE1, CE2 | **non** | demi-oranges dessinées |
+| **Partage proportionnel** : l’un travaille 3 h, l’autre 1 h, ils reçoivent 60 F ; ou l’un mange 2 tranches quand l’autre en mange 1 | — | CE2 → CM2 | **non** | barre en parts inégales (cf. §9, RD Congo) |
+| **Taux** : économiser 35 F par semaine pendant 8 semaines | — | CE1 → CM1 | oui | droite des bonds |
+| **Quadrillage** : 20 rangées de 12 orangers | — | CE1 → CM1 | oui | rectangle (déjà là) |
+| **Tableau de fonction** : un beignet coûte 4 F, compléter le tableau 1, 2, 3… 7 beignets | — | CP2 → CM2 | **non** | **nouveau** : tableau à compléter |
+
+Autres points du CAPS absents de KITOKO :
+
+| Exercice | Classes | Schéma |
+|---|---|---|
+| **Machines à nombres** (entrée → × 3 + 1 → sortie), trouver la sortie, l’entrée ou la règle | CE2 → CM2 | **nouveau** : diagramme en flèches |
+| Suites de figures qui grandissent (combien d’allumettes pour la 5e figure ?) | CE2 → CM2 | **nouveau** |
+| Phrases à trou (cf. §9 Mozambique) et vérifier une réponse par l’opération inverse | CE1 → CM2 | barre |
+| Lire un thermomètre, écart de températures | CM1, CM2 | **nouveau** : thermomètre |
+| Probabilités par expériences (pièce, dé, roue) : lister les issues, compter | CM1, CM2 | **nouveau** : dé, roue |
+| Se repérer sur un plan quadrillé (B3, D5), suivre un chemin | CE2 → CM2 | **nouveau** : quadrillage |
+| Pavages, symétrie, agrandir / réduire une figure | CM1, CM2 | **nouveau** |
+| Patrons de solides | CM1, CM2 | **nouveau** |
+| Monnaie : faire 20 c avec des pièces différentes, écrire 325 c en rands et cents, jouer à la marchande | CP1 → CE2 | billets et pièces (cf. §9) |
+| Arrondir avant de calculer pour estimer (4 362 × 108 ≈ 4 000 × 100) | CM1, CM2 | aucun |
+| Doubler / moitié comme méthode de calcul | CP2 → CM1 | droite des bonds |
+
+Le CAPS insiste sur deux principes qui rejoignent KITOKO : poser chaque problème sous **plusieurs formes** (l’inconnue change de place), et **accepter les méthodes différentes** des élèves.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
-2. **Beaucoup / peu / autant** au tout début du CP1.
+2. **Beaucoup / peu / autant** au tout début du CP1, et **les types de problèmes du CAPS** qui manquent (inconnue au début, boîtes nécessaires, partage qui donne des fractions, partage proportionnel, tableau de fonction).
 3. **Masse brute / nette / tare** et **tableau de conversion** (CM1, CM2).
 4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**, **équations à trou**.
 5. **Données** : pictogrammes et diagrammes en bâtons.
@@ -152,7 +197,7 @@ Contextes à reprendre pour les petites histoires : monnaie de chaque pays (kwan
 
 ## Pays lus
 
-Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement), RD Congo, Angola (4e classe), Mozambique (4e classe), Namibie, Tanzanie, Zanzibar, Sierra Leone, Mali (objectifs par année dans le [module UNESCO](https://unesdoc.unesco.org/ark:/48223/pf0000243970)).
+Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement), RD Congo, Angola (4e classe), Mozambique (4e classe), Namibie, Tanzanie, Zanzibar, Sierra Leone, Afrique du Sud (CAPS Grade 1–6), Mali (objectifs par année dans le [module UNESCO](https://unesdoc.unesco.org/ark:/48223/pf0000243970)).
 
 ## Pays sans programme lisible en ligne
 
@@ -165,6 +210,5 @@ Recherché, rien d’officiel et lisible trouvé :
 - **Afrique australe et îles** : Zambie (site trop lent, téléchargement impossible), Zimbabwe, Botswana (programme cité mais pas en ligne), Lesotho, Eswatini, Madagascar, Maurice et Comores (manuels sur des sites de partage seulement), Seychelles.
 - **Kenya** : les programmes KICD Grade 4–6 sont indiqués sur le site officiel, mais le serveur refuse le téléchargement automatique (erreur 404).
 - **Djibouti** : guides du CRIPEN repérés, liens cassés.
-- **Afrique du Sud** : programme CAPS [Grade 4–6](https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20IP%20%20MATHEMATICS%20GR%204-6%20web.pdf) disponible ; pas encore lu en détail.
 
-Bilan : les 16 pays lus couvrent les trois grandes traditions (francophone, anglophone, lusophone). Les types d’exercices se répètent beaucoup d’un pays à l’autre ; les nouveautés du deuxième tour sont surtout la monnaie (rendre, budget, composer une somme) et quelques problèmes classiques du CM2 congolais.
+Bilan : les 17 pays lus couvrent les trois grandes traditions (francophone, anglophone, lusophone). Les types d’exercices se répètent beaucoup d’un pays à l’autre ; les nouveautés du deuxième tour sont surtout la monnaie (rendre, budget, composer une somme) et quelques problèmes classiques du CM2 congolais.
