@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique, 4 pays d’Europe, le Japon et 4 pays d’Amérique lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique, 4 pays d’Europe, le Japon, 4 pays d’Amérique et 3 d’Océanie lus. Sources parcourues (sommaires, listes d’objectifs, exemples), puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -369,6 +369,38 @@ Pas de programme détaillé en ligne. Le ministère et la JICA ont fait de 2017 
 - **Chili** : le site du ministère coupe la connexion.
 - **Brésil** (BNCC) : pas de lien direct vers le PDF officiel trouvé.
 
+## 14. Océanie
+
+| Source | Pays | Classes | Licence |
+|---|---|---|---|
+| [Programmes du cycle 2](https://gouv.nc/sites/default/files/atoms/files/programme_cycle_2.pdf) et [du cycle 3](https://gouv.nc/sites/default/files/atoms/files/programme_cycle_3.pdf) (délibération de 2019) | Nouvelle-Calédonie | CP → CM2 | texte officiel |
+| [Évaluation de rentrée CM2, livret de l’enseignant](https://denc.gouv.nc/sites/default/files/documents/2.cm2_mathematiques_enseignant_2023.pdf) (DENC 2023) | Nouvelle-Calédonie | CM2 | aucune mention |
+| [Défis mathématiques interclasses](https://denc.gouv.nc/sites/default/files/documents/defis_mathematiques_interclasses.pdf) (DENC) | Nouvelle-Calédonie | cycle 3 | aucune mention |
+| [Mathematics Grade 6, Teacher’s Manual](https://www.jica.go.jp/project/png/004/materials/ku57pq00003t6ut6-att/g6_math_tm_01.pdf) (ministère + JICA, 2020) | Papouasie-Nouvelle-Guinée | Grade 6 (CM2) | © ministère, « free issue, not for sale » |
+| [Mathematics Years 1–8, Primary School Curriculum](https://www.mesc.gov.ws/wp-content/uploads/2019/09/Maths_pri.pdf) (MESC) | Samoa | 1 → 8 | aucune mention |
+
+Ce qui est nouveau :
+
+| Exercice / idée | Classe | Source | Pour KITOKO |
+|---|---|---|---|
+| **Compter dans la langue de l’enfant** : la numération peut se travailler en langue kanak ; cordes à nœuds, cailloux, monnaie fictive comme matériel | CP → CE2 | Nouvelle-Calédonie | au choix du pays, proposer de **dire les nombres dans une langue locale** (wolof, lingala, bambara…) en plus du français : à faire avec des parents ou enseignants qui parlent la langue, pas inventé |
+| **Évaluation de rentrée** codée par « attendu de fin de cycle » et niveau de maîtrise (dictée de grands nombres, encadrer, placer sur une droite, choisir l’opération, durée entre deux instants, coder un déplacement sur quadrillage) | CM2 | Nouvelle-Calédonie | modèle pour un **test de positionnement** au début de chaque classe, qui place l’enfant dans le parcours |
+| **Ordres et combinaisons** (choisir 2 parfums sur 4 sans compter deux fois la même paire ; chemins sur un plan de rues) | CM2 | Papouasie (méthode japonaise) | tableau / liste organisée, cf. produit cartésien §11 |
+| **Proportionnalité inverse** (plus d’ouvriers, moins de jours) | CM2 | Papouasie | tableau ; à distinguer de la proportionnalité directe |
+| « Quelle piscine est la plus encombrée ? » (nombre de nageurs par m²) | CM2 | Papouasie | confirme la **quantité par unité** du Japon (§12) |
+| Expressions avec une lettre (x = longueur de la fenêtre ouverte) | CM2 | Papouasie | prolonge les équations à trou |
+| Monnaie locale (sene, tala) : trier, compter les pièces, gagner et dépenser, primes | 1 → 8 | Samoa | confirme §9 (monnaie dans chaque pays) |
+| Défis entre classes, « montrer que les maths peuvent être source de plaisir » | cycle 3 | Nouvelle-Calédonie | idée de **défi entre amis ou entre classes** |
+
+La Papouasie suit des manuels faits avec la JICA sur le modèle japonais, comme Haïti (§13) : la même méthode (bande puis droite, quantité par unité) sert déjà sur trois continents.
+
+**Pas pu lire :**
+
+- **Australie** (programme v9) : le site officiel est refusé par notre proxy, même après l’avoir autorisé.
+- **Nouvelle-Zélande** (programme 2025) : le site refuse le téléchargement automatique (403).
+- **Papouasie, programme Grades 3–5** : le lien renvoie une page web au lieu du PDF.
+- **Fidji** : rien d’officiel trouvé.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
@@ -378,9 +410,12 @@ Pas de programme détaillé en ligne. Le ministère et la JICA ont fait de 2017 
 5. **Données** : pictogrammes et diagrammes en bâtons.
 6. **Géométrie** : parallèles, perpendiculaires, segments, symétrie.
 7. **Problèmes atypiques** au CM (essais et ajustements, poules et lapins), **proportionnalité** dès le CP1, **meilleur prix**, **quantité par unité** (« quel marché est le plus serré ? », Japon).
-8. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
+8. **Test de positionnement** en début de classe (modèle Nouvelle-Calédonie) et **nombres dans une langue locale** (avec des locuteurs).
+9. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
 ## Pays lus
+
+**Océanie** : Nouvelle-Calédonie, Papouasie-Nouvelle-Guinée (Grade 6), Samoa. Australie, Nouvelle-Zélande : pas téléchargeables d’ici.
 
 **Amérique** : États-Unis (Common Core), Québec (aide-mémoire), Mexique (*Desafíos* 5º), Haïti (rapport). Ontario, Chili, Brésil, Illustrative Mathematics : repérés, pas téléchargeables d’ici.
 
