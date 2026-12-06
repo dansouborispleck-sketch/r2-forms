@@ -1,0 +1,62 @@
+// Pays et parcours CP1 : chaque exercice, dans chaque pays et chaque langue, a une bonne réponse parmi les choix ; parcours, erreurs, révisions.
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const C=['TG','BJ','CI','SN','CM','GH','XX'];
+// 1. génération : 7 pays × 3 langues × 78 exercices × 40 tirages
+for(const lang of ['fr','en','es']){const p=await b.newPage({viewport:{width:420,height:900}});p.on('pageerror',e=>errs.push(lang+': '+e.message));
+ await p.goto('file://'+__dirname+'/test.html?lang='+lang);await p.waitForTimeout(200);
+ const r=await p.evaluate(C=>{const bad=[],F=T.pflat('CP1');let n=0;const texts=new Set();
+  for(const c of C){const ok=T.CTRY;}
+  return{F:F.length}},C);
+ for(const c of C){await p.goto('file://'+__dirname+'/test.html?lang='+lang+'&country='+c);await p.waitForTimeout(150);
+  const res=await p.evaluate(()=>{const F=T.pflat('CP1'),bad=[],N={TG:1};let n=0,same=0;const names=(['Ama']);
+   F.forEach((e,i)=>{let prev='';for(let s=0;s<40;s++){const R=T.mkR(T.hashS('x|'+i+'|'+s));const it=T.PG[e.type](R,e.o,['Ama','Kofi','Yao']);n++;
+    const vals=it.opts.map(o=>String(o.v));if(new Set(vals).size!==vals.length)bad.push([i,e.type,'doublon',vals.join(',')]);
+    if(it.kind==='order'){if(JSON.stringify([...it.ans].map(String).sort())!==JSON.stringify(vals.slice().sort()))bad.push([i,e.type,'ordre'])}
+    else if(!vals.includes(String(it.ans)))bad.push([i,e.type,'réponse absente',it.t,it.ans,vals.join(',')]);
+    const all=it.t+' '+it.help+' '+it.why+' '+it.opts.map(o=>o.h).join(' ');if(/undefined|NaN|null|\{\d/.test(all))bad.push([i,e.type,'texte',all.slice(0,160)]);
+    if(it.opts.some(o=>typeof o.v==='number'&&o.v<0))bad.push([i,e.type,'négatif']);if(it.t===prev)same++;prev=it.t}});
+   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),ctry:T.CTRY}});
+  console.log(lang,c,res.g,'exercices :',res.n,'| erreurs :',res.nbad,JSON.stringify(res.bad),'| répétitions consécutives :',res.same,'| textes non traduits :',res.miss.length,res.miss.slice(0,8).join(' ‖ '))}
+ await p.close()}
+// 2. parcours dans l'interface (français, Togo)
+const p=await b.newPage({viewport:{width:420,height:900},deviceScaleFactor:2});p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+__dirname+'/test.html?lang=fr&country=TG');await p.waitForTimeout(200);
+await p.fill('#kname','Afi');await p.selectOption('#kgrade','CP1');await p.click('[data-act=pk_add]');
+console.log('carte :',await p.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
+await p.click('[data-act=p_open]');await p.waitForTimeout(150);await p.screenshot({path:__dirname+'/vig/t23-ex1.png'});
+console.log('écran :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,200)));
+const ans=()=>p.evaluate(()=>{const q=T.S.pi;return q.kind==='order'?q.ans.map(String):[String(q.ans)]});
+const wrong=()=>p.evaluate(()=>{const q=T.S.pi;return q.opts.map(o=>String(o.v)).find(v=>q.kind==='order'?v!==String(q.ans[0]):v!==String(q.ans))});
+const right=async()=>{for(const v of await ans())await p.click(`.popt[data-v="${v}"]`)};
+// juste du premier coup
+await right();console.log('juste :',await p.$eval('.pmsg',e=>e.innerText),'| état :',await p.evaluate(()=>JSON.stringify(T.pathSt(T.kidNow()))));
+await p.click('[data-act=p_next]');
+// une erreur, l'aide, puis juste
+const t2=await p.evaluate(()=>T.S.pi.t);await p.click(`.popt[data-v="${await wrong()}"]`);console.log('erreur 1 :',await p.$eval('.pmsg',e=>e.innerText));await p.screenshot({path:__dirname+'/vig/t23-aide.png'});
+await right();console.log('après aide :',await p.evaluate(()=>JSON.stringify(T.pathSt(T.kidNow()))));await p.click('[data-act=p_next]');
+// deux erreurs : nouvel exercice du même genre, pas d'avance
+const t3=await p.evaluate(()=>[T.S.pi.idx,T.S.pi.t]);await p.click(`.popt[data-v="${await wrong()}"]`);
+const w2=await p.evaluate(()=>{const q=T.S.pi;return q.opts.map(o=>String(o.v)).find(v=>v!==String(q.ans)&&v!==q.bad)});await p.click(`.popt[data-v="${w2}"]`);
+console.log('échec :',await p.$eval('.pmsg',e=>e.innerText),'| bouton :',await p.$eval('[data-act=p_next]',e=>e.innerText));await p.screenshot({path:__dirname+'/vig/t23-echec.png'});
+await p.click('[data-act=p_next]');console.log('variante :',t3,'→',await p.evaluate(()=>[T.S.pi.idx,T.S.pi.t]),JSON.stringify(await p.evaluate(()=>T.pathSt(T.kidNow()))));
+// avancer jusqu'au bout en notant les écrans, les révisions
+const seen=[],sigs=[];let revs=0;const shots={11:'ordre',20:'formes',27:'ajouter',45:'faire10',50:'batonnets',62:'monnaie',57:'signes',78:'fin'};
+for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t});if(!q)break;if(q.rev)revs++;seen.push(q.t);sigs.push(await p.evaluate(()=>T.S.pi.sig));
+ if(shots[q.i+1]&&!q.rev){await p.screenshot({path:__dirname+`/vig/t23-${shots[q.i+1]}.png`});delete shots[q.i+1]}
+ await right();await p.click('[data-act=p_next]')}
+await p.screenshot({path:__dirname+'/vig/t23-fin.png'});
+console.log('fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| révisions :',revs,'| exercices distincts :',new Set(sigs).size,'/',sigs.length);
+await p.click('[data-act=p_map]');await p.screenshot({path:__dirname+'/vig/t23-chemin.png',fullPage:true});
+await p.click('[data-act=p_map]');await p.click('[data-act=p_home]');console.log('accueil :',await p.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
+await p.click('[data-act=pk_open]');console.log('carnet :',await p.$eval('.skl',e=>e.innerText.replace(/\s+/g,' ').slice(0,300)));
+console.log('exemples :\n '+seen.filter((_,i)=>i%9===0).join('\n '));
+// 3. choix de la langue puis du pays, sans réglage enregistré (page réelle)
+const q=await b.newPage({viewport:{width:420,height:900},deviceScaleFactor:2});q.on('pageerror',e=>errs.push('vraie page: '+e.message));
+await q.goto('file://'+__dirname+'/../index.html');await q.waitForTimeout(200);await q.click('[data-lang=en]');await q.waitForTimeout(100);
+console.log('choix du pays :',await q.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ')));await q.screenshot({path:__dirname+'/vig/t23-pays.png'});
+await q.click('[data-ctry=GH]');await q.waitForTimeout(200);console.log('drapeau :',await q.$eval('#ctry',e=>e.getAttribute('aria-label')),'| classe proposée :',await q.$eval('#kgrade',e=>e.options[0].text));
+await q.fill('#kname','Kwame');await q.click('[data-act=pk_add]');await q.click('[data-act=p_open]');
+await q.evaluate(()=>{const st=JSON.parse(localStorage.getItem('kitoko-progress'));return 0});
+await q.reload();await q.waitForTimeout(300);await q.click('[data-lang=en]');await q.waitForTimeout(200);console.log('après rechargement :',await q.$eval('#ctry',e=>e.getAttribute('aria-label')),await q.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
+console.log('ERRS',errs);await b.close()})();

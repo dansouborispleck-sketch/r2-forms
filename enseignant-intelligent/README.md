@@ -18,6 +18,7 @@ node tests/t18.js                 # partages avec reste (objets et argent), gran
 node tests/t19.js                 # durée pas à pas (bonds de 5 minutes, frise), division décimale au centième, rappel des tâches précédentes
 node tests/t21.js                 # langues : séance complète en anglais et en espagnol (service de lecture réel, réponses en cache), textes restés en français
 node tests/t22.js                 # carnet de progrès : profil, journal, savoir-faire, autonomie, message de la semaine, défi du mois
+node tests/t23.js                 # pays et parcours CP1 : 78 exercices × 7 pays × 3 langues, erreurs, variantes, révisions
 node tests/t20.js                 # durées : trois méthodes au choix (conversion, colonnes, bonds), changement de méthode, vérification croisée, bilan
 EI_CLAUDE_KEY=... node tests/bench.js   # (variable de l’environnement)   # vrai Claude sur les énoncés de tests/bench.json
 EI_CLAUDE_KEY=... node tests/bench.js --vig   # idem + vignettes : planches PNG dans tests/vig/
@@ -38,3 +39,14 @@ cd tools && npm install && cd ..
 EI_CLAUDE_KEY=… node tools/i18n_translate.js   # traduit seulement les textes nouveaux, avec vérifications
 python3 tools/i18n_build.py                     # recopie les traductions dans index.html
 ```
+
+## Pays et parcours
+
+Après la langue, l’enfant (ou le parent) choisit son pays : Togo, Bénin, Côte d’Ivoire, Sénégal, Cameroun, Ghana ou « Autre pays ».
+Le pays fixe la monnaie (F CFA ou cedi), le nom des classes (CP1, CI, SIL, Primary 1, Class 1…) et les prénoms des histoires ;
+à l’intérieur, KITOKO garde une seule échelle CP1 → CM2. Le bouton drapeau en haut permet d’en changer.
+
+Le parcours CP1 compte 78 exercices en 13 étapes (`PATH.CP1`), débloqués un par un. Chaque exercice est tiré d’un modèle (`PG`) :
+nombres et objets changent à chaque essai, la réponse est calculée par la page. Une erreur montre une aide ; deux erreurs
+montrent la solution et proposent un autre exercice du même genre. Tous les 8 exercices réussis, une révision reprend
+un exercice plus ancien. Un exercice déjà vu par l’enfant ne revient pas.
