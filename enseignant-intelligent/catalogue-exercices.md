@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 10 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 16 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -102,22 +102,69 @@ Présents dans toutes les fiches du Sahel (Niger, Burkina), absents de KITOKO.
 
 Le Cameroun organise toute l’année par « centres d’intérêt » (la nature, le village et la ville, l’école, les métiers, les voyages, la santé, les sports, l’espace) : bonne source de contextes pour les petites histoires.
 
+## 9. Deuxième tour : RD Congo, Angola, Mozambique, Namibie, Tanzanie, Zanzibar, Sierra Leone
+
+| Source | Pays | Classes | Licence |
+|---|---|---|---|
+| [Programme national de l’enseignement primaire](https://edumedia-depot.gei.de/bitstream/handle/11163/2658/807079812_2009_A.pdf?sequence=5) (édition 2009 du programme de 2000) | RD Congo | 1re → 6e | aucune mention |
+| [Matemática, manual da 4.ª classe](https://xilonga.med.gov.ao/pdfs/livros/4classe/MAT04-LR.pdf) (MED 2021) | Angola | 4e (CM1) | © MED / Mayamba |
+| [Matemática 4ª classe, manual do professor](https://ieda.gov.mz/site/wp-content/uploads/2020/10/4aClasseMatManual.pdf) (INDE) | Mozambique | 4e (CM1) | aucune mention |
+| [Mathematics syllabus Grade 4–7](https://www.nied.edu.na/assets/documents/02Syllabuses/03SeniorPrimary/Mathematics/SPMathematicssyllabusDecember2025.pdf) (NIED) | Namibie | CE2 → 6e | aucune mention |
+| [Mathematics syllabus Standard III–VII](https://maktaba.tetea.org/study-aids/primary/Syllabus%20-%20Mathematics%20-%20S3-S7%20-%202019%20(English).pdf) (TIE 2019) | Tanzanie | CE1 → 6e | aucune mention |
+| [Mathematics syllabus, lower primary](https://moez.go.tz/dox/syllabus/math_lower_primary.pdf) | Zanzibar | CP1 → CE1 | aucune mention |
+| [Mathematics syllabuses Class 1 → JSS3](https://mbsse.gov.sl/wp-content/uploads/2021/09/3.-Mathematics-Syllabuses.pdf) (MBSSE 2020) | Sierra Leone | CP1 → 6e | cadre sous CC BY 4.0 ([policyvault](https://policyvault.africa/wp-content/uploads/2024/10/SLL77.pdf)) |
+
+Ce qui est nouveau par rapport aux sections 1 à 8 :
+
+| Exercice | Classes | Source | Schéma |
+|---|---|---|---|
+| **Coût total et monnaie rendue** : plusieurs articles (4 × 15 + 2 × 150 + 20), on paie avec un billet, combien rend-on ? | CE1 → CM1 | Mozambique, Namibie, Tanzanie | barre billet = achats + monnaie |
+| **Recettes, dépenses, budget, épargne, solde** (la famille gagne 20 000 + 25 000 + 4 000, dépense…, combien économise-t-elle ?) | CE2 → CM1 | Mozambique, Namibie (« draw up a simple budget ») | **nouveau** : tableau recettes / dépenses à compléter |
+| **Composer une somme avec des billets et des pièces** (215 = 200 + 10 + 5, ou 2 × 100 + 2 × 5 + 5 × 1) ; plusieurs façons acceptées | CP2 → CE2 | Namibie, Zanzibar | **nouveau** : billets et pièces à toucher |
+| Arrondir un prix à l’unité ou à la dizaine, estimer le total avant de calculer | CE2 → CM1 | Namibie, Sierra Leone | droite graduée (déjà là) |
+| Bénéfice, perte et **rabais en pourcentage** du prix d’achat | CM2 | Namibie, RD Congo | barre (§1) |
+| **Équations à trou** : traduire un problème par 6 × □ = 42 ou □ ÷ 4 = 9, puis trouver □ (le trou peut être à toutes les places) | CE1 → CM1 | Mozambique | **nouveau** : barre avec une case vide |
+| Soustraction avec deux nombres à retirer (678 − 234 − 112) | CE2 | Angola | pose (déjà là) |
+| **Mélanges** : prix moyen au kg d’un mélange (riz + haricots) | CM2 | RD Congo | **nouveau** : deux barres réunies |
+| **Partage inégal** : une part est le double (ou les 2/3) de l’autre | CM1, CM2 | RD Congo | barre en parts (déjà là) |
+| Partage proportionnel, règle de trois, passage à l’unité | CM1, CM2 | RD Congo | tableau de proportionnalité |
+| **Intérêt, taux, capital, durée** (durée en jours, mois ou années) | CM2 | RD Congo, Sierra Leone | barre |
+| **Intervalles** (arbres plantés le long d’une route, poteaux) | CM1, CM2 | RD Congo | **nouveau** : droite avec piquets |
+| Moyenne (notes, distance par jour, vitesse moyenne) | CM1, CM2 | RD Congo, Tanzanie | barres égalisées |
+| Fabriquer un calendrier, lire l’heure, vitesse | CE2 → CM2 | Tanzanie | horloge (déjà là) |
+| Racine carrée simple, nombres relatifs | CM2 | Tanzanie, Sierra Leone | droite graduée |
+| **Probabilités simples** (certain, possible, impossible ; échelle de 0 à 1) | CM1, CM2 | Sierra Leone | **nouveau** : ligne des chances |
+| Chiffres romains jusqu’à 1 000, nombres ordinaux jusqu’au 100e | CE2, CM1 | Angola, Mozambique, Tanzanie, RD Congo | aucun |
+| Diagrammes en lignes (après les bâtons) | CM1 | Mozambique, Namibie, Tanzanie | **nouveau** : courbe |
+| Propriétés : commutativité, associativité, distributivité ; puissances de 10 | CM1 | Angola | aucun |
+
+Contextes à reprendre pour les petites histoires : monnaie de chaque pays (kwanza, metical, dollar namibien, shilling, leone, franc congolais), marché, transport de sacs de riz, récolte de mangues.
+
 ## Ordre proposé
 
-1. **Les échanges** (CE2 → CM2) avec les schémas en barres et le tableau à compléter.
+1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
 2. **Beaucoup / peu / autant** au tout début du CP1.
 3. **Masse brute / nette / tare** et **tableau de conversion** (CM1, CM2).
-4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**.
+4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**, **équations à trou**.
 5. **Données** : pictogrammes et diagrammes en bâtons.
 6. **Géométrie** : parallèles, perpendiculaires, segments, symétrie.
 7. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
 ## Pays lus
 
-Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement).
+Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement), RD Congo, Angola (4e classe), Mozambique (4e classe), Namibie, Tanzanie, Zanzibar, Sierra Leone, Mali (objectifs par année dans le [module UNESCO](https://unesdoc.unesco.org/ark:/48223/pf0000243970)).
 
-## Pays encore à lire
+## Pays sans programme lisible en ligne
 
-- **Programme introuvable en ligne jusqu’ici** : Togo (seulement des manuels sur des sites de partage), Mali, Guinée, Madagascar, RD Congo (programme de 2000 seulement), Nigeria, Maroc, Tunisie, Algérie (programmes en arabe).
-- **Pas encore cherchés** : Tchad, Centrafrique, Congo, Gabon, Burundi, Comores, Djibouti (guide 1re année repéré, lien cassé), Mauritanie, Kenya, Tanzanie, Ouganda, Zambie, Malawi, Zimbabwe, Éthiopie, Égypte, Liberia, Sierra Leone, Gambie, Guinée-Bissau, Cap-Vert, Angola, Mozambique, Namibie, Botswana, Lesotho, Eswatini, Soudan, Soudan du Sud, Somalie, Érythrée, Libye, Maurice, Seychelles, Sao Tomé, Guinée équatoriale.
-- Afrique du Sud (cahiers d’exercices du ministère, CC BY-NC-ND pour certains : réutilisation telle quelle interdite en version modifiée).
+Recherché, rien d’officiel et lisible trouvé :
+
+- **Afrique centrale** : Tchad, Centrafrique, Congo, Gabon, Burundi, Guinée équatoriale, Sao Tomé.
+- **Afrique de l’Ouest** : Togo et Guinée (manuels seulement sur des sites de partage), Gambie, Guinée-Bissau, Cap-Vert, Liberia (volume maths non confirmé), Nigeria (le seul document NERDC est un scan sans texte), Mauritanie (seulement des olympiades de collège).
+- **Maghreb et Égypte** : Maroc, Algérie, Tunisie, Libye (rien d’officiel ; ce qu’on trouve est en arabe sur des sites de partage) ; Égypte (le seul lien officiel était un cahier d’anglais).
+- **Afrique de l’Est** : Ouganda (le document P6 trouvé est celui des arts), Éthiopie, Soudan, Soudan du Sud, Somalie, Érythrée, Malawi.
+- **Afrique australe et îles** : Zambie (site trop lent, téléchargement impossible), Zimbabwe, Botswana (programme cité mais pas en ligne), Lesotho, Eswatini, Madagascar, Maurice et Comores (manuels sur des sites de partage seulement), Seychelles.
+- **Kenya** : les programmes KICD Grade 4–6 sont indiqués sur le site officiel, mais le serveur refuse le téléchargement automatique (erreur 404).
+- **Djibouti** : guides du CRIPEN repérés, liens cassés.
+- **Afrique du Sud** : programme CAPS [Grade 4–6](https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20IP%20%20MATHEMATICS%20GR%204-6%20web.pdf) disponible ; pas encore lu en détail.
+
+Bilan : les 16 pays lus couvrent les trois grandes traditions (francophone, anglophone, lusophone). Les types d’exercices se répètent beaucoup d’un pays à l’autre ; les nouveautés du deuxième tour sont surtout la monnaie (rendre, budget, composer une somme) et quelques problèmes classiques du CM2 congolais.
