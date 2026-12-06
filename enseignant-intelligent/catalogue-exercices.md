@@ -1,6 +1,6 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026), complété le même jour : 17 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 17 pays d’Afrique et 4 pays d’Europe lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
@@ -185,19 +185,97 @@ Autres points du CAPS absents de KITOKO :
 
 Le CAPS insiste sur deux principes qui rejoignent KITOKO : poser chaque problème sous **plusieurs formes** (l’inconnue change de place), et **accepter les méthodes différentes** des élèves.
 
+## 11. Europe : France, Angleterre, Belgique, Espagne
+
+| Source | Pays | Classes | Licence |
+|---|---|---|---|
+| [Programme de mathématiques du cycle 2](https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf) (arrêté du 22 octobre 2024) | France | CP → CE2 | texte officiel (arrêté) |
+| [La résolution de problèmes mathématiques au cours moyen](https://eduscol.education.fr/document/32206/download) (guide Éduscol) | France | CM1, CM2 | © ministère, à vérifier avant reprise telle quelle |
+| Fiches d’intervention des évaluations nationales [début CE2](https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutce2mathematiquesficheinterventionresoudreproblemesnombresentierscalculs-129520.pdf) et [début CM1](https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionresoudreproblemes-129517.pdf) | France | CE2, CM1 | idem |
+| [Mathematics guidance: key stages 1 and 2](https://assets.publishing.service.gov.uk/media/6140b7008fa8f503ba3dc8d1/Maths_guidance_KS_1_and_2.pdf) (DfE 2020) | Angleterre | Year 1 → 6 (CP → 6e) | **Open Government Licence v3.0** : réutilisable tel quel en citant la source |
+| [Référentiel de mathématiques, tronc commun](https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf) | Belgique (FWB) | P1 → S3 | texte officiel (annexe d’arrêté) |
+| [Real Decreto 157/2022, enseñanzas mínimas de Primaria](https://www.boe.es/boe/dias/2022/03/02/pdfs/BOE-A-2022-3296.pdf) | Espagne | 1º → 6º | texte officiel (BOE) |
+
+Suisse romande : le plan d’études (PER) n’existe que sous forme de portail interactif ([portail.ciip.ch](https://portail.ciip.ch/)), sans document à télécharger ; les moyens d’enseignement sont réservés aux enseignants.
+
+**Ce que l’Europe apporte de plus que l’Afrique.** Les programmes africains disent *quoi* enseigner ; la France et l’Angleterre disent aussi *comment représenter* chaque type de problème. C’est exactement ce qu’il faut pour les schémas de KITOKO.
+
+### Classement des problèmes (France, programme 2024 et guide CM)
+
+| Type | Exemple du programme (réécrit) | Classe | Schéma officiel | Dans KITOKO ? |
+|---|---|---|---|---|
+| Parties-tout en une étape | 227 billes dans deux coffres, 113 dans le vert, combien dans le rouge ? | CP → CE2 | barre : le tout au-dessus, les parties dessous | oui |
+| Transformation **traitée comme parties-tout**, inconnue au début | J’ai distribué 56 images, il m’en reste 217 : combien au début ? | CP → CE2 | barre, ou **déplacement sur un axe non chronologique** (on va à droite quand ça augmente) | **non** (inconnue au début) |
+| Comparaison additive (2 des 3 nombres connus : chaque quantité, l’écart) | Lucie a 75 billes de plus que Léo qui en a 188. | CE1, CE2 | **deux barres superposées**, l’écart marqué | en partie |
+| Comparaison **en deux étapes** (… combien en tout ?) | idem, puis le total | CE2 | deux barres + accolade totale | **non** |
+| Deux étapes avec monnaie rendue | tarte 17 € + gâteau 26 €, billet de 50 € | CE1 | **un schéma par étape** | **non** (cf. §1, §9) |
+| Multiplicatif, valeur du tout | 8 paquets de 7 biscuits | CP → CE2 | croix groupées, puis barre de 8 cases « 7 » | oui |
+| Partage : nombre de parts | 60 élèves, équipes de 5 | CP → CE2 | croix entourées, puis barre | oui |
+| Partage : valeur d’une part | 6 dictionnaires pour 72 € | CE2 | barre de 6 cases « ? » | oui |
+| Mixte en 2 ou 3 étapes | 4 tables de 6 et 7 tables de 4 | CE2 | — | en partie |
+| **Comparaison multiplicative** (« fois plus », « fois moins », parfois une division) | trottinette 4 fois plus chère qu’un casque à 32 € ; largeur 4 fois plus courte | CE2 → CM2 | deux barres, l’une en 4 copies de l’autre | **non** |
+| **Produit cartésien** | 3 pantalons × 7 tee-shirts : combien de tenues ? | CE2 | **tableau à double entrée**, puis **arbre** | **non** |
+| Proportionnalité (guide CM : additivité, coefficient, passage à l’unité, règle de trois) | — | CM1, CM2 | tableau de proportionnalité | en partie |
+| Énoncés **piège** : le mot « plus » alors qu’il faut soustraire | Elsa a 6 € de plus que Noé, elle a 15,30 € : combien a Noé ? | CE1 → CM2 | deux barres | **à ajouter exprès** |
+
+**Problèmes atypiques du cours moyen** (guide CM), quatre familles à enseigner :
+
+1. **Algébriques** : 162 billes, 3 fois plus de rouges que de vertes, 7 vertes de moins que de bleues ; ou 40 têtes et 114 pattes (poules et lapins). Méthodes acceptées : **essais et ajustements**, **schéma en barres**, raisonnement à partir d’une hypothèse. → nouvelle méthode « J’essaie et j’ajuste » pour KITOKO.
+2. **Dénombrement** (tableau, arbre).
+3. **Préparer aux algorithmes** (suivre un programme de calcul, une suite d’instructions).
+4. **Optimisation** (le moins cher, le moins de trajets).
+
+Le programme français demande **au moins 10 problèmes par semaine**, dont des problèmes oraux très courts : bon rythme pour le mode « défi du jour ».
+
+Il demande aussi de vérifier la vraisemblance (« le nombre trouvé est plus grand que le total, est-ce possible ? ») : à ajouter dans l’aide de KITOKO après une réponse fausse.
+
+### Angleterre (Open Government Licence : réutilisable tel quel)
+
+Six fils par année (nombres et numération, faits numériques, addition-soustraction, multiplication-division, fractions, géométrie), chacun avec représentations et **exemples de questions d’évaluation**. Nouveau pour KITOKO :
+
+| Exercice | Classe | Représentation |
+|---|---|---|
+| Composer / décomposer les nombres jusqu’à 10, puis passer la dizaine (8 + 5 = 8 + 2 + 3) | CP, CE1 | **cadre à dix cases**, parties-tout |
+| Compléments à 100 (65 + ? = 100) | CE2 | droite graduée, carrés de 100 |
+| **Lire une graduation** de 2 en 2, 4 en 4, 5 en 5 ou 10 en 10 (règle, balance, verre doseur) | CE2 → CM2 | **nouveau** : graduations à lire |
+| **Faits numériques mis à l’échelle** : 3 × 4 = 12 donc 30 × 4 = 120, 0,3 × 4 = 1,2 | CE2 → CM2 | tableau de Gattegno |
+| **Jouer avec la relation** : si 7 + 5 = 12, alors 12 − 5 = ? ; si 6 × 4 = 24, alors 24 ÷ 6 = ? | CE2, CM1 | barre |
+| Division avec reste selon le contexte (arrondir au-dessus ou au-dessous) | CM1 | paquets (cf. §10 CAPS) |
+| **Problèmes à deux inconnues** (somme et différence ; somme et rapport) | CM2 | barres |
+| Rapports (3 rouges pour 2 bleues) | CM2 | barres en parts |
+
+### Belgique (FWB)
+
+- La **proportionnalité dès la 1re primaire** (recettes, situations vécues), puis **graphe fléché** et tableau, puis coefficient. → un fil « proportionnalité » de CP1 à CM2 dans KITOKO, pas seulement en CM.
+- **Comparer des offres** avec pourcentages (laquelle est la moins chère ?).
+- Distance réelle à partir d’une **carte et de son échelle** (CM1, CM2).
+- Beaucoup de grandeurs : durées, horaires, calendrier ; agrandissements et réductions.
+
+### Espagne
+
+- **Éducation financière** au 3e cycle : **meilleur prix, rapport qualité / prix**, intérêts, soldes.
+- Situations **proportionnelles et non proportionnelles** à distinguer (l’âge d’un enfant et sa taille ne sont pas proportionnels).
+- **Signes = et ≠**, l’égalité comme équivalence (7 + 5 = 4 + ?).
+- Algorithmes simples (suivre, modifier une suite d’instructions), dès le 1er cycle.
+- Probabilité intuitive (plus probable / moins probable) dès le 2e cycle.
+- « Sens socio-affectif » : gérer ses émotions face aux maths, **voir l’erreur comme une occasion d’apprendre** : rejoint le ton bienveillant de KITOKO.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE1 → CM2) : coût total et monnaie rendue, recettes / dépenses / budget, PA / F / PR / PV, bénéfice / perte, avec les schémas en barres et le tableau à compléter.
-2. **Beaucoup / peu / autant** au tout début du CP1, et **les types de problèmes du CAPS** qui manquent (inconnue au début, boîtes nécessaires, partage qui donne des fractions, partage proportionnel, tableau de fonction).
+2. **Beaucoup / peu / autant** au tout début du CP1, et **les types de problèmes qui manquent** (CAPS et programme français 2024 : comparaison avec deux barres, « fois plus / fois moins », produit cartésien, énoncés piège, inconnue au début, boîtes nécessaires, partage qui donne des fractions, partage proportionnel, tableau de fonction).
 3. **Masse brute / nette / tare** et **tableau de conversion** (CM1, CM2).
 4. **Preuve par 9**, **quadruple / quart**, **0 intercalaire**, **équations à trou**.
 5. **Données** : pictogrammes et diagrammes en bâtons.
 6. **Géométrie** : parallèles, perpendiculaires, segments, symétrie.
-7. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
+7. **Problèmes atypiques** au CM (essais et ajustements, poules et lapins), **proportionnalité** dès le CP1, **meilleur prix**.
+8. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
 ## Pays lus
 
-Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement), RD Congo, Angola (4e classe), Mozambique (4e classe), Namibie, Tanzanie, Zanzibar, Sierra Leone, Afrique du Sud (CAPS Grade 1–6), Mali (objectifs par année dans le [module UNESCO](https://unesdoc.unesco.org/ark:/48223/pf0000243970)).
+**Europe** : France (cycle 2 et cours moyen), Angleterre, Belgique francophone, Espagne. Suisse romande : pas de document téléchargeable.
+
+**Afrique** : Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement), RD Congo, Angola (4e classe), Mozambique (4e classe), Namibie, Tanzanie, Zanzibar, Sierra Leone, Afrique du Sud (CAPS Grade 1–6), Mali (objectifs par année dans le [module UNESCO](https://unesdoc.unesco.org/ark:/48223/pf0000243970)).
 
 ## Pays sans programme lisible en ligne
 
