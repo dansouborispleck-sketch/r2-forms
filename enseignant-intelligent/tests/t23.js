@@ -16,7 +16,7 @@ for(const lang of ['fr','en','es']){const p=await b.newPage({viewport:{width:420
     else if(!vals.includes(String(it.ans)))bad.push([i,e.type,'réponse absente',it.t,it.ans,vals.join(',')]);
     const all=it.t+' '+it.help+' '+it.why+' '+it.opts.map(o=>o.h).join(' ');if(/undefined|NaN|null|\{\d/.test(all))bad.push([i,e.type,'texte',all.slice(0,160)]);
     if(it.opts.some(o=>typeof o.v==='number'&&o.v<0))bad.push([i,e.type,'négatif']);if(it.t===prev)same++;prev=it.t}});
-   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),g2:T.gradeLocal('CP2')+' '+T.gradeLocal('CE1'),ctry:T.CTRY,w:[7,17,21,44,71,80,91,99,100,101,200,345,580,999,1000].map(T.numW3).join(' / ')}});
+   return{n,bad:bad.slice(0,6),nbad:bad.length,same,miss:[...T.MISS],g:T.gradeLocal('CP1'),g2:T.gradeLocal('CP2')+' '+T.gradeLocal('CE1')+' '+T.gradeLocal('CE2'),ctry:T.CTRY,w:[71,80,91,101,200,345,580,1000,1001,2000,2071,4580,9999].map(T.numW4).join(' / ')}});
   console.log(lang,c,res.g,res.g2,'exercices :',res.n,'| erreurs :',res.nbad,JSON.stringify(res.bad),'| répétitions consécutives :',res.same,'| textes non traduits :',res.miss.length,c==='TG'?res.w:'',res.miss.slice(0,8).join(' ‖ '))}
  await p.close()}
 // 2. parcours dans l'interface (français, Togo)
@@ -61,6 +61,12 @@ for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.
  await right();await p.click('[data-act=p_next]')}
 console.log('CE1 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| exercices distincts :',new Set(sigs3).size,'/',sigs3.length);
 console.log('exemples CE1 :\n '+seen3.filter((_,i)=>i%6===0).join('\n '));
+await p.click('[data-act=p_grade]');const seen4=[],sigs4=[];const shots4={1:'ce2-lire',3:'ce2-compose',9:'ce2-arrondi',15:'ce2-add',28:'ce2-mul22',32:'ce2-div',38:'ce2-frac',43:'ce2-perim',49:'ce2-duree',61:'ce2-achats',67:'ce2-etapes'};
+for(let k=0;k<200;k++){const q=await p.evaluate(()=>T.S.pi&&{i:T.S.pi.idx,rev:T.S.pi.rev,t:T.S.pi.t,sig:T.S.pi.sig});if(!q)break;seen4.push(q.t);sigs4.push(q.sig);
+ if(shots4[q.i+1]&&!q.rev){await p.screenshot({path:__dirname+`/vig/t23-${shots4[q.i+1]}.png`});delete shots4[q.i+1]}
+ await right();await p.click('[data-act=p_next]')}
+console.log('CE2 fini :',await p.$eval('#stage',e=>e.innerText.replace(/\s+/g,' ').slice(0,160)),'| exercices distincts :',new Set(sigs4).size,'/',sigs4.length);
+console.log('exemples CE2 :\n '+seen4.filter((_,i)=>i%6===0).join('\n '));
 await p.click('[data-act=p_map]');
 await p.click('[data-act=p_map]');await p.click('[data-act=p_home]');console.log('accueil :',await p.$eval('.kidc',e=>e.innerText.replace(/\s+/g,' ')));
 await p.click('[data-act=pk_open]');console.log('carnet :',await p.$eval('.skl',e=>e.innerText.replace(/\s+/g,' ').slice(0,300)));
