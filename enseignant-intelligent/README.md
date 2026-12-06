@@ -103,6 +103,17 @@ pointillé). L’enfant choisit l’opération, puis sa méthode (étape par ét
 enchaîne deux étapes : le prix de revient, puis le bénéfice. Ces idées viennent du catalogue `catalogue-exercices.md`
 (programmes d’Afrique de l’Ouest et Centrale, « problèmes d’échanges »). Le tableau à compléter (prix d’achat, frais, prix de revient) reste à faire.
 
+Problèmes de toutes les sortes (une section à la fin du CP1 et du CP2, avant « Tout revoir » du CE1 au CM2), vérifiés sur la grille
+des types de problèmes du Common Core (voir `catalogue-exercices.md`, §13) :
+`chg` (on connaît la fin : on cherche ce qui a été donné ou le début ; « il en reste…, combien au début ? » se résout par une addition),
+`cmpA` (comparaison avec deux barres : l’écart, le plus grand ou le plus petit ; avec `trap`, l’énoncé dit « moins » quand il faut
+ajouter, ou « plus » quand il faut enlever), `cmpM` (« fois plus cher », « fois moins cher », « combien de fois »), `cart` (chemises
+et pantalons : toutes les tenues, dans un tableau), `boxN` (combien de boîtes pour tout ranger : une boîte de plus pour le reste),
+`fracShare` (partager des galettes : chaque enfant reçoit p/k), `propShare` (partage « fois plus », puis partage selon la mise),
+`fnTab` (la machine à nombres : trouver la règle, puis le nombre qui sort ou qui est entré), `both` (toutes les façons de ranger
+n objets dans deux paniers). Au CP1, la section 2 devient « Beaucoup, peu, autant » (`lots` : beaucoup / peu sans compter,
+autant en reliant un à un).
+
 Test de positionnement (« Trouver où commencer », sur la carte de l’enfant et sur la carte du chemin) : il commence une classe
 en dessous de celle de l’enfant et pose 6 questions par classe, une dans les sections 2, 4, 6, 8, 10 et 12, sans aide, avec
 un bouton « Je ne sais pas ». 5 bonnes réponses ou plus : on monte d’une classe (au plus une classe au-dessus de la sienne) ;
