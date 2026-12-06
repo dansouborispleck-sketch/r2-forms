@@ -1,12 +1,16 @@
 # Catalogue des exercices trouvés en ligne — ce qui manque à KITOKO
 
-Premier passage (6 décembre 2026). Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
+Premier passage (6 décembre 2026), complété le même jour : 10 pays lus. Sources lues en entier, puis comparées aux parcours CP1 → CM2 de KITOKO.
 
 | Source | Pays | Classes | Licence |
 |---|---|---|---|
 | Fiches de leçons de mathématiques, 1er trimestre (MENA + JICA), [CE1](https://apprendre.auf.org/wp-content/uploads/2021/08/Fiches-CE1-1er-trimestre-VF_Maths.pdf), [CE2](https://apprendre.auf.org/wp-content/uploads/2021/08/Fiches-CE2-1er-trimestre-VF_Maths.pdf), [CM1](https://apprendre.auf.org/wp-content/uploads/2021/08/Fiches-CM1-1er-trimestre-VF_maths.pdf), [CM2](https://apprendre.auf.org/wp-content/uploads/2021/08/Fiches-CM2-1er-trimestre-VF_maths.pdf) | Niger | CE1 → CM2 | aucune mention : on reprend les situations, réécrites |
 | [Fiches pédagogiques d’arithmétique CE2](https://www.fasoeducation.bf/espace_enseignants/fiches_api/ce2/arithmetique/fiches_api_arithmetique_ce2.pdf) (ministère, 1re édition) | Burkina Faso | CE2 | aucune mention : réécrites |
 | Programme éducatif CE2 (recueil AUF) | Côte d’Ivoire | CE2, CM | aucune mention |
+| Guides pédagogiques du curriculum de l’éducation de base, [étape 1 CI-CP](https://lecouloirdusavoir.com/Guide%20p%C3%A9dagogique_%C3%A9tape%201.pdf), [étape 2 CE1-CE2](https://lecouloirdusavoir.com/Guide%20p%C3%A9dagogique_%C3%A9tape%202.pdf), [étape 3 CM1-CM2](https://lecouloirdusavoir.com/Guide%20p%C3%A9dagogique_%C3%A9tape%203.pdf) | Sénégal | CI → CM2 | aucune mention (copie non officielle du guide du ministère) |
+| [Guide de l’enseignant, mathématiques CI](https://infre-benin.org/repertoire-download.html?file=files%2FINFRE%2Fbiblio%2FGUIDE+MATHEMATIQUES+CI.pdf) (INFRE) | Bénin | CI | aucune mention |
+| Curriculum de l’enseignement primaire francophone, [SIL-CP](https://champions-edicef-cle.com/fichiers/Curriculum-SIL-CP.pdf), [CE](https://champions-edicef-cle.com/fichiers/Curriculum-CE.pdf), [CM](https://champions-edicef-cle.com/fichiers/Curriculum-CM.pdf) (MINEDUB 2018) | Cameroun | SIL → CM2 | aucune mention |
+| [Mathematics scheme of work P6](https://elearning.reb.rw/pluginfile.php/179852/mod_resource/content/1/P6%20Mathematics%20Scheme%20of%20work%20..pdf) (REB) | Rwanda | P6 | © REB, tous droits réservés |
 | Mathematics Curriculum [B1–B3](https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B1-B3-2.pdf), [B4–B6](https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6-1.pdf) | Ghana | B1 → B6 | © NaCCA 2019 : programme suivi, exemples réécrits |
 
 Chaque exercice repris est réécrit dans les modèles de KITOKO : nombres tirés au hasard, réponse calculée par le programme, schéma dessiné par le code, traduction FR/EN/ES, adapté au pays.
@@ -79,6 +83,25 @@ Présents dans toutes les fiches du Sahel (Niger, Burkina), absents de KITOKO.
 |---|---|
 | Beaucoup / peu ; autant / plus / moins | tas d’objets (essai validé : `beaucoup-peu.png`) |
 
+## 8. Ajouts venus du Sénégal, du Bénin, du Cameroun et du Rwanda
+
+| Exercice | Classes | Source | Schéma |
+|---|---|---|---|
+| Situations d’intégration longues avec tableau de données (ex. une famille commande de la viande pour la Tabaski / Tamxarit : quantités par famille, prix au kg, total) | CE2 → CM2 | Sénégal | **nouveau** : tableau de données lu par l’enfant |
+| Économiser chaque année pour acheter quelque chose ; choisir ce qu’on peut acheter, trouver ce qui manque | CM1, CM2 | Sénégal, Rwanda | barre (déjà là) |
+| Calcul mental : ajouter ou retirer 9, 11, 99 (« +10 − 1 ») | CE1 → CM2 | Sénégal, Niger | droite des bonds (déjà là) |
+| Caractères de divisibilité par 2, 5, 3 et 9 | CM1, CM2 | Sénégal, Niger | aucun |
+| Tableau des classes (millions, mille, unités) à remplir | CM1, CM2 | Sénégal | **nouveau** : tableau de numération |
+| Se situer dans l’espace : devant / derrière, gauche / droite, avant / après | CI, CP1 | Bénin | **nouveau** : scène simple, toucher l’objet |
+| Trier et regrouper des objets selon une propriété (couleur, forme) | CI, CP1 | Bénin | **nouveau** : objets à ranger dans deux boîtes |
+| Beaucoup / peu (sous forme de jeux) | CI | Bénin | déjà dessiné (essai) |
+| Statistiques et graphiques dans des problèmes de la vie courante | CM1, CM2 | Cameroun | diagramme en bâtons (nouveau, voir §6) |
+| Intérêt simple, épargne | P6 (CM2) | Rwanda | barre |
+| Rapports (ratios) et pourcentages | P6 | Rwanda | barre (déjà là) |
+| Polygones réguliers, orientation (points cardinaux) | P6 | Rwanda | **nouveau** : boussole |
+
+Le Cameroun organise toute l’année par « centres d’intérêt » (la nature, le village et la ville, l’école, les métiers, les voyages, la santé, les sports, l’espace) : bonne source de contextes pour les petites histoires.
+
 ## Ordre proposé
 
 1. **Les échanges** (CE2 → CM2) avec les schémas en barres et le tableau à compléter.
@@ -89,6 +112,12 @@ Présents dans toutes les fiches du Sahel (Niger, Burkina), absents de KITOKO.
 6. **Géométrie** : parallèles, perpendiculaires, segments, symétrie.
 7. Le reste, pays par pays (chiffres romains et nombres relatifs pour le Ghana…).
 
+## Pays lus
+
+Niger, Burkina Faso, Côte d’Ivoire, Ghana, Sénégal, Bénin (CI seulement), Cameroun, Rwanda (P6 seulement).
+
 ## Pays encore à lire
 
-Sénégal (curriculum de l’éducation de base, CI → CM2), Bénin, Togo, Cameroun (SIL → CM2), Mali, Guinée, RD Congo, Madagascar, Nigeria, Kenya, Afrique du Sud (cahiers d’exercices du ministère, CC BY-NC-ND pour certains : réutilisation telle quelle interdite en version modifiée).
+- **Programme introuvable en ligne jusqu’ici** : Togo (seulement des manuels sur des sites de partage), Mali, Guinée, Madagascar, RD Congo (programme de 2000 seulement), Nigeria, Maroc, Tunisie, Algérie (programmes en arabe).
+- **Pas encore cherchés** : Tchad, Centrafrique, Congo, Gabon, Burundi, Comores, Djibouti (guide 1re année repéré, lien cassé), Mauritanie, Kenya, Tanzanie, Ouganda, Zambie, Malawi, Zimbabwe, Éthiopie, Égypte, Liberia, Sierra Leone, Gambie, Guinée-Bissau, Cap-Vert, Angola, Mozambique, Namibie, Botswana, Lesotho, Eswatini, Soudan, Soudan du Sud, Somalie, Érythrée, Libye, Maurice, Seychelles, Sao Tomé, Guinée équatoriale.
+- Afrique du Sud (cahiers d’exercices du ministère, CC BY-NC-ND pour certains : réutilisation telle quelle interdite en version modifiée).
