@@ -68,7 +68,9 @@ réponse parmi trois propositions, il fait le calcul. Pour un problème, il choi
 des groupes égaux, partager). Puis il choisit sa méthode, jamais imposée, et peut en changer : manipuler les objets (compter
 en touchant, mettre ensemble, donner, remplir la boîte, faire des paquets de 10, distribuer dans les assiettes, compter les pièces),
 avancer sur la droite des nombres (bonds d’un pas au CP1 ; bonds de 10 puis passage par la dizaine au CP2), poser l’opération
-chiffre par chiffre avec les retenues (le même moteur que l’autre module), ajouter groupe après groupe, ou calculer de tête.
+chiffre par chiffre avec les retenues (le même moteur que l’autre module), ou ajouter groupe après groupe. Il n’y a pas de méthode « Je calcule dans ma tête » : l’enfant fait toujours le calcul
+d’une façon qu’on voit (une seule case réponse reste quand il n’y a qu’une méthode, et les façons de compter qui ont leur propre nom,
+comme « Je compte avec les yeux », restent ; filtre posé sur `PG` juste avant `PFLAT`).
 Après une manipulation, il écrit le calcul qui correspond à ce qu’il a fait ; la page vérifie chaque étape. Les indices viennent
 un par un ; « Montre-moi » fait l’étape à sa place, et l’exercice compte alors comme fait avec aide (un autre du même genre suit).
 Les exercices de reconnaissance (lire un nombre entendu, comparer, ranger, formes, longueurs, heure) restent à choix.
@@ -99,7 +101,7 @@ Les échanges (une section au CE2, au CM1 et au CM2, avant « Tout revoir » ; m
 prix d’achat + frais = prix de revient ; prix de vente − prix de revient = bénéfice ; prix de revient − prix de vente = perte ;
 gains = dépenses + économies. Chaque modèle cherche tour à tour chacune des quantités (k : `PR`, `PA`, `F`, `B`, `PV`, `P`, `E`, `D`, `G`).
 Un schéma en barre accompagne l’énoncé (la quantité cherchée en jaune), et deux barres pour le bénéfice et la perte (l’écart en
-pointillé). L’enfant choisit l’opération, puis sa méthode (étape par étape avec le schéma, poser, de tête). Au CM1 et au CM2, `echChain`
+pointillé). L’enfant choisit l’opération, puis sa méthode (étape par étape avec le schéma, ou poser l’opération). Au CM1 et au CM2, `echChain`
 enchaîne deux étapes : le prix de revient, puis le bénéfice. Ces idées viennent du catalogue `catalogue-exercices.md`
 (programmes d’Afrique de l’Ouest et Centrale, « problèmes d’échanges »). Le tableau à compléter (prix d’achat, frais, prix de revient) reste à faire.
 

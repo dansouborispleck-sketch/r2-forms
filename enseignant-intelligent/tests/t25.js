@@ -43,7 +43,7 @@ console.log('exercices résolus :',n);
 console.log('décimaux :',await p.evaluate(()=>['12,5','12.50','12,50','1 234,5','1,234.5','12,345','12,3,4','abc'].map(v=>v+'→'+T.lvVal(v,100)).join(' ')));
 // erreurs, indices, mauvaise opération, « Montre-moi »
 await load('subP',{max:10},7);await p.click('[data-act=lv_op][data-o="+"]');let s=await st();console.log('mauvaise opération :',s.lv.msg);
-await p.click('[data-act=lv_op][data-o="-"]');await p.click('[data-act=lv_m][data-m=tete]');await p.fill('[data-lv=t]','99');await p.click('[data-act=lv_ok]');s=await st();console.log('erreur 1 :',s.lv.msg);
+await p.click('[data-act=lv_op][data-o="-"]');await p.evaluate(()=>{T.lvStart(T.S.pi,'tete');T.render()});await p.fill('[data-lv=t]','99');await p.click('[data-act=lv_ok]');s=await st();console.log('erreur 1 :',s.lv.msg);
 await p.fill('[data-lv=t]','98');await p.click('[data-act=lv_ok]');s=await st();console.log('erreur 2 :',s.lv.msg,'| aide visible :',await p.$$eval('.pvis',e=>e.length));
 await p.click('[data-act=lv_back]');await p.click('[data-act=lv_m][data-m=obj]');s=await st();console.log('autre méthode :',s.lv.meth,s.lv.w.kind);
 await p.click('[data-act=lv_hint]');s=await st();console.log('indice :',s.lv.msg);

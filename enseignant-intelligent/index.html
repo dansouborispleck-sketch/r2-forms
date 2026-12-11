@@ -1972,6 +1972,8 @@ both:(R,o,N)=>{const n=R.i(o.lo||3,o.hi||5),A=R.p(N),b=R.p(POBJ()),V=i=>i<1||i>=
   L:{meths:['stp','tete'],lab:{stp:$t`Je cherche toutes les façons, une par une`},stp:{S,vis:kk=>V(kk+1)},unit:''}}}
 });
 SKILLS.push(['types',$t`Problèmes de toutes les sortes`]);
+/* no « Je calcule dans ma tête » among the methods: the child always does the calculation in a way that shows. A lone answer box (one method only) and the counting ways with their own name stay. */
+Object.keys(PG).forEach(k=>{const f=PG[k];PG[k]=(...a)=>{const it=f(...a),L=it&&it.L;if(L&&L.meths&&L.meths.length>1&&!(L.lab&&L.lab.tete))L.meths=L.meths.filter(m=>m!=='tete');return it}});
 const PFLAT={};const pflat=g=>PFLAT[g]=PFLAT[g]||PATH[g].flatMap(([sec,L],si)=>L.map(e=>({sec,si,type:e[0],o:e[1]})));
 const REVN=8;
 /* the path a child follows: the one chosen, else her class, else the highest one ready below it */
