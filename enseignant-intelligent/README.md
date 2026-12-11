@@ -138,3 +138,9 @@ d’interrogation. Chaque billet ou objet est dessiné par KITOKO (`aSplit` : bi
 12 objets, des paquets de 10), donc ce que l’enfant compte est toujours exact, et la réponse n’est jamais montrée.
 Une réplique déjà jouée s’affiche dans son état final (toucher un personnage ne rejoue pas l’animation) ; « animations réduites »
 du téléphone respecté. Les histoires générales gardent les images dessinées par Claude.
+
+## Relecture des exercices par ChatGPT
+
+Aucun nouvel exercice ne passe en publication sans relecture pédagogique, validation des résultats mathématiques et décision
+humaine documentée. ChatGPT relit (fiche à six critères), Claude examine et corrige, le porteur du projet décide.
+Tout est archivé dans `chatgpt/` (voir `chatgpt/PROTOCOLE.md`). ChatGPT n'intervient jamais pendant le jeu de l'enfant.
