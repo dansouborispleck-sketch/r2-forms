@@ -55,6 +55,17 @@ h3{font:800 21px/1.2 'Baloo 2',sans-serif;margin:0 0 8px}
 .mouth{opacity:0;transform-box:fill-box;transform-origin:center}
 .saying .talk .mouth{opacity:1;animation:mo .22s ease-in-out infinite alternate}
 @keyframes mo{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}.chr+.chr .eye{animation-delay:1.9s}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.anim .ain{animation:ain .7s cubic-bezier(.3,.7,.4,1) both}@keyframes ain{from{transform:translate(var(--fx),var(--fy)) scale(.7);opacity:0}20%{opacity:1}to{transform:none;opacity:1}}
+.anim .hl rect,.anim .hl circle{stroke:#f2c230;stroke-width:3}
+.anim .afade{animation:afade .5s both}@keyframes afade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.anim .walkin{animation:walkin 1.7s ease-out both}.anim .walkin .bd{animation:hop .28s ease-in-out 6 alternate}@keyframes walkin{from{transform:translateX(var(--wx))}to{transform:none}}@keyframes hop{to{transform:translateY(-7px)}}
+.anim .flyin{animation:flyin 1.4s ease-out both}@keyframes flyin{from{transform:translate(-200px,-80px)}to{transform:none}}
+.anim .stepf{animation:stepf 1.6s ease-in-out both}@keyframes stepf{45%{transform:translateX(24px)}100%{transform:none}}
+.anim:not(.done) .talk .arm{animation:wave .45s ease-in-out 4 alternate;transform-origin:30px -114px}@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(-58deg)}}
+.anim:not(.done) .talk .mouth{opacity:1;animation:mo .22s ease-in-out 12 alternate}
+.anim.done :is(.ain,.afade,.walkin,.flyin,.stepf),.anim.done .walkin .bd{animation:none!important}
+@media(prefers-reduced-motion:reduce){.anim :is(.ain,.afade,.walkin,.flyin,.stepf,.arm,.eye),.anim .walkin .bd{animation:none!important}}
 .saying .talk .bd,.saying .talkv{animation:tb .34s ease-in-out infinite alternate}
 @keyframes tb{to{transform:translateY(-4px)}}
 .spk.need{animation:need 1s ease-in-out infinite;box-shadow:0 0 0 0 #ffc21a}
@@ -1212,9 +1223,9 @@ else body=`<rect x="-16" y="-62" width="13" height="62" rx="5" fill="${skin}"/><
 const torso=f&&!c.adult?`<path d="M-24-118Q0-124 24-118L32-40H-32Z" fill="${sh}"/>`:`<path d="M-26-58Q-29-118 0-122Q29-118 26-58Z" fill="${sh}"/>`;
 const hair=f?(c.adult?`<path d="M-24-160Q-26-196 0-200Q26-196 24-160Q12-172 0-171Q-12-172-24-160Z" fill="${wr}"/><path d="M8-196q16-10 18 6q-10-2-18-6z" fill="#b5452a"/>`:`<circle cx="-15" cy="-172" r="9" fill="#1b1410"/><circle cx="15" cy="-172" r="9" fill="#1b1410"/><path d="M-22-156Q-21-177 0-176Q21-177 22-156Q12-167 0-166Q-12-167-22-156Z" fill="#1b1410"/>`):`<path d="M-22-156Q-21-178 0-177Q21-178 22-156Q12-168 0-167Q-12-168-22-156Z" fill="#1b1410"/>`;
 return `<g class="chr${on?' on':''}${talk?' talk':''}" data-c="${c.id}" transform="translate(${x} 268) scale(${s})"><ellipse class="halo" rx="48" ry="10" fill="#ffc21a"/><ellipse rx="34" ry="6" fill="#000" opacity=".18"/><g class="bd">${talk?burst(0,-152,24,1):''}${body}
-<rect x="-35" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(10 -30 -114)"/><rect x="24" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(-10 30 -114)"/>${torso}<path d="M6-121Q26-116 26-58L12-58Z" fill="#000" opacity=".12"/>
+<rect x="-35" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(10 -30 -114)"/><rect class="arm" x="24" y="-114" width="11" height="50" rx="5" fill="${sh}" transform="rotate(-10 30 -114)"/>${torso}<path d="M6-121Q26-116 26-58L12-58Z" fill="#000" opacity=".12"/>
 <rect x="-6" y="-134" width="12" height="14" fill="#5e351c"/><circle cy="-152" r="22" fill="${skin}"/><path d="M8-172A22 22 0 0 1 22-150L14-150Z" fill="#000" opacity=".1"/>${hair}
-<circle cx="-7" cy="-152" r="2.4" fill="#1b1410"/><circle cx="7" cy="-152" r="2.4" fill="#1b1410"/><path d="M-7-142Q0-${c.adult?138:134} 7-142" stroke="#1b1410" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle class="eye" cx="-7" cy="-152" r="2.4" fill="#1b1410"/><circle class="eye" cx="7" cy="-152" r="2.4" fill="#1b1410"/><path d="M-7-142Q0-${c.adult?138:134} 7-142" stroke="#1b1410" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 ${c.adult&&!f?'<circle cx="-7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/><circle cx="7" cy="-152" r="6.5" fill="none" stroke="#1b1410" stroke-width="2"/>':''}<ellipse class="mouth" cx="0" cy="-141" rx="4.5" ry="3.5" fill="#6b1f14"/>${talk?mbub(30,-192):''}</g>${tag(c.name,ty)}</g>`}
 const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const SUNS='<rect width="800" height="300" fill="url(#sky)"/><circle cx="720" cy="46" r="24" fill="#fff3c4"/>';
@@ -1238,6 +1249,40 @@ const tx=G?290:220,x0=G?385:320,span=640-x0,gap=n>1?Math.min(105,span/(n-1)):0,s
 return `<div class="scene"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(PLACES[E.place])} avec ${esc(list(C.map(c=>c.name)))}">${BG[E.place]()}${E.mode==='general'&&!E.props?'':props(E,tx)}
 ${G?person(G,195,1,on.includes('giver'),-214,sp==='giver'):''}${kids.map((c,i)=>person(c,start+i*gap,c.adult?.95:s,on.includes(c.id),i%2&&n>2?-252:-214,typeof sp==='string'&&sp===c.id)).join('')}
 <g class="chr${on.includes('lumi')?' on':''}${sp==='lumi'?' talk':''}" data-c="lumi" transform="translate(${G?150:140} 64)">${sp==='lumi'?burst(0,0,30,.9):''}<g class="bob">${fly()}</g>${tag('LUMI',-66)}</g></svg></div>`}
+/* ---------- animated story scene (sharing stories): the characters walk in, speak, give; every bill or object is drawn by KITOKO, so what the child counts is always exact ---------- */
+const ADEN=[10000,5000,2000,1000,500,200,100,50,25,10,5,1];
+const aSplit=(E,n)=>{const o=[];if(E.money){for(const d of ADEN)while(n>=d&&o.length<14){o.push(d);n-=d}return o}
+ if(n<=12)return Array(n).fill(1);for(let k=Math.floor(n/10);k>0;k--)o.push(10);for(let k=n%10;k>0;k--)o.push(1);return o};
+const aPiece=(E,v)=>E.money?(v>=500?`<rect width="40" height="21" rx="3" fill="${BILLC[v]||'#c0611f'}" stroke="#fff" stroke-width="1.5"/><text x="20" y="14.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${fmt(v)}</text>`:`<circle cx="11" cy="11" r="10" fill="${v<=50?'#b9bec6':'#d9a72b'}" stroke="#fff" stroke-width="1.5"/><text x="11" y="14.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1b1d3a">${v}</text>`)
+ :`<g transform="translate(11 11) scale(.9)">${icon(E.item.kind,E.item.color)}</g>`+(v>1?`<rect x="14" y="-2" width="18" height="12" rx="6" fill="#1b1d3a"/><text x="23" y="7.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${v}</text>`:'');
+/* which line does what: the same order as story() */
+function aPlan(E){const L=storyOf(E),P=L.map(()=>({})),i0=1+(E.lines||[]).length;P[0].enter=1;
+ if(E.fam==='groupe'){P[i0]&&(P[i0].give=1);return P}
+ if(P[i0])P[i0].give=1;if(E.fam==='diff'&&P[i0+1])P[i0+1].diff=1;
+ const ask=L.findIndex((l,i)=>i>i0&&/^kid/.test(l[0]));if(ask>0)P[ask].ask=1;return P}
+function animScene(E,sp,tap,line,done){const on=[].concat(sp,tap),C=castOf(E),G=C[0]&&C[0].adult?C[0]:null,kids=G?C.slice(1):C,n=kids.length;
+const tx=G?332:230,x0=G?412:340,span=640-x0,gap=n>1?Math.min(105,span/(n-1)):0,start=x0+(span-gap*(n-1))/2,s=n>3?.72:.8;
+const P=aPlan(E),cur=P[line]||{},iG=P.findIndex(p=>p.give),iD=P.findIndex(p=>p.diff),gave=iG>=0&&line>=iG,split=iD>=0&&line>=iD;
+const A=aSplit(E,E.fam==='diff'?E.total-E.diff:E.total),B=E.fam==='diff'?aSplit(E,E.diff):[],pw=E.money?42:30,ph=24,cols=E.money?3:4;
+const slot=(k,x)=>[x+(k%cols)*pw,184-Math.floor(k/cols)*ph],hand=[G?226:tx-60,150];
+const xl=tx-96,bx=tx+96-pw,bslot=k=>[bx,184-k*ph];
+let pcs='';if(gave){
+ A.forEach((v,k)=>{const[x,y]=slot(k,xl),d=cur.give?`style="--fx:${hand[0]-x}px;--fy:${hand[1]-y}px;animation-delay:${(.5+k*.32).toFixed(2)}s"`:'';pcs+=`<g transform="translate(${x} ${y})"><g class="${cur.give?'ain':''}" ${d}>${aPiece(E,v)}</g></g>`});
+ B.forEach((v,k)=>{const j=A.length+k,[ox,oy]=slot(j,xl),[sx,sy]=split?bslot(k):[ox,oy];let st='';
+  if(cur.give)st=`style="--fx:${hand[0]-ox}px;--fy:${hand[1]-oy}px;animation-delay:${(.5+j*.32).toFixed(2)}s"`;else if(cur.diff)st=`style="--fx:${ox-sx}px;--fy:${oy-sy}px;animation-delay:${(.6+k*.25).toFixed(2)}s"`;
+  pcs+=`<g transform="translate(${sx} ${sy})"><g class="${cur.give||cur.diff?'ain':''}${split?' hl':''}" ${st}>${aPiece(E,v)}</g></g>`});
+ const nT=A.length+B.length,last=(.5+nT*.32+.3).toFixed(2),lab=q(E,E.total),w=lab.length*8+24;
+ pcs+=`<g class="${cur.give?'afade':''}" style="animation-delay:${last}s"><rect x="${xl-4}" y="${184-Math.ceil((split?A.length:nT)/cols)*ph-30}" width="${w}" height="22" rx="11" fill="#fff" stroke="#1b1d3a" stroke-width="2"/><text x="${xl-4+w/2}" y="${184-Math.ceil((split?A.length:nT)/cols)*ph-14}" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1d3a">${esc(lab)}</text></g>`;
+ if(split){const by=184-(B.length-1)*ph,dl='+ '+q(E,E.diff),dw=dl.length*7.6+20,kx=start;
+  pcs+=`<g class="${cur.diff?'afade':''}" style="animation-delay:${(1+B.length*.25).toFixed(2)}s"><rect x="${bx-6}" y="${by-28}" width="${dw}" height="22" rx="11" fill="#f2c230" stroke="#1b1d3a" stroke-width="2"/><text x="${bx-6+dw/2}" y="${by-12}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1b1d3a">${esc(dl)}</text><path d="M${bx-6+dw} ${by-17}Q${(bx+dw+kx)/2} ${by-48} ${kx-26} ${by-30}" fill="none" stroke="#1b1d3a" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M${kx-26} ${by-30}l-9-7m9 7l-11 2" stroke="#1b1d3a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`}}
+const table=`<rect x="${tx-104}" y="206" width="208" height="10" rx="3" fill="#8a5a2b"/><rect x="${tx-96}" y="216" width="7" height="46" fill="#6b4220"/><rect x="${tx+89}" y="216" width="7" height="46" fill="#6b4220"/>`;
+const who=(c,x,sc,ty,id)=>{let g=person(c,x,sc,on.includes(id),ty,typeof sp==='string'&&sp===id);
+ if(cur.give&&id==='giver')g=`<g class="stepf">${g}</g>`;
+ if(cur.ask&&sp===id)g+=`<g class="afade" style="animation-delay:.4s"><circle cx="${x+34}" cy="${268-205*sc}" r="17" fill="#fff" stroke="#1b1d3a" stroke-width="2.5"/><text x="${x+34}" y="${268-205*sc+8}" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5fd1">?</text></g>`;
+ return cur.enter?`<g class="walkin" style="--wx:${id==='giver'?-260:420}px">${g}</g>`:g};
+return `<div class="scene anim${done?' done':''}"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(PLACES[E.place])} avec ${esc(list(C.map(c=>c.name)))}">${BG[E.place]()}${table}${G?who(G,195,1,-214,'giver'):''}${pcs}
+${kids.map((c,i)=>who(c,start+i*gap,c.adult?.95:s,i%2&&n>2?-252:-214,c.id)).join('')}
+<g class="${cur.enter?'flyin':''}"><g class="chr${on.includes('lumi')?' on':''}${sp==='lumi'?' talk':''}" data-c="lumi" transform="translate(${G?150:140} 64)">${sp==='lumi'?burst(0,0,30,.9):''}<g class="bob">${fly()}</g>${tag('LUMI',-66)}</g></g></svg></div>`}
 const nb=t=>t.replace(/(\d) (\d{3})/g,'$1\u00a0$2').replace(/(\d) (F|fois)\b/g,'$1\u00a0$2');
 const lumi=(who,t,sp)=>$t`<div class="lumi"><svg class="ly" viewBox="-34 -34 68 68" aria-hidden="true">${fly()}</svg><p class="bub" id="bub" data-sp="${esc(sp||'lumi')}" aria-live="polite"><b>${esc(who)}</b><span class="t">${esc(nb(t))}</span><span class="needtip" id="needtip"${pend?'':' hidden'}>Touche l’écran pour entendre.</span></p><button class="spk${pend?' need':''}" data-say aria-label="Écouter">${SPK}</button></div>`;
 function piece(E,p,sel){const a=`data-id="${p.id}" aria-pressed="${sel}"`,cl=sel?' sel':'';
@@ -2209,7 +2254,7 @@ ${it.vis?`<div class="pvis">${it.vis}</div>`:''}
 <div class="popts${it.wide?' wide':''}">${it.opts.map(o=>`<button class="popt" data-act="pl_a" data-v="${esc(String(o.v))}">${o.h}</button>`).join('')}</div>
 <div class="row"><button class="btn sm" data-act="pl_skip">${$t`Je ne sais pas`}</button></div></section>`}
 const V=[()=>kidCard()+v0(),
-()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1;const vg=vigView(S.ex);return (vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t,sp)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+$t`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?$t`Je suis prêt`:$t`Suivant`}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byAuto?$t`<p class="meta">Histoire, personnages et tâches créés à partir de l’énoncé.</p>`:''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
+()=>{const L=storyOf(S.ex),[sp,who,t]=L[S.line],last=S.line===L.length-1,AN=S.ex.mode!=='general';const vg=AN?'':vigView(S.ex),seen=S.animEx===S.ex&&S.animLine===S.line;if(AN){S.animEx=S.ex;S.animLine=S.line}return (AN?animScene(S.ex,sp,S.tap,S.line,seen):vg.includes('class="vf')?'':scene(S.ex,sp,S.tap))+vg+lumi(who,t,sp)+(S.ex.mode==='general'?dataCards(S.ex,S.line):'')+$t`<div class="row"><button class="btn" data-act="back"${S.line?'':' disabled'}>Revoir</button><button class="btn go" data-act="${last?'ready':'next'}">${last?$t`Je suis prêt`:$t`Suivant`}</button><p class="meta">Réplique ${S.line+1} sur ${L.length}</p></div>${S.byAuto?$t`<p class="meta">Histoire, personnages et tâches créés à partir de l’énoncé.</p>`:''}<details class="st"><summary>L’énoncé d’origine</summary><p>${esc(S.text0)}</p></details>`},
 ()=>{const Q=S.Q,end=S.q>=Q.length,qq=Q[S.q];const GM=S.ex.mode==='general';return scene(S.ex,end?(GM?[]:S.ex.kids.map((_,i)=>'kid'+i)):qq.hl,S.tap)+lumi('LUMI',S.qmsg)+(S.recall&&S.recall.length&&!end?$t`<div class="recall"><p class="meta">Dans l’histoire :</p>${S.recall.map(l=>`<p class="rl1" style="--c:${spCol(l[0])}"><b>${esc(l[1])}</b> « ${esc(l[2])} »</p>`).join('')}<button class="btn sm" data-act="recall">Réécouter</button></div>`:'')+(S.q?`<ul class="done-q">${Q.slice(0,S.q).map(x=>`<li>${esc(x.done)}</li>`).join('')}</ul>`:'')+
 (end?`<div class="row"><button class="btn go" data-go="3">${GM?$t`Passer à la recherche`:S.ex.fam==='groupe'?$t`Passer au rangement`:$t`Passer au partage`}</button></div>`:`<div class="row">${qq.opts.map((o,i)=>`<button class="opt${S.pick.includes(o)?' on':''}" data-opt="${i}">${esc(o)}</button>`).join('')}${qq.multi?$t`<button class="btn go" data-act="valid"${S.pick.length?'':' disabled'}>Valider</button>`:''}</div>`)},
 ()=>S.ex.mode==='general'?$t`<h2>Chercher</h2>`+solveV(0):`<h2>${S.ex.fam==='groupe'?$t`Ranger par paquets`:$t`Partage`}</h2>`+lumi('LUMI',S.m[0].msg)+manip(0),
@@ -2219,7 +2264,7 @@ const V=[()=>kidCard()+v0(),
 const V5=V[5];V[5]=()=>S.exam?examHead()+V5()+examFoot():V5();
 function render(){track();document.documentElement.classList.toggle('exam',!!S.exam);document.documentElement.classList.toggle('path',S.page==='path'||S.page==='place');$('#steps').innerHTML=STEPS.map((n,i)=>`<button data-go="${i}"${i>S.max?' disabled':''}${i===S.step?' aria-current="step"':''}>${S.ex&&S.ex.mode==='general'&&i===3?$t`Chercher`:S.ex&&S.ex.fam==='groupe'&&i===3?$t`Ranger`:S.ex&&S.ex.mode==='general'&&i===4?$t`Récapitulatif`:n}</button>`).join('');
 $('#stage').innerHTML=S.page==='carnet'?carnetV():S.page==='path'?pathV():S.page==='place'?placeV():V[S.step]();const c=$('#steps [aria-current]');if(c){const n=c.parentNode;n.scrollLeft=c.offsetLeft-n.clientWidth/2+c.clientWidth/2}}
-function go(i){S.page=null;S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});const sc=$('#screen');if(sc)sc.scrollTop=0;sayStep(i);if(i===1)vigStart()}
+function go(i){S.page=null;S.step=i;S.max=Math.max(S.max,i);S.tap=null;render();scrollTo({top:0});const sc=$('#screen');if(sc)sc.scrollTop=0;sayStep(i);if(i===1&&S.ex&&S.ex.mode==='general')vigStart()}
 /* ---------- sharing logic ---------- */
 const snap=m=>{m.hist.push(m.pieces.map(p=>p.z));if(m.hist.length>60)m.hist.shift()};
 function move(pi,z){const E=exOf(pi),m=S.m[pi];if(E.fam==='groupe'&&z[0]==='b'){const vv=f=>m.pieces.filter(f).reduce((a,p)=>a+p.v,0),have=vv(p=>p.z===z),sv=vv(p=>m.sel.includes(p.id));if(have+sv>E.k){const w=W(E);m.msg=have>=E.k?$t`${w.Ce} est ${w.cpl(1)}. Ajoute ${w.autre}.`:have?$t`Il faut ${E.k} ${E.item.plur} dans ${w.un}. Il y en a déjà ${have} : choisis-en au plus ${E.k-have}.`:$t`Il faut ${E.k} ${E.item.plur} dans ${w.un}, pas plus. Tu en as choisi ${sv} : il faut en enlever ${sv-E.k} de ta sélection.`;return}}snap(m);m.pieces.forEach(p=>{if(m.sel.includes(p.id))p.z=z});m.sel=[];if(z==='s')m.usedSide=true;

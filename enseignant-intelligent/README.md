@@ -126,3 +126,15 @@ Les exercices sont débloqués un par un ; à la fin d’un parcours, le suivant
 nombres et objets changent à chaque essai, la réponse est calculée par la page. Une erreur montre une aide ; deux erreurs
 montrent la solution et proposent un autre exercice du même genre. Tous les 8 exercices réussis, une révision reprend
 un exercice plus ancien. Un exercice déjà vu par l’enfant ne revient pas.
+
+## Scènes animées (prototype)
+
+Dans les histoires de partage (`animScene`, `aPlan`), la scène s’anime réplique par réplique, sans vidéo : les personnages entrent
+en marchant et LUMI arrive en volant ; celui qui parle bouge la bouche et le bras (la voix reste celle de la page) ; tout le monde
+cligne des yeux. Quand le donneur dit « Je vous donne… », il s’avance et pose les billets (ou les objets) sur la table un par un,
+puis l’étiquette du total apparaît. Pour un partage « de plus », la réplique de l’écart met à part les billets de l’écart, avec
+« + 3 000 F » et une flèche vers celui qui reçoit le plus. L’enfant qui demande « comment allons-nous partager ? » a un point
+d’interrogation. Chaque billet ou objet est dessiné par KITOKO (`aSplit` : billets du plus gros au plus petit ; au-delà de
+12 objets, des paquets de 10), donc ce que l’enfant compte est toujours exact, et la réponse n’est jamais montrée.
+Une réplique déjà jouée s’affiche dans son état final (toucher un personnage ne rejoue pas l’animation) ; « animations réduites »
+du téléphone respecté. Les histoires générales gardent les images dessinées par Claude.
