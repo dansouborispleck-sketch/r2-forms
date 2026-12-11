@@ -420,8 +420,14 @@ let pend=null,ttsOff=false;
 const talking=on=>document.documentElement.classList.toggle('saying',!!on);
 const setNeed=on=>{document.querySelectorAll('.spk').forEach(x=>x.classList.toggle('need',on));const n=$('#needtip');if(n)n.hidden=!on};
 const webSay=(t,v)=>{try{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={fr:'fr-FR',en:'en-US',es:'es-ES'}[LANG];u.rate=.95*(v?v.rate:1);u.pitch=v?v.pitch:1;u.onstart=()=>talking(true);u.onend=u.onerror=()=>talking(false);speechSynthesis.speak(u);return true}catch(e){return true}};
-const say=(t,sp)=>{if(!t||ttsOff)return;const s=clean(t),v=voxOf(sp);pend=null;setNeed(false);
- if(tts){tts.speak(s,{language:LANG,voice:v.voice,rate:v.rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){tts=null;ttsOff=true;setNeed(false)}else if(c==='unavailable'){tts=null;webSay(s,v)}else if(c==='no_gesture'){pend=[t,sp];setNeed(true)}});return}
+/* when the Claude voice refuses: off for good if the viewer turned it off; the browser's voice if it is not offered; try again if busy;
+   otherwise ask for a touch (a new touch always lets the page speak). The reason goes to the console, never silence without a trace. */
+const ttsFail=(e,t,sp,again)=>{const c=e&&e.code;if(c&&c!=='replaced'&&c!=='interrupted'&&c!=='viewer_stopped'&&c!=='stopped')console.warn('KITOKO voix :',c,e&&e.message||'');
+ if(c==='not_granted'){tts=null;ttsOff=true;setNeed(false)}else if(c==='unavailable'){tts=null;say(t,sp)}
+ else if((c==='busy'||c==='rate_limited')&&again)setTimeout(()=>again(),1500);
+ else if(c==='replaced'||c==='interrupted'||c==='viewer_stopped'||c==='stopped');else{pend=[t,sp];setNeed(true)}};
+const say=(t,sp,retry)=>{if(!t||ttsOff)return;const s=clean(t),v=voxOf(sp);pend=null;setNeed(false);
+ if(tts){tts.speak(s,{language:LANG,voice:v.voice,rate:v.rate}).catch(e=>ttsFail(e,t,sp,retry?null:()=>say(t,sp,1)));return}
  if(!webSay(s,v)){pend=[t,sp];setNeed(true)}};
 /* each step reads its first words as soon as it opens */
 function sayStep(i){if(i===1){const l=storyOf(S.ex)[S.line];if(l)say(l[2],l[0])}else if(i===2)say(S.qmsg);else if(i===3&&S.m&&S.m[0])say(S.m[0].msg);else if(i===4&&S.ex.mode!=='general')say(S.bmsg);else if(i===5&&S.tr)say(S.tr.text)}
@@ -2299,7 +2305,7 @@ const idx=L.map((l,i)=>i).filter(i=>i>0&&L[i][0]!=='lumi'||i>0&&!L.some((l,j)=>j
 let hit=keys.length?idx.filter(i=>{const t=norm(L[i][2]);return keys.some(k=>t.includes(k))}):[];
 if(!hit.length)hit=idx.filter(i=>(qq.hl||[]).includes(L[i][0]));if(!hit.length)hit=idx;
 return hit.slice(0,2).map(i=>L[i])}
-function sayLines(list){if(!list.length||ttsOff)return;if(tts){pend=null;setNeed(false);tts.speak(list.map(([t,sp])=>{const v=voxOf(sp);return{text:clean(t),voice:v.voice,rate:v.rate,language:LANG}})).catch(e=>{const c=e&&e.code;if(c==='no_gesture'){pend=[list[0][0],list[0][1]];setNeed(true)}else if(c==='not_granted'){tts=null;ttsOff=true}});return}
+function sayLines(list){if(!list.length||ttsOff)return;if(tts){pend=null;setNeed(false);tts.speak(list.map(([t,sp])=>{const v=voxOf(sp);return{text:clean(t),voice:v.voice,rate:v.rate,language:LANG}})).catch(e=>{if(e&&e.code==='unavailable'){tts=null;sayLines(list)}else ttsFail(e,list[0][0],list[0][1])});return}
  say(list.map(x=>x[0]).join(' '),list[0][1])}
 function judge(arr){const qq=S.Q[S.q],ok=arr.length===qq.ans.length&&qq.ans.every(a=>arr.includes(a));
 if(ok){S.q++;S.pick=[];S.recall=null;S.qmsg=qq.good+' '+(S.q<S.Q.length?S.Q[S.q].q:summaryOf(S.ex));render();say(S.qmsg);return}
