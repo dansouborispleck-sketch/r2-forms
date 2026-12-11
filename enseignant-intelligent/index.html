@@ -669,7 +669,7 @@ if(!cast.length){if(r.giver&&nmClean(r.giver.name))cast.push({name:nmClean(r.giv
 const map={};
 const givens=(Array.isArray(r.givens)?r.givens:[]).slice(0,12).map((g,i)=>{const id='n'+(i+1);g=g&&typeof g==='object'?g:{};if(g.id!=null)map[String(g.id)]=id;const it=g.item&&typeof g.item==='object'?g.item:{},u=un(g.unit);
 return{id,label:lab(g.label).slice(0,80)||$t`la donnée ${i+1}`,value:pNum(g.value),unit:u,unitp:un(g.unit_plural)||plur(u),owner:Number.isInteger(g.owner)&&g.owner>=0&&g.owner<cast.length?g.owner:null,known:!!g.known,kind:GKINDS.includes(it.kind)?it.kind:(u==='F'?'argent':'autre'),color:ITEMC[it.color]?it.color:'orange'}});
-const times=(Array.isArray(r.times)?r.times:[]).slice(0,4).map((t,i)=>{const id='h'+(i+1);t=t&&typeof t==='object'?t:{};if(t.id!=null)map[String(t.id)]=id;const h=Math.round(pNum(t.h)),m=Math.round(pNum(t.m)||0);return{id,label:lab(t.label).slice(0,60)||$t`l’heure ${i+1}`,h:h>=0&&h<24?h:NaN,m:m>=0&&m<60?m:0}});
+const times=(Array.isArray(r.times)?r.times:[]).slice(0,4).map((t,i)=>{const id='h'+(i+1);t=t&&typeof t==='object'?t:{};if(t.id!=null)map[String(t.id)]=id;const h=Math.round(pNum(t.h)),rawM=t.m==null||t.m===''?0:pNum(t.m),m=Math.round(rawM);return{id,label:lab(t.label).slice(0,60)||$t`l’heure ${i+1}`,h:h>=0&&h<24?h:NaN,m:Number.isInteger(rawM)&&m>=0&&m<60?m:NaN}});
 const rf=x=>{x=String(x??'');return map[x]||(/^[nsth]\d$/.test(x)?x:'')};
 const steps=a=>(Array.isArray(a)?a:[]).slice(0,6).map((s,i)=>{s=s&&typeof s==='object'?s:{};const op=OPALIAS[s.op]||s.op,u=un(s.unit);return{nou:!!s.nou,a:rf(s.a),op:SYM[op]?op:'+',b:rf(s.b),label:lab(s.label).slice(0,80)||$t`le résultat ${i+1}`,unit:u,unitp:un(s.unit_plural)||plur(u),hint:lab(s.hint).slice(0,220)}});
 const fixPh=t=>String(t??'').replace(/[<>]/g,'').replace(/\{([^}]*)\}/g,(m,id)=>map[id]?'{'+map[id]+'}':id==='r'?m:(/^[nh]\d$/.test(id)?m:'')).replace(/\s+/g,' ').trim();
@@ -693,7 +693,7 @@ if(!g.cast.length)errs.push($t`Ajoute au moins un personnage.`);
 if(g.cast.some(c=>!c.name))errs.push($t`Un personnage n’a pas de prénom.`);
 if(new Set(g.cast.map(c=>c.name)).size!==g.cast.length)errs.push($t`Deux personnages ont le même prénom.`);
 g.givens.forEach((x,i)=>{if(!(x.value>0))errs.push($t`Donnée ${i+1} : écris un nombre plus grand que zéro.`);else if(x.value>1e9)errs.push($t`Donnée ${i+1} : ce nombre est trop grand.`);if(!x.label)errs.push($t`Donnée ${i+1} : dis ce qu’elle représente.`)});
-g.times.forEach((t,i)=>{if(!(t.h>=0&&t.h<24))errs.push($t`Heure ${i+1} : écris une heure entre 0 et 23.`)});
+g.times.forEach((t,i)=>{if(!(t.h>=0&&t.h<24))errs.push($t`Heure ${i+1} : écris une heure entre 0 et 23.`);if(!(Number.isInteger(t.m)&&t.m>=0&&t.m<60))errs.push($t`Heure ${i+1} : les minutes doivent être un nombre entier entre 0 et 59.`)});
 if(!g.tasks.length)errs.push($t`Ajoute au moins une tâche.`);
 if(errs.length)return{errs};
 const E={mode:'general',cast:g.cast.map(c=>({...c})),place:g.place,givens:g.givens.map(x=>({...x})),times:g.times.map(t=>({...t})),tasks:JSON.parse(JSON.stringify(g.tasks)),lines:g.lines.map(l=>({...l})),ask:lab(g.ask)||$t`Aide-moi à trouver les réponses !`,asker:Math.min(g.asker||0,g.cast.length-1)};
