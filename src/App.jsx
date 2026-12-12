@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import DemoVideo from './components/DemoVideo';
 import StepsBar from './components/StepsBar';
 import Panel1 from './components/Panel1';
 import Panel2 from './components/Panel2';
@@ -399,6 +400,7 @@ export default function App() {
         } : null}
       />
       <Hero />
+      {auth.user && <DemoVideo />}
       <StepsBar currentStep={step} />
       <main className="main-wrap">
         <div className="main-card">
