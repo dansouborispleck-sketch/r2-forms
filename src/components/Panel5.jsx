@@ -1,3 +1,5 @@
+import Icon from './Icon';
+
 const TOOL_URLS = {
   kobo: 'https://kf.kobotoolbox.org',
   odk: 'https://your-server.com',
@@ -35,13 +37,15 @@ export default function Panel5({ selectedTool, deployedFormUrl, xlsform, title, 
   const accessLabel = t(...(ACCESS_LABELS[selectedTool] || ['Accéder à ' + selectedTool, 'Open ' + selectedTool]));
 
   return (
-    <div style={{ textAlign: 'center', padding: '52px 24px' }}>
-      <div className="deploy-icon">🎉</div>
-      <div className="deploy-title" style={{ marginBottom: 28 }}>{t('Formulaire déployé avec succès', 'Form deployed successfully')}</div>
-      <div className="deploy-actions">
-        <button className="btn-deploy success" onClick={handleOpenAccount}>🚀 <span>{accessLabel}</span></button>
-        <button className="btn-deploy secondary" onClick={handleDownloadFinal}>⬇️ <span>{t('Télécharger', 'Download')}</span></button>
-        <button className="btn-deploy secondary" onClick={onRestart}>🔄 <span>{t('Nouveau questionnaire', 'New questionnaire')}</span></button>
+    <div className="state">
+      <div className="state-icon"><Icon name="checkCircle" size={30} /></div>
+      <h2 className="state-title">{t('Formulaire déployé avec succès', 'Form deployed successfully')}</h2>
+      <div className="state-actions">
+        <button type="button" className="btn btn-primary btn-lg" onClick={handleOpenAccount}>{accessLabel} <Icon name="external" size={17} /></button>
+      </div>
+      <div className="state-actions" style={{ marginTop: 12 }}>
+        <button type="button" className="btn btn-ghost" onClick={handleDownloadFinal}><Icon name="download" size={18} />{t('Télécharger', 'Download')}</button>
+        <button type="button" className="btn btn-ghost" onClick={onRestart}><Icon name="plus" size={18} />{t('Nouveau questionnaire', 'New questionnaire')}</button>
       </div>
     </div>
   );

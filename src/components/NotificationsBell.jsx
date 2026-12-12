@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { toolById } from '../lib/tools';
 import { useLang } from '../lib/LangContext';
+import Icon from './Icon';
 
 // Cloche de notifications : le chiffre = nombre de formulaires en cours. La liste montre
 // chaque formulaire avec sa barre de progression (etapes reelles cote serveur), ou le lien
@@ -22,10 +23,8 @@ export default function NotificationsBell({ jobs }) {
 
   return (
     <div className="notif" ref={ref}>
-      <button className="notif-btn" onClick={() => setOpen((o) => !o)} aria-label={t('Notifications', 'Notifications')} aria-expanded={open}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-        </svg>
+      <button type="button" className="icon-btn" onClick={() => setOpen((o) => !o)} aria-label={t('Notifications', 'Notifications') + (running ? ` (${running})` : '')} aria-expanded={open}>
+        <Icon name="bell" size={19} />
         {running > 0 && <span className="notif-badge">{running}</span>}
       </button>
       {open && (
@@ -41,17 +40,17 @@ export default function NotificationsBell({ jobs }) {
                   <div className="notif-meta">{toolById(j.tool).name}</div>
                   {j.status === 'en_cours' && (
                     <>
-                      <div className="notif-status">{t('En cours', 'In progress')}{j.step ? ' · ' + j.step : ''}</div>
+                      <div className="notif-status"><span className="spinner" />{t('En cours', 'In progress')}{j.step ? ' · ' + j.step : ''}</div>
                       <div className="notif-bar"><span style={{ width: Math.max(4, Math.min(100, j.progress || 0)) + '%' }} /></div>
                     </>
                   )}
                   {j.status === 'termine' && (
                     <>
-                      <div className="notif-status ok">{t('Masque déployé avec succès', 'Form deployed successfully')}</div>
-                      {j.form_url && <a className="notif-link" href={j.form_url} target="_blank" rel="noreferrer">{t('Accéder au formulaire', 'Open the form')}</a>}
+                      <div className="notif-status ok"><Icon name="checkCircle" size={16} />{t('Masque déployé avec succès', 'Form deployed successfully')}</div>
+                      {j.form_url && <a className="btn btn-primary btn-sm" href={j.form_url} target="_blank" rel="noreferrer">{t('Accéder au formulaire', 'Open the form')} <Icon name="external" size={14} /></a>}
                     </>
                   )}
-                  {j.status === 'echec' && <div className="notif-status ko">{t('Échec', 'Failed')}{j.error ? ' : ' + j.error : ''}</div>}
+                  {j.status === 'echec' && <div className="notif-status ko"><Icon name="alert" size={16} />{t('Échec', 'Failed')}{j.error ? ' : ' + j.error : ''}</div>}
                 </li>
               ))}
             </ul>

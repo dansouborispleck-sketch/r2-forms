@@ -12,7 +12,6 @@ import Features from './components/Features';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
 import AuthModal from './components/AuthModal';
-import UserBar from './components/UserBar';
 import RechargeModal from './components/RechargeModal';
 import HistoriqueModal from './components/HistoriqueModal';
 import DeploymentsModal from './components/DeploymentsModal';
@@ -36,6 +35,17 @@ export default function App() {
   const { message, showToast } = useToast();
   const [step, setStep] = useState(1);
   const [phase, setPhase] = useState('wizard'); // wizard | analyzing | deploying | done | submitted
+
+  // A chaque changement d'etape, ramene le haut de la carte sous l'en-tete s'il est sorti
+  // de l'ecran (sinon le nouveau contenu s'affiche a moitie cache).
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    const card = document.querySelector('.steps-bar') || document.querySelector('.main-card');
+    if (!card) return;
+    const top = card.getBoundingClientRect().top;
+    if (top < 64) window.scrollTo({ top: window.scrollY + top - 76, behavior: 'smooth' });
+  }, [step, phase]);
   // Travaux en arriere-plan (cloche de notifications) et adresse e-mail affichee apres lancement.
   const [jobs, setJobs] = useState([]);
   const [submittedEmail, setSubmittedEmail] = useState('');
@@ -377,17 +387,20 @@ export default function App() {
 
   return (
     <>
-      <Header jobs={jobs} showBell={!!auth.user} />
-      {auth.ready && <UserBar
-        profile={auth.profile}
-        onSignOut={auth.signOut}
-        onRecharge={() => setRechargeOpen(true)}
-        onHistorique={() => setHistoriqueOpen(true)}
-        onDeploiements={() => setDeploiementsOpen(true)}
-      />}
+      <Header
+        jobs={jobs}
+        showBell={!!auth.user}
+        account={auth.ready && auth.profile ? {
+          profile: auth.profile,
+          onSignOut: auth.signOut,
+          onRecharge: () => setRechargeOpen(true),
+          onHistorique: () => setHistoriqueOpen(true),
+          onDeploiements: () => setDeploiementsOpen(true),
+        } : null}
+      />
       <Hero />
       <StepsBar currentStep={step} />
-      <div style={{ padding: '0 32px' }}>
+      <main className="main-wrap">
         <div className="main-card">
           {phase === 'wizard' && (
             <>
@@ -425,7 +438,7 @@ export default function App() {
             />
           )}
         </div>
-      </div>
+      </main>
       <Features />
       <Footer />
       <Toast message={message} />

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { importFile } from '../lib/api';
 import { useLang } from '../lib/LangContext';
+import Icon from './Icon';
 
 const ACCEPT = '.pdf,.doc,.docx,.txt,.xlsx,.xls,.csv,.odt';
 const MAX_SIZE = 15 * 1024 * 1024;
@@ -68,36 +69,34 @@ export default function UploadZone({ onImported, showToast }) {
 
   function handleFileInput(e) {
     const f = e.target.files[0];
+    e.target.value = ''; // permet de choisir a nouveau le meme fichier
     if (f) processFile(f);
   }
 
-  const fileInputEl = (
-    <input
-      ref={inputRef}
-      type="file"
-      accept={ACCEPT}
-      onChange={handleFileInput}
-      style={
-        status === 'idle'
-          ? { display: 'none' }
-          : { position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer', width: '100%', height: '100%' }
-      }
-    />
-  );
+  function openPicker() {
+    if (status !== 'loading') inputRef.current?.click();
+  }
+
+  const stateClass = status === 'success' ? ' is-success' : status === 'error' ? ' is-error' : status === 'server-down' ? ' is-warn' : '';
 
   return (
     <div
-      className={'upload-zone' + (dragOver ? ' dragover' : '')}
+      className={'upload-zone' + stateClass + (dragOver ? ' dragover' : '')}
+      role="button"
+      tabIndex={0}
+      aria-label={t('Importer un fichier', 'Import a file')}
       onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
       onDragLeave={() => setDragOver(false)}
       onDrop={handleDrop}
-      onClick={() => inputRef.current?.click()}
+      onClick={openPicker}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } }}
     >
       {status === 'idle' && (
         <>
-          <div style={{ fontSize: 30, marginBottom: 8 }}>📂</div>
+          <div className="upload-badge"><Icon name="upload" size={22} /></div>
           <div className="upload-title">
-            {t('Glissez votre fichier ici ou cliquez pour parcourir', 'Drag your file here or click to browse')}
+            {t('Glissez votre fichier ici ou ', 'Drag your file here or ')}
+            <span className="link">{t('parcourez', 'browse')}</span>
           </div>
           <div className="upload-sub">
             {t("Questionnaire, guide d'entretien, grille d'observation...", 'Questionnaire, interview guide, observation grid...')}
@@ -111,46 +110,38 @@ export default function UploadZone({ onImported, showToast }) {
       )}
       {status === 'loading' && (
         <>
-          <div style={{ fontSize: 26, marginBottom: 8 }}>⏳</div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>
-            {t('Lecture du fichier...', 'Reading file...')}
-          </div>
+          <div className="upload-badge"><span className="spinner" /></div>
+          <div className="upload-title">{t('Lecture du fichier...', 'Reading file...')}</div>
         </>
       )}
       {status === 'success' && info && (
         <>
-          <div style={{ fontSize: 26, marginBottom: 7 }}>✅</div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--green)' }}>{info.fileName}</div>
-          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 3 }}>
+          <div className="upload-badge"><Icon name="fileCheck" size={22} /></div>
+          <div className="upload-title">{info.fileName}</div>
+          <div className="upload-sub">
             {(info.fileSize / 1024).toFixed(0)} KB ·{' '}
             {info.isPdf
               ? t("PDF prêt, lu directement par notre moteur d'analyse", 'PDF ready, read directly by our analysis engine')
-              : `${info.chars.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('caractères extraits', 'characters extracted')}`}{' '}
-            · {t('Cliquez pour changer', 'Click to change')}
+              : `${info.chars.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('caractères extraits', 'characters extracted')}`}
           </div>
+          <div className="upload-change">{t('Changer de fichier', 'Change file')}</div>
         </>
       )}
       {status === 'error' && info && (
         <>
-          <div style={{ fontSize: 26, marginBottom: 8 }}>❌</div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--red)' }}>{info.message}</div>
-          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
-            {t('Collez le texte ci-dessous', 'Paste text below')}
-          </div>
+          <div className="upload-badge"><Icon name="alert" size={22} /></div>
+          <div className="upload-title">{info.message}</div>
+          <div className="upload-sub">{t('Collez le texte ci-dessous', 'Paste text below')}</div>
         </>
       )}
       {status === 'server-down' && (
         <>
-          <div style={{ fontSize: 26, marginBottom: 8 }}>⚠️</div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--yellow)' }}>
-            {t('Serveur non disponible', 'Server unavailable')}
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
-            {t('Collez le texte ci-dessous', 'Paste text below')}
-          </div>
+          <div className="upload-badge"><Icon name="warning" size={22} /></div>
+          <div className="upload-title">{t('Serveur non disponible', 'Server unavailable')}</div>
+          <div className="upload-sub">{t('Collez le texte ci-dessous', 'Paste text below')}</div>
         </>
       )}
-      {fileInputEl}
+      <input ref={inputRef} type="file" accept={ACCEPT} onChange={handleFileInput} hidden tabIndex={-1} />
     </div>
   );
 }

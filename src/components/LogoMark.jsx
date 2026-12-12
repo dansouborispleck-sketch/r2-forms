@@ -1,15 +1,13 @@
-// Photo de litchi (coque brisee revelant le fruit) extraite du questionnaire d'exemple,
-// conservee telle quelle sans retouche. Utilisee uniquement a de petites tailles (24-40px,
-// header/footer/modale) : sa resolution native (91x78px) reste nette en dessous de ce
-// seuil, seul un agrandissement au-dela poserait probleme (voir favicon-litchi.jpg).
-export default function LogoMark({ size = 36 }) {
+// Litchi (coque verte, teinte du site) utilise comme marque. Resolution native faible :
+// a n'afficher qu'en petite taille (24-48 px).
+export default function LogoMark({ size = 32 }) {
   return (
     <img
-      src="/favicon-litchi.jpg"
-      alt="TransQi"
+      className="logo-mark"
+      src={import.meta.env.BASE_URL + 'favicon-litchi.jpg'}
+      alt=""
       width={size}
       height={size}
-      style={{ display: 'block', borderRadius: '50%', objectFit: 'cover' }}
     />
   );
 }
