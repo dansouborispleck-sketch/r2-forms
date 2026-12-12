@@ -7,8 +7,6 @@ import Panel2 from './components/Panel2';
 import ProcessingScreen from './components/ProcessingScreen';
 import ProcessingScreen2 from './components/ProcessingScreen2';
 import Panel5 from './components/Panel5';
-import MissingChoicesOverlay from './components/MissingChoicesOverlay';
-import InfoBanner from './components/InfoBanner';
 import Features from './components/Features';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
@@ -21,8 +19,6 @@ import { useToast } from './lib/useToast';
 import { useLang } from './lib/LangContext';
 import { consumeGoogleOAuthReturn } from './lib/google';
 import { useAuth } from './lib/useAuth';
-import { toolById } from './lib/tools';
-import { countSurveyQuestions } from './lib/xlsform';
 import { LANGUAGES } from './lib/languages';
 import { sbFetch } from './lib/supabase';
 import {
@@ -44,9 +40,7 @@ export default function App() {
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
   const [procTitle, setProcTitle] = useState('');
   const [procSub, setProcSub] = useState('');
-  const [missingChoices, setMissingChoices] = useState(null); // { message, resume: fn }
-  const [banners, setBanners] = useState([]); // encarts flottants empiles (rapport de coherence, avertissements)
-  const [result, setResult] = useState(null); // { deployedFormUrl, stats, message, xlsform, title }
+  const [result, setResult] = useState(null); // { deployedFormUrl, xlsform, title }
   const [rechargeOpen, setRechargeOpen] = useState(false);
   // Non-null si une analyse a deja ete calculee (appel Claude reussi) mais pas encore
   // facturee faute de solde suffisant au tarif reel — permet, apres recharge, de refacturer
@@ -77,15 +71,6 @@ export default function App() {
   }, []);
 
   const auth = useAuth(!!googleToolReturn);
-
-  function pushBanner({ title, lines, footer, color, autoDismissMs }) {
-    const id = Date.now() + Math.random();
-    setBanners((prev) => [...prev, { id, title, lines, footer, color }]);
-    if (autoDismissMs) setTimeout(() => setBanners((prev) => prev.filter((b) => b.id !== id)), autoDismissMs);
-  }
-  function closeBanner(id) {
-    setBanners((prev) => prev.filter((b) => b.id !== id));
-  }
 
   function handleStep1Continue(data) {
     setStep1Data(data);
@@ -219,37 +204,9 @@ export default function App() {
   }
 
   // Suite commune apres une analyse reussie (nouvelle ou refacturee via retryAnalysisBilling
-  // sans nouvel appel Claude) : rapport de coherence, elements a revoir, modalites manquantes,
-  // puis deploiement.
+  // sans nouvel appel Claude) : deploiement.
   async function handleAnalysisResult(analysis, data, credentials) {
-    if (analysis.coherenceReport.length > 0) {
-      pushBanner({
-        title: t('Rapport analyse du questionnaire', 'Questionnaire analysis report'),
-        lines: analysis.coherenceReport,
-        footer: t('Cliquez pour fermer', 'Click to close'),
-        color: '#1e3a5f',
-        autoDismissMs: 15000,
-      });
-    }
-    if (analysis.needsReview.length > 0) {
-      showToast(t(`⚠️ ${analysis.needsReview.length} élément(s) à vérifier après déploiement`, `⚠️ ${analysis.needsReview.length} item(s) to review after deployment`));
-    }
-
-    if (analysis.missingChoicesCount > 0) {
-      setMissingChoices({
-        message: analysis.warning || '',
-        resume: () => { setMissingChoices(null); runDeploy(data, credentials, analysis); },
-      });
-      return;
-    }
-    if (analysis.warning) {
-      pushBanner({
-        title: '⚠️ ' + t('Questionnaire partiellement extrait', 'Questionnaire partially extracted'),
-        lines: [analysis.warning],
-        color: '#7c2d12',
-        autoDismissMs: 12000,
-      });
-    }
+    // Aucun message d'analyse (rapport, elements a revoir, avertissements) : deploiement direct.
     await runDeploy(data, credentials, analysis);
   }
 
@@ -319,51 +276,13 @@ export default function App() {
 
       if (data.sourceImages?.length > 0) {
         try {
-          showToast('📥 ' + t('Téléchargement des images en cours...', 'Downloading images...'));
           const { blob, filename } = await downloadImagesZip(data.sourceImages, analysis.title || 'formulaire');
           triggerBlobDownload(blob, filename);
         } catch (e) { console.error('[ZIP] Erreur:', e.message); }
       }
 
-      const qRows = countSurveyQuestions(analysis.xlsform);
-      const q = qRows.length;
-      const g = (analysis.xlsform?.survey || []).filter((r) => r.type === 'begin_group' || r.type === 'begin_repeat').length || 1;
-      const l = qRows.filter((r) => r.relevant && r.relevant.trim()).length;
-
-      const toolName = toolById(data.selectedTool).name;
-      let deployMsg = t(
-        `Votre masque a été déployé avec succès sur ${toolName}. Cliquez sur "Accéder à mon compte" pour le retrouver.`,
-        `Your form has been successfully deployed to ${toolName}. Click "Access my account" to find it.`
-      );
-      if (deployResult.mediaAssociated > 0) {
-        deployMsg += t(` 🖼️ ${deployResult.mediaAssociated} image(s) associée(s) automatiquement à leur modalité dans ${toolName}.`, ` 🖼️ ${deployResult.mediaAssociated} image(s) automatically matched to their answer choice in ${toolName}.`);
-      }
-      if (data.selectedTool === 'jotform' && l > 0) {
-        deployMsg += t(
-          ` ⚠️ Ce questionnaire comporte ${l} saut(s) conditionnel(s). JotForm ne permet pas de les configurer automatiquement via l'API : vous devrez les recréer manuellement dans Paramètres > Conditions.`,
-          ` ⚠️ This questionnaire has ${l} conditional skip(s). JotForm does not support configuring these automatically via its API: you will need to recreate them manually in Settings > Conditions.`
-        );
-      }
-      if ((data.selectedTool === 'google' || data.selectedTool === 'jotform') && deployResult.repeatsFlattened > 0) {
-        deployMsg += t(
-          ` 🔁 ${deployResult.repeatsFlattened} groupe(s) répété(s) du questionnaire ont été transformés en sections numérotées fixes (${toolName} ne sait pas répéter un groupe de questions dynamiquement). Vérifiez que le nombre de sections générées correspond à vos besoins.`,
-          ` 🔁 ${deployResult.repeatsFlattened} repeated group(s) in this questionnaire were converted into fixed numbered sections (${toolName} cannot repeat a group of questions dynamically). Check that the number of generated sections fits your needs.`
-        );
-      }
-      if (data.sourceImages?.length > 0) {
-        deployMsg += t(
-          ` 📦 ${data.sourceImages.length} image(s) du document téléchargée(s) en ZIP, à intégrer manuellement si besoin dans ${toolName}.`,
-          ` 📦 ${data.sourceImages.length} document image(s) downloaded as ZIP, add them manually if needed in ${toolName}.`
-        );
-      }
-      if (analysis.needsReview.length > 0) {
-        deployMsg += t(` ⚠️ ${analysis.needsReview.length} élément(s) à vérifier dans ${toolName}.`, ` ⚠️ ${analysis.needsReview.length} item(s) to review in ${toolName}.`);
-      }
-
       setResult({
         deployedFormUrl,
-        stats: { q, g, l },
-        message: deployMsg,
         xlsform: analysis.xlsform,
         title: analysis.title,
       });
@@ -420,8 +339,6 @@ export default function App() {
             <Panel5
               selectedTool={selectedTool}
               deployedFormUrl={result.deployedFormUrl}
-              stats={result.stats}
-              message={result.message}
               xlsform={result.xlsform}
               title={result.title}
               onRestart={restart}
@@ -442,12 +359,6 @@ export default function App() {
         authError={auth.error}
         clearAuthError={() => auth.setError(null)}
       />
-      {missingChoices && (
-        <MissingChoicesOverlay message={missingChoices.message} onAcknowledge={missingChoices.resume} t={t} />
-      )}
-      {banners.map((b, i) => (
-        <InfoBanner key={b.id} title={b.title} lines={b.lines} footer={b.footer} color={b.color} offset={i} onClose={() => closeBanner(b.id)} />
-      ))}
       <RechargeModal
         open={rechargeOpen}
         onClose={() => setRechargeOpen(false)}
