@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import StepsBar from './components/StepsBar';
@@ -7,6 +7,7 @@ import Panel2 from './components/Panel2';
 import ProcessingScreen from './components/ProcessingScreen';
 import ProcessingScreen2 from './components/ProcessingScreen2';
 import Panel5 from './components/Panel5';
+import SubmittedScreen from './components/SubmittedScreen';
 import Features from './components/Features';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
@@ -23,7 +24,7 @@ import { LANGUAGES } from './lib/languages';
 import { sbFetch } from './lib/supabase';
 import {
   analyseQuestionnaire, retryAnalysisBilling, deployToKobo, deployToJotForm, deployToGoogle, deployToExcel,
-  downloadImagesZip, triggerBlobDownload, translateXlsform, redeployBill,
+  downloadImagesZip, triggerBlobDownload, startJob, listJobs, translateXlsform, redeployBill,
 } from './lib/api';
 
 // Sixieme tranche : historique des transactions + historique des deploiements avec
@@ -34,7 +35,12 @@ export default function App() {
   const { t, lang } = useLang();
   const { message, showToast } = useToast();
   const [step, setStep] = useState(1);
-  const [phase, setPhase] = useState('wizard'); // wizard | analyzing | deploying | done
+  const [phase, setPhase] = useState('wizard'); // wizard | analyzing | deploying | done | submitted
+  // Travaux en arriere-plan (cloche de notifications) et adresse e-mail affichee apres lancement.
+  const [jobs, setJobs] = useState([]);
+  const [submittedEmail, setSubmittedEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const finishedJobIds = useRef(new Set());
   const [selectedTool, setSelectedTool] = useState('kobo');
   const [step1Data, setStep1Data] = useState(null);
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
@@ -72,13 +78,82 @@ export default function App() {
 
   const auth = useAuth(!!googleToolReturn);
 
+  // Suivi des travaux du client : toutes les 5 s tant qu'un formulaire est en cours, sinon
+  // toutes les 60 s. Quand un travail se termine, le solde affiche est rafraichi (le debit a
+  // eu lieu cote serveur).
+  const userId = auth.user?.id;
+  const hasRunningJob = jobs.some((j) => j.status === 'en_cours');
+  useEffect(() => {
+    if (!userId) { setJobs([]); return undefined; }
+    let cancelled = false;
+    async function refresh() {
+      try {
+        const list = await listJobs();
+        if (cancelled) return;
+        let justFinished = false;
+        list.forEach((j) => {
+          if (j.status !== 'en_cours' && !finishedJobIds.current.has(j.id)) {
+            if (finishedJobIds.current.size > 0 || jobs.length > 0) justFinished = true;
+            finishedJobIds.current.add(j.id);
+          }
+        });
+        setJobs(list);
+        if (justFinished) auth.loadProfile();
+      } catch (e) { /* serveur momentanement injoignable : nouvel essai au prochain tour */ }
+    }
+    refresh();
+    const iv = setInterval(refresh, hasRunningJob ? 5000 : 60000);
+    return () => { cancelled = true; clearInterval(iv); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, hasRunningJob, phase]);
+
   function handleStep1Continue(data) {
     setStep1Data(data);
     if (data.selectedTool === 'excel') {
-      runAnalysis(data, null);
+      submitJob(data, null);
       return;
     }
     setStep(2);
+  }
+
+  // Lance l'analyse ET le depot en arriere-plan : le serveur verifie tout de suite les
+  // identifiants de l'outil et le solde, puis travaille seul. Le client recoit le lien par
+  // e-mail et suit l'avancement dans la cloche.
+  async function submitJob(data, credentials) {
+    if (!auth.user) {
+      showToast(t('🔒 Connexion requise pour analyser un questionnaire', '🔒 Login required to analyse a questionnaire'));
+      return;
+    }
+    if (submitting) return;
+    const payload = data.pdfBase64Content
+      ? Object.assign({ pdfBase64: data.pdfBase64Content, uiLang: lang }, data.sourceImages?.length ? { images: data.sourceImages } : {})
+      : Object.assign(
+          { text: data.fileContent || data.pasteContent, uiLang: lang },
+          data.sourceImages?.length ? { images: data.sourceImages } : {},
+          data.docxLayoutBlocksContent ? { docxLayoutBlocks: data.docxLayoutBlocksContent } : {}
+        );
+    const firstLine = (data.fileContent || data.pasteContent || '').split('\n').map((l) => l.trim()).find((l) => l.length > 3);
+    const title = (firstLine || t('Questionnaire', 'Questionnaire')).slice(0, 80);
+    const { type, ...toolCredentials } = credentials || {}; // eslint-disable-line no-unused-vars
+    setSubmitting(true);
+    try {
+      const res = await startJob({ payload, tool: data.selectedTool, credentials: credentials ? toolCredentials : null, title });
+      setSubmittedEmail(res.email || auth.user.email || '');
+      setPhase('submitted');
+      setStep(3);
+      try { setJobs(await listJobs()); } catch (e) { /* la cloche se mettra a jour au prochain tour */ }
+    } catch (e) {
+      if (e.code === 'INSUFFICIENT_BALANCE') {
+        showToast('❌ ' + (e.message || t('Solde insuffisant, rechargez votre compte', 'Insufficient balance, top up your account')));
+        setRechargeOpen(true);
+      } else if (e.code === 'UNAUTHORIZED') {
+        showToast(t('🔒 Connexion requise', '🔒 Login required'));
+      } else {
+        showToast('❌ ' + (e.message || t('Erreur. Veuillez réessayer.', 'Error. Please try again.')));
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function handleStep2Continue(credentials) {
@@ -88,7 +163,7 @@ export default function App() {
       await runDeploy({ selectedTool, sourceImages: [] }, credentials, analysis);
       return;
     }
-    await runAnalysis(step1Data, credentials);
+    await submitJob(step1Data, credentials);
   }
 
   // Reproduit redeployFromHistory() de l'original : facture le redeploiement (10% du
@@ -302,7 +377,7 @@ export default function App() {
 
   return (
     <>
-      <Header />
+      <Header jobs={jobs} showBell={!!auth.user} />
       {auth.ready && <UserBar
         profile={auth.profile}
         onSignOut={auth.signOut}
@@ -335,6 +410,9 @@ export default function App() {
           )}
           {phase === 'analyzing' && <ProcessingScreen />}
           {phase === 'deploying' && <ProcessingScreen2 title={procTitle} sub={procSub} />}
+          {phase === 'submitted' && (
+            <SubmittedScreen email={submittedEmail} onRestart={restart} t={t} />
+          )}
           {phase === 'done' && result && (
             <Panel5
               selectedTool={selectedTool}

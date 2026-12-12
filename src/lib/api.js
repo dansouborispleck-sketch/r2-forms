@@ -242,3 +242,29 @@ export function triggerBlobDownload(blob, filename) {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+// Lance l'analyse ET le depot en arriere-plan (voir /api/jobs cote serveur) : le serveur
+// verifie tout de suite les identifiants de l'outil et le solde, repond aussitot, puis
+// travaille sans dependre de la page. Reponse : { jobId, email }.
+export async function startJob({ payload, tool, credentials, title }) {
+  const res = await authFetch(BACKEND_URL + '/api/jobs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ payload, tool, credentials, title }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = new Error(data.message || 'Erreur');
+    e.code = data.error || null;
+    throw e;
+  }
+  return data;
+}
+
+// Formulaires en cours et termines du client (cloche de notifications).
+export async function listJobs() {
+  const res = await authFetch(BACKEND_URL + '/api/jobs');
+  if (!res.ok) throw new Error('Erreur chargement notifications');
+  const data = await res.json();
+  return data.jobs || [];
+}
