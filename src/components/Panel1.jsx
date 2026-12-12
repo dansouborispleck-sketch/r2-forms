@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import ToolGrid from './ToolGrid';
 import UploadZone from './UploadZone';
+import Icon from './Icon';
 import { useLang } from '../lib/LangContext';
 import { estimateTarif } from '../lib/api';
 
@@ -55,46 +56,43 @@ export default function Panel1({ selectedTool, onSelectTool, onContinue, showToa
 
   return (
     <div className="panel active">
-      <div className="card-head">
-        <div className="card-step-label">{t('Étape 1 : Votre questionnaire', 'Step 1: Your questionnaire')}</div>
-        <div className="card-step-sub">
-          {t("Choisissez l'outil cible et importez votre document", 'Choose the target tool and import your document')}
-        </div>
+      <div className="panel-head">
+        <div className="panel-kicker">{t('Étape 1 sur 3', 'Step 1 of 3')}</div>
+        <h2 className="panel-title">{t('Votre questionnaire', 'Your questionnaire')}</h2>
+        <p className="panel-sub">{t("Choisissez l'outil cible et importez votre document", 'Choose the target tool and import your document')}</p>
       </div>
-      <div style={{ padding: 24 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 11 }}>
-          {t('Outil de collecte cible', 'Target collection tool')}
-        </div>
+      <div className="panel-body">
+        <div className="section-label">{t('Outil de collecte cible', 'Target collection tool')}</div>
         <ToolGrid selectedTool={selectedTool} onSelect={onSelectTool} />
         <hr className="sep" />
-        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 11 }}>
-          {t('Votre questionnaire', 'Your questionnaire')}
+        <div className="section-label">
+          {t('Votre document', 'Your document')}
+          <small>PDF, Word, Excel, TXT, CSV · 15 MB max</small>
         </div>
         <UploadZone onImported={handleImported} showToast={showToast} />
         <div className="or-div">{t('ou collez le texte directement', 'or paste the text directly')}</div>
-        <div className="paste-area">
-          <textarea
-            placeholder={t('Collez ici le contenu de votre questionnaire...', 'Paste your questionnaire content here...')}
-            rows={5}
-            value={pasteContent}
-            onChange={handlePasteChange}
-          />
-        </div>
+        <label className="sr-only" htmlFor="paste-area">{t('Texte du questionnaire', 'Questionnaire text')}</label>
+        <textarea
+          id="paste-area"
+          className="textarea"
+          placeholder={t('Collez ici le contenu de votre questionnaire...', 'Paste your questionnaire content here...')}
+          rows={5}
+          value={pasteContent}
+          onChange={handlePasteChange}
+        />
         <div className="char-count">
-          {pasteContent.length} {t('caractères', 'characters')}
+          {pasteContent.length.toLocaleString('fr-FR')} {t('caractères', 'characters')}
         </div>
         {tarifEstime != null && (
-          <div style={{ marginTop: 14, padding: '10px 14px', background: '#F8FAFC', border: '1px solid var(--border)', borderRadius: 10, fontSize: 13, color: 'var(--ink)' }}>
-            {t('Coût estimé : environ', 'Estimated cost: about')} <strong>{tarifEstime.toLocaleString('fr-FR')} FCFA</strong>
-            <span style={{ color: 'var(--muted)', fontSize: 11, marginLeft: 6 }}>
-              {t('(estimation avant analyse, le prix final peut légèrement différer)', '(pre-analysis estimate, the final price may differ slightly)')}
-            </span>
+          <div className="estimate">
+            <span>{t('Coût estimé : environ', 'Estimated cost: about')} <strong>{tarifEstime.toLocaleString('fr-FR')} FCFA</strong></span>
+            <span>{t('Estimation avant analyse, le prix final peut légèrement différer', 'Pre-analysis estimate, the final price may differ slightly')}</span>
           </div>
         )}
       </div>
       <div className="card-footer">
-        <button className="btn-next" disabled={!ready} onClick={handleContinue}>
-          <span>{t('Continuer', 'Continue')}</span> →
+        <button type="button" className="btn btn-primary" disabled={!ready} onClick={handleContinue}>
+          {t('Continuer', 'Continue')} <Icon name="arrowRight" size={18} />
         </button>
       </div>
     </div>

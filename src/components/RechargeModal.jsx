@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { lancerPaiementRecharge, lancerPaiementRechargeKora } from '../lib/payment';
 import { useLang } from '../lib/LangContext';
+import Modal from './Modal';
 
 const PACKS = [
   { labelFr: 'Découverte', labelEn: 'Discovery', prix: 1000 },
@@ -52,61 +53,41 @@ export default function RechargeModal({ open, onClose, email, accessToken, showT
   }
 
   return (
-    <div style={{ display: 'flex', position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,.5)', zIndex: 9999, alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: '#fff', borderRadius: 16, padding: 32, width: '90%', maxWidth: 460, maxHeight: '90vh', overflowY: 'auto' }}>
-        <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>{t('Recharger mon solde', 'Top up my balance')}</div>
-        <div style={{ marginBottom: 16 }}>
-          <div style={{ fontSize: 12, color: '#767676', marginBottom: 6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.5px' }}>
-            {t('Pays / moyen de paiement', 'Country / payment method')}
-          </div>
-          <select
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            style={{ width: '100%', border: '1.5px solid #E8E8E8', borderRadius: 10, padding: '10px 14px', fontSize: 14, outline: 'none', fontFamily: 'Inter,sans-serif' }}
-          >
-            {CURRENCIES.map((c) => <option key={c.value} value={c.value}>{t(c.labelFr, c.labelEn)}</option>)}
-          </select>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
-          {PACKS.map((pack) => (
-            <div
-              key={pack.prix}
-              className="pack-card"
-              onClick={() => setSelectedPack(pack)}
-              style={{
-                border: '2px solid ' + (selectedPack?.prix === pack.prix ? '#12804A' : '#E8E8E8'),
-                borderRadius: 12, padding: 16, cursor: 'pointer', textAlign: 'center', position: 'relative',
-              }}
-            >
-              {pack.badgeFr && (
-                <div style={{ position: 'absolute', top: -8, right: 8, background: '#F0B429', color: '#3D2800', fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 10 }}>
-                  {t(pack.badgeFr, pack.badgeEn)}
-                </div>
-              )}
-              <div style={{ fontSize: 13, color: '#767676', fontWeight: 600 }}>{t(pack.labelFr, pack.labelEn)}</div>
-              <div style={{ fontSize: 22, fontWeight: 900, color: '#1A1A1A', margin: '4px 0' }}>{pack.prix.toLocaleString('fr-FR')}</div>
-              <div style={{ fontSize: 11, color: '#aaa' }}>FCFA</div>
-            </div>
-          ))}
-        </div>
-        {selectedPack && (
-          <div style={{ background: '#f8f8f8', borderRadius: 10, padding: 12, marginBottom: 16, fontSize: 13 }}>
-            {t('Pack : ', 'Plan: ')}<strong>{selectedPack.prix.toLocaleString('fr-FR')} FCFA</strong>
-          </div>
-        )}
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={handleClose} style={{ flex: 1, padding: 12, background: '#f0f0f0', border: 'none', borderRadius: 10, fontSize: 14, cursor: 'pointer' }}>
-            {t('Annuler', 'Cancel')}
+    <Modal
+      title={t('Recharger mon solde', 'Top up my balance')}
+      subtitle={t('Choisissez un montant puis payez par Mobile Money ou carte', 'Choose an amount, then pay by Mobile Money or card')}
+      onClose={handleClose}
+      closeLabel={t('Fermer', 'Close')}
+      footer={
+        <>
+          <button type="button" onClick={handleClose} className="btn btn-secondary">{t('Annuler', 'Cancel')}</button>
+          <button type="button" onClick={handleProceed} disabled={!selectedPack || busy} className="btn btn-primary">
+            {selectedPack
+              ? t('Payer ', 'Pay ') + selectedPack.prix.toLocaleString('fr-FR') + ' FCFA'
+              : t('Payer via Mobile Money', 'Pay via Mobile Money')}
           </button>
-          <button
-            onClick={handleProceed}
-            disabled={!selectedPack || busy}
-            style={{ flex: 2, padding: 12, background: '#12804A', color: '#fff', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: selectedPack && !busy ? 'pointer' : 'not-allowed', opacity: selectedPack && !busy ? 1 : 0.6 }}
-          >
-            {t('Payer via Mobile Money', 'Pay via Mobile Money')}
-          </button>
-        </div>
+        </>
+      }
+    >
+      <div className="field">
+        <label className="field-label" htmlFor="recharge-currency">{t('Pays / moyen de paiement', 'Country / payment method')}</label>
+        <select id="recharge-currency" className="select" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+          {CURRENCIES.map((c) => <option key={c.value} value={c.value}>{t(c.labelFr, c.labelEn)}</option>)}
+        </select>
       </div>
-    </div>
+      <div className="field-label" style={{ margin: '20px 0 10px' }}>{t('Montant', 'Amount')}</div>
+      <div className="pack-grid" role="radiogroup" aria-label={t('Montant', 'Amount')}>
+        {PACKS.map((pack) => {
+          const selected = selectedPack?.prix === pack.prix;
+          return (
+            <button type="button" role="radio" aria-checked={selected} key={pack.prix} className={'pack' + (selected ? ' selected' : '')} onClick={() => setSelectedPack(pack)}>
+              {pack.badgeFr && <span className="pack-badge">{t(pack.badgeFr, pack.badgeEn)}</span>}
+              <span className="pack-name">{t(pack.labelFr, pack.labelEn)}</span>
+              <span className="pack-price">{pack.prix.toLocaleString('fr-FR')}<small>FCFA</small></span>
+            </button>
+          );
+        })}
+      </div>
+    </Modal>
   );
 }

@@ -3,8 +3,9 @@ import { sbFetch } from '../lib/supabase';
 import { LANGUAGES } from '../lib/languages';
 import { toolById } from '../lib/tools';
 import { useLang } from '../lib/LangContext';
+import Modal from './Modal';
+import Icon from './Icon';
 
-const TOOL_ICONS_DEPLOY = { kobo: '🟢', google: '📝', jotform: '🟣', excel: '📊' };
 const REDEPLOY_TOOLS = ['kobo', 'google', 'jotform', 'excel'];
 
 function Row({ analysis, onRedeploy, busy }) {
@@ -12,7 +13,7 @@ function Row({ analysis, onRedeploy, busy }) {
   const [targetTool, setTargetTool] = useState('kobo');
   const [targetLangCode, setTargetLangCode] = useState('');
 
-  const date = new Date(analysis.created_at).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const date = new Date(analysis.created_at).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const deps = Array.isArray(analysis.deployments)
     ? [...analysis.deployments].sort((a, b) => new Date(b.deployed_at) - new Date(a.deployed_at))
     : [];
@@ -21,47 +22,49 @@ function Row({ analysis, onRedeploy, busy }) {
   const langueLabel = analysis.langue ? LANGUAGES.find((l) => l.code === analysis.langue)?.label : null;
 
   return (
-    <div style={{ padding: 14, border: '1px solid #f0f0f0', borderRadius: 12, marginBottom: 12 }}>
-      <div style={{ fontSize: 13, fontWeight: 700, color: '#1A1A1A' }}>
+    <li className="dep">
+      <div className="dep-title">
         {analysis.titre || t('Questionnaire', 'Questionnaire')}
-        {langueLabel && <span style={{ fontWeight: 400, color: '#aaa' }}> · {langueLabel}</span>}
+        {langueLabel && <span> · {langueLabel}</span>}
       </div>
-      <div style={{ fontSize: 11, color: '#aaa', marginBottom: 8 }}>
+      <div className="dep-meta">
         {date}{analysis.nb_questions ? ` · ${analysis.nb_questions} ${t('questions', 'questions')}` : ''}
       </div>
-      {deps.length === 0 && <div style={{ fontSize: 12, color: '#aaa', padding: '4px 0' }}>{t('Pas encore déployé', 'Not deployed yet')}</div>}
-      {deps.map((d) => (
-        <div key={d.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
-          <span style={{ fontSize: 14 }}>{TOOL_ICONS_DEPLOY[d.outil] || '🔗'}</span>
-          <span style={{ fontSize: 12, color: '#767676', flex: 1 }}>{toolById(d.outil).name}</span>
-          {d.outil === 'excel'
-            ? (hasXlsform && <button onClick={() => onRedeploy(analysis, 'excel', '')} style={{ background: '#1A1A1A', color: '#fff', border: 'none', borderRadius: 6, padding: '4px 10px', fontSize: 11, cursor: 'pointer' }}>{t('Retélécharger', 'Re-download')}</button>)
-            : (d.form_url && <a href={d.form_url} target="_blank" rel="noopener noreferrer" style={{ background: '#1A1A1A', color: '#fff', border: 'none', borderRadius: 6, padding: '4px 10px', fontSize: 11, textDecoration: 'none' }}>{t('Accéder à', 'Open')}</a>)}
-        </div>
-      ))}
+      {deps.length === 0 ? (
+        <div className="dep-none">{t('Pas encore déployé', 'Not deployed yet')}</div>
+      ) : (
+        <ul className="dep-list">
+          {deps.map((d) => (
+            <li key={d.id} className="dep-row">
+              <span className="chip-dot" style={{ background: toolById(d.outil).color }} aria-hidden="true" />
+              <span className="name">{toolById(d.outil).name}</span>
+              {d.outil === 'excel'
+                ? (hasXlsform && <button type="button" className="btn btn-secondary btn-sm" onClick={() => onRedeploy(analysis, 'excel', '')}><Icon name="download" size={15} />{t('Retélécharger', 'Re-download')}</button>)
+                : (d.form_url && <a className="btn btn-secondary btn-sm" href={d.form_url} target="_blank" rel="noopener noreferrer">{t('Ouvrir', 'Open')}<Icon name="external" size={14} /></a>)}
+            </li>
+          ))}
+        </ul>
+      )}
       {hasXlsform ? (
-        <div style={{ display: 'flex', gap: 6, marginTop: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <select value={targetTool} onChange={(e) => setTargetTool(e.target.value)} style={{ flex: 1, minWidth: 110, padding: 6, border: '1px solid #E8E8E8', borderRadius: 6, fontSize: 12 }}>
+        <div className="dep-redeploy">
+          <select aria-label={t('Outil cible', 'Target tool')} className="select select-sm" value={targetTool} onChange={(e) => setTargetTool(e.target.value)}>
             {REDEPLOY_TOOLS.map((tid) => (
               <option key={tid} value={tid}>{toolById(tid).name}{deployedTools.includes(tid) ? ' ' + t('(déjà déployé)', '(already deployed)') : ''}</option>
             ))}
           </select>
-          <select value={targetLangCode} onChange={(e) => setTargetLangCode(e.target.value)} style={{ flex: 1, minWidth: 110, padding: 6, border: '1px solid #E8E8E8', borderRadius: 6, fontSize: 12 }}>
+          <select aria-label={t('Langue', 'Language')} className="select select-sm" value={targetLangCode} onChange={(e) => setTargetLangCode(e.target.value)}>
             <option value="">{t('Même langue', 'Same language')}{langueLabel ? ` (${langueLabel})` : ''}</option>
             {LANGUAGES.filter((l) => l.code !== analysis.langue).map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
           </select>
-          <button
-            disabled={busy}
-            onClick={() => onRedeploy(analysis, targetTool, targetLangCode)}
-            style={{ background: '#12804A', color: '#fff', border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 12, cursor: busy ? 'default' : 'pointer', fontWeight: 600, opacity: busy ? 0.6 : 1 }}
-          >
-            {busy ? '...' : t('Redéployer', 'Redeploy')}
+          <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => onRedeploy(analysis, targetTool, targetLangCode)}>
+            {busy ? <span className="spinner spinner-light spinner-xs" /> : <Icon name="refresh" size={15} />}
+            {t('Redéployer', 'Redeploy')}
           </button>
         </div>
       ) : (
-        <div style={{ fontSize: 11, color: '#aaa', marginTop: 8 }}>{t('Redéploiement indisponible pour cette ancienne analyse.', 'Redeployment unavailable for this older analysis.')}</div>
+        <div className="dep-none">{t('Redéploiement indisponible pour cette ancienne analyse.', 'Redeployment unavailable for this older analysis.')}</div>
       )}
-    </div>
+    </li>
   );
 }
 
@@ -92,22 +95,21 @@ export default function DeploymentsModal({ open, onClose, user, accessToken, onR
   }
 
   return (
-    <div style={{ display: 'flex', position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,.5)', zIndex: 9999, alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ background: '#fff', borderRadius: 16, padding: 28, width: '90%', maxWidth: 640, maxHeight: '80vh', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-          <div style={{ fontSize: 18, fontWeight: 700 }}>🚀 {t('Mes déploiements', 'My deployments')}</div>
-          <button onClick={onClose} style={{ background: '#f0f0f0', border: 'none', borderRadius: 8, padding: '6px 12px', cursor: 'pointer', fontSize: 13 }}>✕ {t('Fermer', 'Close')}</button>
+    <Modal size="lg" title={t('Mes déploiements', 'My deployments')} subtitle={t('Rouvrez un formulaire ou redéployez-le vers un autre outil ou une autre langue', 'Reopen a form or redeploy it to another tool or language')} onClose={onClose} closeLabel={t('Fermer', 'Close')}>
+      {analyses === null && <div className="empty"><span className="spinner" />{t('Chargement...', 'Loading...')}</div>}
+      {analyses && analyses.length === 0 && (
+        <div className="empty">
+          <div className="empty-icon"><Icon name="rocket" size={22} /></div>
+          {!user ? t('Non connecté', 'Not signed in') : t('Aucun questionnaire analysé pour le moment', 'No questionnaire analysed yet')}
         </div>
-        <div style={{ overflowY: 'auto', flex: 1 }}>
-          {analyses === null && <div style={{ textAlign: 'center', color: '#aaa', padding: 20 }}>{t('Chargement...', 'Loading...')}</div>}
-          {analyses && analyses.length === 0 && (
-            <div style={{ textAlign: 'center', color: '#aaa', padding: 20 }}>{!user ? t('Non connecté', 'Not signed in') : t('Aucun questionnaire analysé pour le moment', 'No questionnaire analysed yet')}</div>
-          )}
-          {analyses && analyses.map((a) => (
+      )}
+      {analyses && analyses.length > 0 && (
+        <ul className="plain-list">
+          {analyses.map((a) => (
             <Row key={a.id} analysis={a} onRedeploy={handleRedeploy} busy={busyId === a.id} />
           ))}
-        </div>
-      </div>
-    </div>
+        </ul>
+      )}
+    </Modal>
   );
 }

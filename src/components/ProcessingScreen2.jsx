@@ -7,10 +7,10 @@ export default function ProcessingScreen2({ title, sub }) {
     return () => clearInterval(iv);
   }, []);
   return (
-    <div style={{ textAlign: 'center', padding: '52px 24px' }}>
-      <div style={{ fontSize: 40, marginBottom: 14 }}>⚙️</div>
-      <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink)', marginBottom: 7 }}>{title}</div>
-      <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 24 }}>{sub}</div>
+    <div className="state" role="status" aria-live="polite">
+      <div className="state-icon"><span className="spinner" /></div>
+      <div className="state-title">{String(title || '').replace(/\.{3}$|…$/, '')}</div>
+      <p className="state-text">{sub}</p>
       <div className="progress-bar"><div className="progress-fill" style={{ width: pct + '%' }} /></div>
     </div>
   );

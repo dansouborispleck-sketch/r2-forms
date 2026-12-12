@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import StepsBar from './components/StepsBar';
@@ -11,7 +11,6 @@ import Features from './components/Features';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
 import AuthModal from './components/AuthModal';
-import UserBar from './components/UserBar';
 import RechargeModal from './components/RechargeModal';
 import HistoriqueModal from './components/HistoriqueModal';
 import DeploymentsModal from './components/DeploymentsModal';
@@ -35,6 +34,17 @@ export default function App() {
   const { message, showToast } = useToast();
   const [step, setStep] = useState(1);
   const [phase, setPhase] = useState('wizard'); // wizard | analyzing | deploying | done
+
+  // A chaque changement d'etape, ramene le haut de la carte sous l'en-tete s'il est sorti
+  // de l'ecran (sinon le nouveau contenu s'affiche a moitie cache).
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    const card = document.querySelector('.steps-bar') || document.querySelector('.main-card');
+    if (!card) return;
+    const top = card.getBoundingClientRect().top;
+    if (top < 64) window.scrollTo({ top: window.scrollY + top - 76, behavior: 'smooth' });
+  }, [step, phase]);
   const [selectedTool, setSelectedTool] = useState('kobo');
   const [step1Data, setStep1Data] = useState(null);
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
@@ -302,17 +312,18 @@ export default function App() {
 
   return (
     <>
-      <Header />
-      {auth.ready && <UserBar
-        profile={auth.profile}
-        onSignOut={auth.signOut}
-        onRecharge={() => setRechargeOpen(true)}
-        onHistorique={() => setHistoriqueOpen(true)}
-        onDeploiements={() => setDeploiementsOpen(true)}
-      />}
+      <Header
+        account={auth.ready && auth.profile ? {
+          profile: auth.profile,
+          onSignOut: auth.signOut,
+          onRecharge: () => setRechargeOpen(true),
+          onHistorique: () => setHistoriqueOpen(true),
+          onDeploiements: () => setDeploiementsOpen(true),
+        } : null}
+      />
       <Hero />
       <StepsBar currentStep={step} />
-      <div style={{ padding: '0 32px' }}>
+      <main className="main-wrap">
         <div className="main-card">
           {phase === 'wizard' && (
             <>
@@ -347,7 +358,7 @@ export default function App() {
             />
           )}
         </div>
-      </div>
+      </main>
       <Features />
       <Footer />
       <Toast message={message} />
