@@ -74,12 +74,12 @@ export default function RechargeModal({ open, onClose, email, accessToken, showT
               className="pack-card"
               onClick={() => setSelectedPack(pack)}
               style={{
-                border: '2px solid ' + (selectedPack?.prix === pack.prix ? '#E8132A' : '#E8E8E8'),
+                border: '2px solid ' + (selectedPack?.prix === pack.prix ? '#12804A' : '#E8E8E8'),
                 borderRadius: 12, padding: 16, cursor: 'pointer', textAlign: 'center', position: 'relative',
               }}
             >
               {pack.badgeFr && (
-                <div style={{ position: 'absolute', top: -8, right: 8, background: '#E8132A', color: '#fff', fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 10 }}>
+                <div style={{ position: 'absolute', top: -8, right: 8, background: '#F0B429', color: '#3D2800', fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 10 }}>
                   {t(pack.badgeFr, pack.badgeEn)}
                 </div>
               )}
@@ -101,7 +101,7 @@ export default function RechargeModal({ open, onClose, email, accessToken, showT
           <button
             onClick={handleProceed}
             disabled={!selectedPack || busy}
-            style={{ flex: 2, padding: 12, background: '#E8132A', color: '#fff', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: selectedPack && !busy ? 'pointer' : 'not-allowed', opacity: selectedPack && !busy ? 1 : 0.6 }}
+            style={{ flex: 2, padding: 12, background: '#12804A', color: '#fff', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: selectedPack && !busy ? 'pointer' : 'not-allowed', opacity: selectedPack && !busy ? 1 : 0.6 }}
           >
             {t('Payer via Mobile Money', 'Pay via Mobile Money')}
           </button>

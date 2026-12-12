@@ -85,7 +85,7 @@ export default function Panel2({ selectedTool, googleAccessToken, onBack, onCont
             )}
 
             {authMode === 'new' && (
-              <div style={{ background: '#FFF3F3', border: '1.5px solid #FFD0D0', borderRadius: 14, padding: 20, textAlign: 'center' }}>
+              <div style={{ background: '#E7F4EC', border: '1.5px solid #BFE3CC', borderRadius: 14, padding: 20, textAlign: 'center' }}>
                 <div style={{ fontSize: 15, fontWeight: 700, color: '#1A1A1A', marginBottom: 6 }}>
                   {t('Créer un compte ', 'Create a ') + tool.name + t('', ' account')}
                 </div>

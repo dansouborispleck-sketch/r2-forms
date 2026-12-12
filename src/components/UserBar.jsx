@@ -11,7 +11,7 @@ export default function UserBar({ profile, onSignOut, onRecharge, onHistorique, 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, rowGap: 4 }}>
         <span style={{ fontWeight: 600 }}>{profile.full_name || profile.email || t('Utilisateur', 'User')}</span>
         <span style={{ color: '#aaa' }}>|</span>
-        <span>{t('Solde', 'Balance')} : <strong style={{ color: '#10B981' }}>{solde} FCFA</strong></span>
+        <span>{t('Solde', 'Balance')} : <strong style={{ color: '#F0B429' }}>{solde} FCFA</strong></span>
         {cg > 0 && <span style={{ color: '#aaa', fontSize: 11 }}>({t('Crédit gratuit', 'Free credit')} : {cg.toLocaleString('fr-FR')} FCFA)</span>}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

@@ -53,7 +53,7 @@ function Row({ analysis, onRedeploy, busy }) {
           <button
             disabled={busy}
             onClick={() => onRedeploy(analysis, targetTool, targetLangCode)}
-            style={{ background: '#E8132A', color: '#fff', border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 12, cursor: busy ? 'default' : 'pointer', fontWeight: 600, opacity: busy ? 0.6 : 1 }}
+            style={{ background: '#12804A', color: '#fff', border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 12, cursor: busy ? 'default' : 'pointer', fontWeight: 600, opacity: busy ? 0.6 : 1 }}
           >
             {busy ? '...' : t('Redéployer', 'Redeploy')}
           </button>

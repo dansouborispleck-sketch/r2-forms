@@ -81,7 +81,7 @@ export default function AuthModal({ open, onLogin, onSignup, onGoogleSignIn, aut
         </div>
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <div style={{ margin: '0 auto 8px', width: 40 }}>
-            <LogoMark size={40} color="#E8132A" />
+            <LogoMark size={40} />
           </div>
           <div style={{ fontSize: 22, fontWeight: 900, color: '#1A1A1A' }}>TransQi Deploy</div>
           <div style={{ fontSize: 13, color: '#767676', marginTop: 4 }}>
@@ -91,13 +91,13 @@ export default function AuthModal({ open, onLogin, onSignup, onGoogleSignIn, aut
         <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
           <button
             onClick={() => switchTab('login')}
-            style={{ flex: 1, padding: 8, borderRadius: 8, border: '2px solid #E8132A', background: tab === 'login' ? '#E8132A' : '#fff', color: tab === 'login' ? '#fff' : '#767676', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}
+            style={{ flex: 1, padding: 8, borderRadius: 8, border: '2px solid #12804A', background: tab === 'login' ? '#12804A' : '#fff', color: tab === 'login' ? '#fff' : '#767676', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}
           >
             {t('Connexion', 'Sign in')}
           </button>
           <button
             onClick={() => switchTab('signup')}
-            style={{ flex: 1, padding: 8, borderRadius: 8, border: '2px solid ' + (tab === 'signup' ? '#E8132A' : '#E8E8E8'), background: tab === 'signup' ? '#E8132A' : '#fff', color: tab === 'signup' ? '#fff' : '#767676', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}
+            style={{ flex: 1, padding: 8, borderRadius: 8, border: '2px solid ' + (tab === 'signup' ? '#12804A' : '#E8E8E8'), background: tab === 'signup' ? '#12804A' : '#fff', color: tab === 'signup' ? '#fff' : '#767676', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}
           >
             {t('Inscription', 'Sign up')}
           </button>
@@ -116,7 +116,7 @@ export default function AuthModal({ open, onLogin, onSignup, onGoogleSignIn, aut
             <input type="text" placeholder={t('Nom complet', 'Full name')} value={name} onChange={(e) => setName(e.target.value)} style={{ width: '100%', padding: '10px 14px', border: '1.5px solid #E8E8E8', borderRadius: 10, fontSize: 14, boxSizing: 'border-box' }} />
           </div>
         )}
-        <button onClick={handleSubmit} disabled={busy} style={{ width: '100%', padding: 12, background: '#E8132A', color: '#fff', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.7 : 1 }}>
+        <button onClick={handleSubmit} disabled={busy} style={{ width: '100%', padding: 12, background: '#12804A', color: '#fff', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.7 : 1 }}>
           {tab === 'login' ? t('Se connecter', 'Sign in') : t("S'inscrire", 'Sign up')}
         </button>
         {displayError && (
