@@ -9,9 +9,15 @@
   --muted: #71717a;
   --line: #e7e7e5;
   --line-strong: #d4d4d2;
-  --accent: #e5132a;
-  --accent-hover: #c80f23;
-  --accent-soft: #fdecee;
+  /* Vert : actions (boutons, selection, progression). Or ambre : ce qui doit attirer l'oeil
+     (badge, tarif offert, attente) — un jaune chaud tirant vers l'orange, jamais du jaune pur. */
+  --accent: #12804a;
+  --accent-hover: #0d6b3d;
+  --accent-soft: #e7f4ec;
+  --on-accent: #ffffff;
+  --gold: #f0b429;
+  --gold-soft: #fdf3dc;
+  --gold-ink: #8a5800;
   --success: #15803d;
   --success-soft: #e9f7ee;
   --warn: #a16207;
@@ -37,9 +43,13 @@
     --muted: #a1a1aa;
     --line: #26262a;
     --line-strong: #3a3a40;
-    --accent: #ff3b4e;
-    --accent-hover: #ff5a6a;
-    --accent-soft: #2a1215;
+    --accent: #3cc77f;
+    --accent-hover: #5ad795;
+    --accent-soft: #0f2a1d;
+    --on-accent: #04200f;
+    --gold: #f5c04a;
+    --gold-soft: #2a210c;
+    --gold-ink: #f5c04a;
     --success: #4ade80;
     --success-soft: #0f2418;
     --warn: #facc15;
@@ -54,8 +64,8 @@
 }
 :root[data-theme="dark"] {
   --bg: #0b0b0c; --surface: #141416; --surface-2: #1c1c1f; --ink: #f4f4f5; --ink-2: #d4d4d8;
-  --muted: #a1a1aa; --line: #26262a; --line-strong: #3a3a40; --accent: #ff3b4e; --accent-hover: #ff5a6a;
-  --accent-soft: #2a1215; --success: #4ade80; --success-soft: #0f2418; --warn: #facc15; --warn-soft: #2a230c;
+  --muted: #a1a1aa; --line: #26262a; --line-strong: #3a3a40; --accent: #3cc77f; --accent-hover: #5ad795;
+  --accent-soft: #0f2a1d; --on-accent: #04200f; --gold: #f5c04a; --gold-soft: #2a210c; --gold-ink: #f5c04a; --success: #4ade80; --success-soft: #0f2418; --warn: #facc15; --warn-soft: #2a230c;
   --danger: #f87171; --danger-soft: #2a1213; --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
   --shadow-md: 0 8px 30px rgb(0 0 0 / .35); --shadow-lg: 0 24px 60px rgb(0 0 0 / .6); color-scheme: dark;
 }
@@ -109,7 +119,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
 .btn-lg { height: 52px; padding: 0 26px; font-size: 15px; }
 .btn-block { width: 100%; }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 28%, transparent); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 28%, transparent); }
 .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 .btn-dark { background: var(--ink); color: var(--bg); }
 .btn-dark:hover { opacity: .88; }
@@ -143,7 +153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero { max-width: 860px; margin: 0 auto; padding: 88px 20px 72px; text-align: center; animation: rise .6s ease both; }
 .eyebrow {
   display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+  color: var(--gold-ink); background: var(--gold-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
 }
 .hero h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
 .accent { color: var(--accent); }
@@ -153,9 +163,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 18px 14px; box-shadow: var(--shadow-sm); text-align: left;
 }
-.price-free { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+.price-free { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: linear-gradient(180deg, var(--gold-soft), var(--surface)); }
 .price-amount { font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
-.price-free .price-amount { color: var(--accent); }
+.price-free .price-amount { color: var(--gold-ink); }
 .price-label { font-size: 13px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
 
 .pricing-note { max-width: 520px; margin: -20px auto 32px; font-size: 13px; color: var(--muted); }
@@ -183,7 +193,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pending { margin: 0 0 28px 62px; display: flex; flex-direction: column; gap: 8px; animation: rise .4s ease both; }
 .pending-item {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px; border-radius: 14px;
-  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
 /* Drop zone */
@@ -241,7 +251,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .summary { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .summary span { color: var(--muted); }
 .summary strong { font-size: 24px; letter-spacing: -.02em; }
-.summary .free { color: var(--accent); }
+.summary .free { color: var(--gold-ink); }
 .pay-box {
   margin-top: 14px; padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line);
   display: flex; flex-direction: column; gap: 10px; animation: fade .3s ease both;
